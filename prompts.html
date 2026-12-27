@@ -4,21 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prompts Práticos — Torres SI</title>
-  <meta name="description" content="Prompts estruturados com critério para trabalho, compras de tecnologia e rotina — sem fórmulas vazias." />
+  <meta name="description" content="Entenda o que é um prompt, onde colar e use modelos prontos e detalhados para trabalho, compras de tecnologia e rotina." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
- <div id="site-header"></div>
+  <div id="site-header"></div>
 
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">Biblioteca Curada · Edição 01</div>
-      <h1>Prompts com critério, sem cara de rascunho.</h1>
-      <p>Estruturas pensadas para forçar especificidade, cortar enchimento e entregar respostas verificáveis no dia a dia.</p>
+      <div class="eyebrow">Guia de IA · Torres SI</div>
+      <h1>Como pedir do jeito certo para a IA.</h1>
+      <p>Modelos prontos e explicados passo a passo para quem quer respostas úteis de verdade — mesmo que você esteja usando inteligência artificial pela primeira vez.</p>
     </div>
   </section>
 
   <main class="wrap">
+
+    <section class="guide-box" aria-label="Como usar esta página">
+      <h2>Primeira vez por aqui? Leia em 30 segundos</h2>
+      <p><strong>Prompt</strong> é apenas o nome bonito para o <strong>pedido que você digita</strong> no chat da inteligência artificial. Quanto mais claro for o pedido, melhor costuma ser a resposta.</p>
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <strong>1. Escolha e copie</strong>
+          <span>Procure abaixo o problema mais parecido com o seu e clique no botão <em>Copiar</em>.</span>
+        </div>
+        <div class="step-item">
+          <strong>2. Cole na IA</strong>
+          <span>Abra o <strong>Gemini</strong>, <strong>ChatGPT</strong>, <strong>Claude</strong> ou <strong>Copilot</strong> (todos funcionam de forma parecida) e cole no campo de conversa.</span>
+        </div>
+        <div class="step-item">
+          <strong>3. Troque os [colchetes]</strong>
+          <span>Antes de enviar, apague o que está entre <code>[ ]</code> e escreva a sua informação real no lugar.</span>
+        </div>
+      </div>
+
+      <p class="guide-note">
+        <strong>Dica importante:</strong> você pode conversar depois da primeira resposta (ex.: <em>"deixe mais curto"</em> ou <em>"explique mais devagar"</em>). E sempre confira preços atuais, regras legais ou orientações de saúde com uma fonte oficial.
+      </p>
+    </section>
+
     <div class="toolbar">
       <div class="filters" role="group" aria-label="Filtrar prompts">
         <button class="chip active" data-filter="all">Todos</button>
@@ -26,101 +51,208 @@
         <button class="chip" data-filter="compras">Hardware e Compras</button>
         <button class="chip" data-filter="rotina">Rotina e Estudo</button>
       </div>
-      <span class="meta-count" id="count">6 prompts</span>
+      <span class="meta-count" id="count">9 prompts</span>
     </div>
 
+    <!-- TRABALHO -->
     <article class="prompt-card" data-cat="trabalho">
       <div class="card-cat">Trabalho</div>
-      <h2>Resposta firme sem perder o tom</h2>
-      <p>Para negociar prazo, recusar escopo fora do combinado ou responder cliente irritado.</p>
-      <pre>Atue como editor de comunicação objetiva. Escreva uma resposta para a situação abaixo.
-Contexto: [1 frase do ocorrido]
-Mensagem recebida: "[colar]"
-Objetivo: [ex.: adiar entrega em 48h]
-Restrições: sem desculpas excessivas, sem jargão corporativo, máximo de 5 linhas.
-Entregue 2 variações: direta e diplomática.</pre>
-      <div class="card-foot">
-        <span class="tip">Ajuste fino: se o texto soar frio, peça para manter a cordialidade inicial e cortar o resto.</span>
-        <button class="btn-copy" type="button" data-copy>Copiar</button>
-      </div>
-    </article>
+      <h2>1. Responder mensagem difícil sem perder a calma</h2>
+      <p>Para cobrar um atraso, recusar um pedido fora do combinado ou responder alguém ríspido sem gerar briga.</p>
+      <pre>Atue como um especialista em comunicação profissional e educada.
+Preciso responder a uma mensagem delicada mantendo firmeza, mas sem soar grosseiro ou frio demais.
 
-    <article class="prompt-card" data-cat="compras">
-      <div class="card-cat">Hardware e Compras</div>
-      <h2>Comparativo honesto antes do checkout</h2>
-      <p>Evita ficha técnica inflada e obriga o modelo a apontar onde o produto sobra ou falta.</p>
-      <pre>Compare [Modelo A] e [Modelo B] para uso real em [trabalho/estudo/jogos leves], teto de R$ [valor].
-Explique em linguagem simples:
-1. Onde cada um limita de verdade no dia a dia.
-2. Qual gargalo aparece primeiro (RAM, tela, bateria, térmico ou suporte).
-3. Se existe alternativa mais barata com entrega equivalente.
-Não invente preços atuais se não tiver acesso à cotação.</pre>
-      <div class="card-foot">
-        <span class="tip">Ajuste fino: cole o link ou a ficha completa do anúncio para reduzir chute.</span>
-        <button class="btn-copy" type="button" data-copy>Copiar</button>
-      </div>
-    </article>
+- Situação: [explique em 1 ou 2 frases o que aconteceu]
+- Mensagem que recebi: "[cole a mensagem aqui]"
+- Meu objetivo: [ex.: pedir mais 2 dias de prazo / cobrar o pagamento pendente / recusar o pedido]
+- Tom desejado: [ex.: cordial e firme / mais informal / bem formal]
 
-    <article class="prompt-card" data-cat="compras">
-      <div class="card-cat">Hardware e Compras</div>
-      <h2>Diagnóstico de gargalo antes de trocar peça</h2>
-      <p>Ajuda a descobrir se o problema é falta de memória, armazenamento cheio ou configuração.</p>
-      <pre>Tenho este setup: [CPU, RAM, armazenamento, sistema].
-Sintoma principal: [ex.: engasga ao abrir várias abas / demora a iniciar].
-Liste as 3 causas mais prováveis em ordem, o teste rápido para confirmar cada uma e o que compensa fazer antes de gastar.</pre>
-      <div class="card-foot">
-        <span class="tip">Ajuste fino: se for notebook, inclua se o carregador é original e o plano de energia.</span>
-        <button class="btn-copy" type="button" data-copy>Copiar</button>
-      </div>
-    </article>
+Regras:
+- Não use desculpas exageradas nem frases prontas de atendimento automático.
+- Máximo de 5 linhas por opção.
 
-    <article class="prompt-card" data-cat="rotina">
-      <div class="card-cat">Rotina e Estudo</div>
-      <h2>Tradução de tema complexo sem infantilizar</h2>
-      <p>Ideal para contratos, normas técnicas ou conceitos novos que você precisa dominar rápido.</p>
-      <pre>Explique [tema ou texto] para alguém inteligente, porém fora da área.
-Formato:
-- Resumo (até 2 frases)
-- Analogia concreta (sem clichê)
-- 3 pontos que mudam decisão prática
-- O que normalmente é mal interpretado</pre>
+Me entregue 2 versões: uma mais direta e outra mais diplomática, e explique em 1 linha quando usar cada uma.</pre>
       <div class="card-foot">
-        <span class="tip">Ajuste fino: peça "aponte onde o texto original é ambíguo" se for documento.</span>
-        <button class="btn-copy" type="button" data-copy>Copiar</button>
-      </div>
-    </article>
-
-    <article class="prompt-card" data-cat="rotina">
-      <div class="card-cat">Rotina e Estudo</div>
-      <h2>Triagem de pendências em bloco</h2>
-      <p>Transforma lista solta em sequência executável sem prometer produtividade irreal.</p>
-      <pre>Organize estas pendências em um plano de [N] dias, considerando [horas/dia] livres:
-[colar lista]
-Separe em: Fazer agora, Agendar, Cortar/Adiar. Justifique brevemente o critério de prioridade.</pre>
-      <div class="card-foot">
-        <span class="tip">Ajuste fino: marque antes o que tem multa, prazo duro ou bloqueia terceiros.</span>
+        <span class="tip">Por que funciona: evita que a IA escreva um textão formal ou peça desculpas demais pelo que você não errou.</span>
         <button class="btn-copy" type="button" data-copy>Copiar</button>
       </div>
     </article>
 
     <article class="prompt-card" data-cat="trabalho">
       <div class="card-cat">Trabalho</div>
-      <h2>Auditoria anti-clichê em rascunho</h2>
-      <p>Passa um pente-fino em texto seu ou de IA para cortar promessas ocas e repetições.</p>
-      <pre>Revise o texto abaixo mantendo meu sentido e voz.
-Corte: introduções óbvias, adjetivos vazios e repetições.
-Aponte ao final os 2 trechos mais fracos e reescreva apenas eles.
-Texto: "[colar]"</pre>
+      <h2>2. Melhorar e revisar um texto antes de enviar</h2>
+      <p>Tira erros de português, corta repetições e deixa seu e-mail, aviso ou proposta muito mais claro.</p>
+      <pre>Revise o texto abaixo mantendo a minha ideia e o meu jeito de falar (não deixe com cara de robô).
+
+Meu público vai ser: [ex.: cliente novo / chefe / grupo de WhatsApp / fornecedor]
+
+Faça em 3 partes:
+1. O texto corrigido e mais claro.
+2. Uma lista curta do que você mudou e por quê (no máximo 3 pontos).
+3. Uma sugestão de assunto/título curto, caso seja e-mail ou aviso.
+
+Texto original:
+"[cole seu texto aqui]"</pre>
       <div class="card-foot">
-        <span class="tip">Ajuste fino: funciona bem antes de publicar post, e-mail comercial ou página.</span>
+        <span class="tip">Dica: se estiver no celular, pode ditar o texto bagunçado no microfone e deixar a IA organizar.</span>
         <button class="btn-copy" type="button" data-copy>Copiar</button>
       </div>
     </article>
+
+    <article class="prompt-card" data-cat="trabalho">
+      <div class="card-cat">Trabalho</div>
+      <h2>3. Estruturar orçamento ou proposta simples</h2>
+      <p>Ajuda quem presta serviço ou vende sob encomenda a mandar uma proposta organizada que passa confiança.</p>
+      <pre>Me ajude a montar uma proposta comercial simples e profissional para enviar por [WhatsApp / e-mail].
+
+- Serviço ou produto: [o que você vai fazer ou entregar]
+- Para quem: [ex.: cliente residencial / loja de bairro]
+- Valor total e forma de pagamento: [ex.: R$ 800, 50% na entrada e 50% na entrega]
+- Prazo estimado: [ex.: 3 dias úteis]
+- O que NÃO está incluído (para evitar dor de cabeça): [ex.: peças extras ou deslocamento fora da cidade]
+
+Entregue o texto pronto para eu copiar e colar, sem termos complicados.</pre>
+      <div class="card-foot">
+        <span class="tip">Dica: deixar claro o que <strong>não</strong> está incluído evita quase todo desentendimento depois.</span>
+        <button class="btn-copy" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
+    <!-- HARDWARE E COMPRAS -->
+    <article class="prompt-card" data-cat="compras">
+      <div class="card-cat">Hardware e Compras</div>
+      <h2>4. Comparar dois aparelhos antes de gastar</h2>
+      <p>Serve para notebook, celular, TV ou eletrodoméstico — traduz o "tecniquês" da loja em vantagem real.</p>
+      <pre>Compare de forma honesta os produtos abaixo para quem não é especialista em tecnologia.
+
+- Produto A: [nome ou ficha do anúncio]
+- Produto B: [nome ou ficha do anúncio]
+- Meu uso no dia a dia: [ex.: internet, YouTube, planilhas e chamadas de vídeo]
+- Quanto posso gastar no máximo: R$ [valor]
+
+Responda assim:
+1. Uma tabela simples comparando pontos fortes e fracos que realmente importam no uso diário.
+2. Qual peça ou detalhe vai limitar cada um primeiro (memória, tela, bateria, espaço ou durabilidade).
+3. Qual vale mais a pena para o meu perfil e se existe alguma pegadinha comum nesse modelo.
+
+Se você não tiver acesso ao preço de hoje, não invente valores.</pre>
+      <div class="card-foot">
+        <span class="tip">Dica: copie e cole a descrição técnica do próprio anúncio no lugar do nome para a resposta ser muito mais precisa.</span>
+        <button class="btn-copy" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
+    <article class="prompt-card" data-cat="compras">
+      <div class="card-cat">Hardware e Compras</div>
+      <h2>5. Descobrir por que o computador está lento</h2>
+      <p>Antes de gastar dinheiro comprando um novo ou trocando peça no chute, faça um diagnóstico guiado.</p>
+      <pre>Meu computador está lento e quero descobrir a causa provável antes de gastar dinheiro.
+
+- Tipo: [notebook / computador de mesa]
+- Sistema: [Windows 10 / Windows 11 / outro]
+- Memória RAM (se souber): [ex.: 4 GB / 8 GB / não sei]
+- Tipo de armazenamento (se souber): [HD / SSD / não sei]
+- O que está acontecendo na prática: [ex.: demora para ligar / trava com muitas abas / faz muito barulho]
+
+Me explique em linguagem simples:
+1. As 3 causas mais prováveis em ordem.
+2. Como eu confiro cada uma passo a passo sem instalar programas duvidosos.
+3. Quando compensa fazer um upgrade barato (como SSD ou memória) e quando já não vale a pena investir.</pre>
+      <div class="card-foot">
+        <span class="tip">Dica: se não souber a RAM ou o SSD, pergunte primeiro à IA: "como vejo minha memória e meu SSD no Windows?".</span>
+        <button class="btn-copy" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
+    <article class="prompt-card" data-cat="compras">
+      <div class="card-cat">Hardware e Compras</div>
+      <h2>6. Checar se um anúncio ou oferta parece furada</h2>
+      <p>Ótimo para evitar produto antigo vendido como "novo", garantia confusa ou descrição enganosa.</p>
+      <pre>Analise a descrição deste anúncio como se você fosse um técnico amigo tentando me impedir de fazer uma compra ruim.
+
+Anúncio / descrição:
+"[cole o título e a descrição do anúncio aqui]"
+
+Preço pedido: R$ [valor]
+
+Me aponte:
+1. O que está bom e claro no anúncio.
+2. Sinais de alerta (ex.: informações faltando, tecnologia antiga, modelo confuso ou garantia vaga).
+3. 3 perguntas objetivas que eu deveria fazer ao vendedor antes de pagar.</pre>
+      <div class="card-foot">
+        <span class="tip">Dica: nunca mande dados pessoais nem link de pagamento; cole só o texto da descrição do produto.</span>
+        <button class="btn-copy" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
+    <!-- ROTINA E ESTUDO -->
+    <article class="prompt-card" data-cat="rotina">
+      <div class="card-cat">Rotina e Estudo</div>
+      <h2>7. Traduzir contrato, conta ou texto difícil</h2>
+      <p>Para entender letras miúdas, faturas, regulamentos ou qualquer assunto novo sem palavras complicadas.</p>
+      <pre>Explique o texto ou assunto abaixo como se estivesse conversando com um adulto inteligente que não é da área.
+
+Use esta ordem:
+1. Resumo em 2 frases (o que isso significa na prática).
+2. Os 3 pontos que mais exigem atenção (prazos, multas, taxas ou obrigações).
+3. Uma analogia simples do dia a dia, se ajudar a entender.
+4. O que você achou confuso ou ambíguo e que valeria perguntar para a empresa/profissional.
+
+Texto ou assunto:
+"[cole o trecho aqui]"</pre>
+      <div class="card-foot">
+        <span class="tip">Atenção: não cole CPF, número de cartão ou senhas. Apague esses dados antes de colar o texto.</span>
+        <button class="btn-copy" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
+    <article class="prompt-card" data-cat="rotina">
+      <div class="card-cat">Rotina e Estudo</div>
+      <h2>8. Organizar uma semana bagunçada de verdade</h2>
+      <p>Pega uma lista solta de tarefas da cabeça e transforma em plano realista para o tempo que você tem.</p>
+      <pre>Tenho várias pendências acumuladas e estou me sentindo perdido(a). Me ajude a organizar sem exagerar na carga diária.
+
+- Minhas tarefas soltas: [liste tudo sem se preocupar com a ordem]
+- Tempo livre real por dia: [ex.: 1 hora e meia à noite]
+- O que tem prazo duro ou gera prejuízo se atrasar: [ex.: pagar conta dia 10]
+
+Separe em:
+1. Fazer primeiro (urgente de verdade).
+2. Agendar para depois (importante, mas não é para hoje).
+3. Pode esperar ou ser descartado sem grande prejuízo.
+
+Depois, distribua em um plano simples de 5 dias.</pre>
+      <div class="card-foot">
+        <span class="tip">Dica: depois da resposta, se um dia apertar, basta dizer: "não consegui fazer o dia 2, reorganize o resto".</span>
+        <button class="btn-copy" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
+    <article class="prompt-card" data-cat="rotina">
+      <div class="card-cat">Rotina e Estudo</div>
+      <h2>9. Planejar compras ou refeições dentro do orçamento</h2>
+      <p>Prático para economizar no mercado sem ficar sem ideia do que cozinhar durante a semana.</p>
+      <pre>Monte um plano simples de refeições e lista de compras para [ex.: 5 dias úteis] para [ex.: 2 adultos e 2 crianças].
+
+- Orçamento aproximado para essa parte: R$ [valor]
+- O que já tenho em casa: [ex.: arroz, feijão, óleo e frango]
+- Restrições ou o que não gostamos: [ex.: sem pimenta / sem lactose / nada muito demorado]
+
+Entregue:
+1. Um cardápio prático reaproveitando ingredientes para não estragar comida.
+2. A lista de compras separada por setor (hortifruti, carnes, mercearia).
+3. 2 dicas rápidas para substituir itens caros caso estejam fora de preço no mercado.</pre>
+      <div class="card-foot">
+        <span class="tip">Dica: você pode tirar uma foto da geladeira/despensa e enviar junto no Gemini ou ChatGPT.</span>
+        <button class="btn-copy" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
   </main>
 
   <div id="site-footer"></div>
-<script src="site.js" defer></script>
 
+  <script src="site.js" defer></script>
   <script>
     const chips = document.querySelectorAll('.chip');
     const cards = document.querySelectorAll('.prompt-card');
