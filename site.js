@@ -4,6 +4,7 @@
 
   const nav = [
     { href: "index.html", label: "Início" },
+    { href: "ofertas.html", label: "Ofertas" },
     { href: "prompts.html", label: "Prompts" },
     { href: "notebooks.html", label: "Notebooks" },
   ];
