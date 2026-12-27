@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompts Práticos — Torres SI</title>
+  <meta name="description" content="Prompts estruturados com critério para trabalho, compras de tecnologia e rotina — sem fórmulas vazias." />
+  <style>
+    :root {
+      --ink: #0b0f17;
+      --surface: #f6f7f9;
+      --paper: #ffffff;
+      --text: #111827;
+      --muted: #526071;
+      --line: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --ok: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 15, 23, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+    }
+
+    .brand span { color: #60a5fa; font-weight: 500; }
+
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .nav-links a:hover { color: #ffffff; }
+
+    .hero {
+      background:
+        radial-gradient(900px 380px at 75% -10%, rgba(37, 99, 235, 0.28), transparent 60%),
+        var(--ink);
+      color: #f8fafc;
+      padding: 4.25rem 0 3.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      max-width: 18ch;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 58ch;
+      font-size: 1.02rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 2.25rem 0 1.5rem;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .chip.active, .chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .meta-count { font-size: 0.86rem; color: var(--muted); }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cat {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .card h2 {
+      font-size: 1.22rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+    }
+
+    .desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.1rem; }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.15rem 1.25rem;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .tip { font-size: 0.86rem; color: var(--muted); max-width: 56ch; }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--text);
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.ok { border-color: var(--ok); color: var(--ok); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0;
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Torres <span>SI</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="prompts.html">Prompts</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Biblioteca Curada · Edição 01</div>
+      <h1>Prompts com critério, sem cara de rascunho.</h1>
+      <p>Estruturas pensadas para forçar especificidade, cortar enchimento e entregar respostas verificáveis no dia a dia.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filtrar prompts">
+        <button class="chip active" data-filter="all">Todos</button>
+        <button class="chip" data-filter="trabalho">Trabalho</button>
+        <button class="chip" data-filter="compras">Hardware e Compras</button>
+        <button class="chip" data-filter="rotina">Rotina e Estudo</button>
+      </div>
+      <span class="meta-count" id="count">6 prompts</span>
+    </div>
+
+    <article class="card" data-cat="trabalho">
+      <div class="card-top"><span class="cat">Trabalho</span></div>
+      <h2>Resposta firme sem perder o tom</h2>
+      <p class="desc">Para negociar prazo, recusar escopo fora do combinado ou responder cliente irritado.</p>
+      <pre>Atue como editor de comunicação objetiva. Escreva uma resposta para a situação abaixo.
+Contexto: [1 frase do ocorrido]
+Mensagem recebida: "[colar]"
+Objetivo: [ex.: adiar entrega em 48h]
+Restrições: sem desculpas excessivas, sem jargão corporativo, máximo de 5 linhas.
+Entregue 2 variações: direta e diplomática.</pre>
+      <div class="card-foot">
+        <span class="tip">Ajuste fino: se o texto soar frio, peça para manter a cordialidade inicial e cortar o resto.</span>
+        <button class="btn" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="compras">
+      <div class="card-top"><span class="cat">Hardware e Compras</span></div>
+      <h2>Comparativo honesto antes do checkout</h2>
+      <p class="desc">Evita ficha técnica inflada e obriga o modelo a apontar onde o produto sobra ou falta.</p>
+      <pre>Compare [Modelo A] e [Modelo B] para uso real em [trabalho/estudo/jogos leves], teto de R$ [valor].
+Explique em linguagem simples:
+1. Onde cada um limita de verdade no dia a dia.
+2. Qual gargalo aparece primeiro (RAM, tela, bateria, térmico ou suporte).
+3. Se existe alternativa mais barata com entrega equivalente.
+Não invente preços atuais se não tiver acesso à cotação.</pre>
+      <div class="card-foot">
+        <span class="tip">Ajuste fino: cole o link ou a ficha completa do anúncio para reduzir chute.</span>
+        <button class="btn" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="compras">
+      <div class="card-top"><span class="cat">Hardware e Compras</span></div>
+      <h2>Diagnóstico de gargalo antes de trocar peça</h2>
+      <p class="desc">Ajuda a descobrir se o problema é falta de memória, armazenamento cheio ou configuração.</p>
+      <pre>Tenho este setup: [CPU, RAM, armazenamento, sistema].
+Sintoma principal: [ex.: engasga ao abrir várias abas / demora a iniciar].
+Liste as 3 causas mais prováveis em ordem, o teste rápido para confirmar cada uma e o que compensa fazer antes de gastar.</pre>
+      <div class="card-foot">
+        <span class="tip">Ajuste fino: se for notebook, inclua se o carregador é original e o plano de energia.</span>
+        <button class="btn" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="rotina">
+      <div class="card-top"><span class="cat">Rotina e Estudo</span></div>
+      <h2>Tradução de tema complexo sem infantilizar</h2>
+      <p class="desc">Ideal para contratos, normas técnicas ou conceitos novos que você precisa dominar rápido.</p>
+      <pre>Explique [tema ou texto] para alguém inteligente, porém fora da área.
+Formato:
+- Resumo (até 2 frases)
+- Analogia concreta (sem clichê)
+- 3 pontos que mudam decisão prática
+- O que normalmente é mal interpretado</pre>
+      <div class="card-foot">
+        <span class="tip">Ajuste fino: peça "aponte onde o texto original é ambíguo" se for documento.</span>
+        <button class="btn" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="rotina">
+      <div class="card-top"><span class="cat">Rotina e Estudo</span></div>
+      <h2>Triagem de pendências em bloco</h2>
+      <p class="desc">Transforma lista solta em sequência executável sem prometer produtividade irreal.</p>
+      <pre>Organize estas pendências em um plano de [N] dias, considerando [horas/dia] livres:
+[colar lista]
+Separe em: Fazer agora, Agendar, Cortar/Adiar. Justifique brevemente o critério de prioridade.</pre>
+      <div class="card-foot">
+        <span class="tip">Ajuste fino: marque antes o que tem multa, prazo duro ou bloqueia terceiros.</span>
+        <button class="btn" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="trabalho">
+      <div class="card-top"><span class="cat">Trabalho</span></div>
+      <h2>Auditoria anti-clichê em rascunho</h2>
+      <p class="desc">Passa um pente-fino em texto seu ou de IA para cortar promessas ocas e repetições.</p>
+      <pre>Revise o texto abaixo mantendo meu sentido e voz.
+Corte: introduções óbvias, adjetivos vazios e repetições.
+Aponte ao final os 2 trechos mais fracos e reescreva apenas eles.
+Texto: "[colar]"</pre>
+      <div class="card-foot">
+        <span class="tip">Ajuste fino: funciona bem antes de publicar post, e-mail comercial ou página.</span>
+        <button class="btn" type="button" data-copy>Copiar</button>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">Torres SI · torressi.com.br · danilo@torressi.com.br</div>
+  </footer>
+
+  <script>
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    const count = document.getElementById('count');
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        let visible = 0;
+        cards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.cat === filter;
+          card.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        });
+        count.textContent = `${visible} ${visible === 1 ? 'prompt' : 'prompts'}`;
+      });
+    });
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.closest('.card').querySelector('pre').innerText;
+        await navigator.clipboard.writeText(code);
+        const prev = btn.textContent;
+        btn.textContent = 'Copiado';
+        btn.classList.add('ok');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('ok');
+        }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
