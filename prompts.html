@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompts Práticos de IA — Torres SI</title>
+  <meta name="description" content="Biblioteca gratuita de prompts prontos para copiar e colar. Resolva tarefas do dia a dia com IA sem complicação." />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --border: #e2e8f0;
+      --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+    }
+
+    .nav {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--primary); }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover { color: var(--primary); }
+
+    .hero {
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      color: #dbeafe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: -1.5rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .prompt-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: #dbeafe;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 0.4rem;
+    }
+
+    .prompt-card h2 {
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .prompt-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .prompt-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #1e293b;
+      white-space: pre-wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: var(--primary-hover); }
+    .copy-btn.copied { background: var(--success); }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--card);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="index.html" class="logo">Torres <span>SI</span></a>
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="prompts.html">IA e Prompts</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">Biblioteca Gratuita · Torres SI</span>
+      <h1>Prompts prontos para o dia a dia</h1>
+      <p>Clique em copiar, cole no Gemini, ChatGPT ou Claude, e troque apenas o que está entre colchetes [ ]. Simples e direto.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <article class="prompt-card">
+      <div class="prompt-header">
+        <div>
+          <span class="tag">Trabalho e E-mail</span>
+          <h2>1. Responder mensagem difícil com educação</h2>
+        </div>
+      </div>
+      <p class="prompt-desc">Ideal para cobrar um prazo, recusar um pedido sem brigar ou responder cliente chateado.</p>
+      <div class="prompt-box" id="p1">Atue como um redator objetivo e educado. Preciso responder à mensagem abaixo mantendo firmeza, mas sem soar grosseiro ou formal demais.
+
+Situação: [explique em 1 frase o que aconteceu]
+Mensagem recebida: "[cole a mensagem]"
+O que eu quero dizer: [ex: pedir mais 2 dias de prazo]
+
+Me entregue 2 opções curtas de resposta: uma mais direta e outra mais cordial.</div>
+      <button class="copy-btn" onclick="copyPrompt('p1', this)">Copiar prompt</button>
+    </article>
+
+    <article class="prompt-card">
+      <div class="prompt-header">
+        <div>
+          <span class="tag">Compras e Economia</span>
+          <h2>2. Comparar dois produtos antes de gastar</h2>
+        </div>
+      </div>
+      <p class="prompt-desc">Use antes de comprar celular, notebook, TV ou eletrodoméstico para fugir de marketing enganoso.</p>
+      <div class="prompt-box" id="p2">Compare de forma honesta e sem jargão técnico os produtos [Produto A] e [Produto B].
+
+Meu uso principal é: [ex: trabalho com planilhas, YouTube e jogos leves]
+Meu orçamento máximo é: R$ [valor]
+
+Liste em uma tabela simples: pontos fortes, pontos fracos reais e qual dos dois vale mais a pena para o meu perfil. No final, diga se existe alguma alternativa mais barata que entrega parecido.</div>
+      <button class="copy-btn" onclick="copyPrompt('p2', this)">Copiar prompt</button>
+    </article>
+
+    <article class="prompt-card">
+      <div class="prompt-header">
+        <div>
+          <span class="tag">Aprendizado Rápido</span>
+          <h2>3. Entender qualquer assunto difícil em 5 minutos</h2>
+        </div>
+      </div>
+      <p class="prompt-desc">Ótimo para estudar um tema novo, entender um contrato ou traduzir "tecniquês".</p>
+      <div class="prompt-box" id="p3">Explique o assunto [tema ou texto colado] como se eu fosse um iniciante inteligente, sem usar termos técnicos sem tradução.
+
+Estruture assim:
+1. Resumo em 2 frases diretas.
+2. Uma analogia com algo do dia a dia.
+3. Os 3 pontos que mais importam na prática.
+4. Um erro comum que quem está começando comete.</div>
+      <button class="copy-btn" onclick="copyPrompt('p3', this)">Copiar prompt</button>
+    </article>
+
+    <article class="prompt-card">
+      <div class="prompt-header">
+        <div>
+          <span class="tag">Organização</span>
+          <h2>4. Transformar bagunça em plano da semana</h2>
+        </div>
+      </div>
+      <p class="prompt-desc">Cole todas as suas pendências soltas e peça uma ordem realista para não travar.</p>
+      <div class="prompt-box" id="p4">Tenho as seguintes tarefas pendentes: [liste tudo sem se preocupar com a ordem].
+Meu tempo livre por dia é cerca de [ex: 2 horas à noite].
+
+Organize isso em um plano realista de 5 dias priorizando o que dá resultado primeiro. Destaque o que posso adiar sem prejuízo e o que precisa de atenção imediata.</div>
+      <button class="copy-btn" onclick="copyPrompt('p4', this)">Copiar prompt</button>
+    </article>
+
+    <a href="index.html" class="back-link">← Voltar para a página inicial da Torres SI</a>
+  </main>
+
+  <footer>
+    <p><strong>Torres SI — Soluções em Informática</strong> · torressi.com.br</p>
+    <p style="margin-top: 0.4rem;">Contato: danilo@torressi.com.br</p>
+  </footer>
+
+  <script>
+    function copyPrompt(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = 'Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
