@@ -1,0 +1,16 @@
+{
+  "name": "Torres SI — Tecnologia e Ofertas",
+  "short_name": "Torres SI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "description": "Ofertas de tecnologia com análise técnica, guias práticos e biblioteca de prompts.",
+  "icons": [
+    {
+      "src": "assets/notebook-card.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
