@@ -1,0 +1,76 @@
+{
+  "prompts": [
+    {
+      "categoria": "trabalho",
+      "categoriaLabel": "Trabalho",
+      "titulo": "1. Responder mensagem difícil sem perder a calma",
+      "descricao": "Para cobrar um atraso, recusar um pedido fora do combinado ou responder alguém ríspido sem gerar briga.",
+      "prompt": "Atue como um especialista em comunicação profissional e educada.\nPreciso responder a uma mensagem delicada mantendo firmeza, mas sem soar grosseiro ou frio demais.\n\n- Situação: [explique em 1 ou 2 frases o que aconteceu]\n- Mensagem que recebi: \"[cole a mensagem aqui]\"\n- Meu objetivo: [ex.: pedir mais 2 dias de prazo / cobrar o pagamento pendente / recusar o pedido]\n- Tom desejado: [ex.: cordial e firme / mais informal / bem formal]\n\nRegras:\n- Não use desculpas exageradas nem frases prontas de atendimento automático.\n- Máximo de 5 linhas por opção.\n\nMe entregue 2 versões: uma mais direta e outra mais diplomática, e explique em 1 linha quando usar cada uma.",
+      "dica": "Por que funciona: evita que a IA escreva um textão formal ou peça desculpas demais pelo que você não errou."
+    },
+    {
+      "categoria": "trabalho",
+      "categoriaLabel": "Trabalho",
+      "titulo": "2. Melhorar e revisar um texto antes de enviar",
+      "descricao": "Tira erros de português, corta repetições e deixa seu e-mail, aviso ou proposta muito mais claro.",
+      "prompt": "Revise o texto abaixo mantendo a minha ideia e o meu jeito de falar (não deixe com cara de robô).\n\nMeu público vai ser: [ex.: cliente novo / chefe / grupo de WhatsApp / fornecedor]\n\nFaça em 3 partes:\n1. O texto corrigido e mais claro.\n2. Uma lista curta do que você mudou e por quê (no máximo 3 pontos).\n3. Uma sugestão de assunto/título curto, caso seja e-mail ou aviso.\n\nTexto original:\n\"[cole seu texto aqui]\"",
+      "dica": "Dica: se estiver no celular, pode ditar o texto bagunçado no microfone e deixar a IA organizar."
+    },
+    {
+      "categoria": "trabalho",
+      "categoriaLabel": "Trabalho",
+      "titulo": "3. Estruturar orçamento ou proposta simples",
+      "descricao": "Ajuda quem presta serviço ou vende sob encomenda a mandar uma proposta organizada que passa confiança.",
+      "prompt": "Me ajude a montar uma proposta comercial simples e profissional para enviar por [WhatsApp / e-mail].\n\n- Serviço ou produto: [o que você vai fazer ou entregar]\n- Para quem: [ex.: cliente residencial / loja de bairro]\n- Valor total e forma de pagamento: [ex.: R$ 800, 50% na entrada e 50% na entrega]\n- Prazo estimado: [ex.: 3 dias úteis]\n- O que NÃO está incluído (para evitar dor de cabeça): [ex.: peças extras ou deslocamento fora da cidade]\n\nEntregue o texto pronto para eu copiar e colar, sem termos complicados.",
+      "dica": "Dica: deixar claro o que não está incluído evita quase todo desentendimento depois."
+    },
+    {
+      "categoria": "compras",
+      "categoriaLabel": "Hardware e Compras",
+      "titulo": "4. Comparar dois aparelhos antes de gastar",
+      "descricao": "Serve para notebook, celular, TV ou eletrodoméstico — traduz o \"tecniquês\" da loja em vantagem real.",
+      "prompt": "Compare de forma honesta os produtos abaixo para quem não é especialista em tecnologia.\n\n- Produto A: [nome ou ficha do anúncio]\n- Produto B: [nome ou ficha do anúncio]\n- Meu uso no dia a dia: [ex.: internet, YouTube, planilhas e chamadas de vídeo]\n- Quanto posso gastar no máximo: R$ [valor]\n\nResponda assim:\n1. Uma tabela simples comparando pontos fortes e fracos que realmente importam no uso diário.\n2. Qual peça ou detalhe vai limitar cada um primeiro (memória, tela, bateria, espaço ou durabilidade).\n3. Qual vale mais a pena para o meu perfil e se existe alguma pegadinha comum nesse modelo.\n\nSe você não tiver acesso ao preço de hoje, não invente valores.",
+      "dica": "Dica: copie e cole a descrição técnica do próprio anúncio no lugar do nome para a resposta ser muito mais precisa."
+    },
+    {
+      "categoria": "compras",
+      "categoriaLabel": "Hardware e Compras",
+      "titulo": "5. Descobrir por que o computador está lento",
+      "descricao": "Antes de gastar dinheiro comprando um novo ou trocando peça no chute, faça um diagnóstico guiado.",
+      "prompt": "Meu computador está lento e quero descobrir a causa provável antes de gastar dinheiro.\n\n- Tipo: [notebook / computador de mesa]\n- Sistema: [Windows 10 / Windows 11 / outro]\n- Memória RAM (se souber): [ex.: 4 GB / 8 GB / não sei]\n- Tipo de armazenamento (se souber): [HD / SSD / não sei]\n- O que está acontecendo na prática: [ex.: demora para ligar / trava com muitas abas / faz muito barulho]\n\nMe explique em linguagem simples:\n1. As 3 causas mais prováveis em ordem.\n2. Como eu confiro cada uma passo a passo sem instalar programas duvidosos.\n3. Quando compensa fazer um upgrade barato (como SSD ou memória) e quando já não vale a pena investir.",
+      "dica": "Dica: se não souber a RAM ou o SSD, pergunte primeiro à IA: \"como vejo minha memória e meu SSD no Windows?\"."
+    },
+    {
+      "categoria": "compras",
+      "categoriaLabel": "Hardware e Compras",
+      "titulo": "6. Checar se um anúncio ou oferta parece furada",
+      "descricao": "Ótimo para evitar produto antigo vendido como \"novo\", garantia confusa ou descrição enganosa.",
+      "prompt": "Analise a descrição deste anúncio como se você fosse um técnico amigo tentando me impedir de fazer uma compra ruim.\n\nAnúncio / descrição:\n\"[cole o título e a descrição do anúncio aqui]\"\n\nPreço pedido: R$ [valor]\n\nMe aponte:\n1. O que está bom e claro no anúncio.\n2. Sinais de alerta (ex.: informações faltando, tecnologia antiga, modelo confuso ou garantia vaga).\n3. 3 perguntas objetivas que eu deveria fazer ao vendedor antes de pagar.",
+      "dica": "Dica: nunca mande dados pessoais nem link de pagamento; cole só o texto da descrição do produto."
+    },
+    {
+      "categoria": "rotina",
+      "categoriaLabel": "Rotina e Estudo",
+      "titulo": "7. Traduzir contrato, conta ou texto difícil",
+      "descricao": "Para entender letras miúdas, faturas, regulamentos ou qualquer assunto novo sem palavras complicadas.",
+      "prompt": "Explique o texto ou assunto abaixo como se estivesse conversando com um adulto inteligente que não é da área.\n\nUse esta ordem:\n1. Resumo em 2 frases (o que isso significa na prática).\n2. Os 3 pontos que mais exigem atenção (prazos, multas, taxas ou obrigações).\n3. Uma analogia simples do dia a dia, se ajudar a entender.\n4. O que você achou confuso ou ambíguo e que valeria perguntar para a empresa/profissional.\n\nTexto ou assunto:\n\"[cole o trecho aqui]\"",
+      "dica": "Atenção: não cole CPF, número de cartão ou senhas. Apague esses dados antes de colar o texto."
+    },
+    {
+      "categoria": "rotina",
+      "categoriaLabel": "Rotina e Estudo",
+      "titulo": "8. Organizar uma semana bagunçada de verdade",
+      "descricao": "Pega uma lista solta de tarefas da cabeça e transforma em plano realista para o tempo que você tem.",
+      "prompt": "Tenho várias pendências acumuladas e estou me sentindo perdido(a). Me ajude a organizar sem exagerar na carga diária.\n\n- Minhas tarefas soltas: [liste tudo sem se preocupar com a ordem]\n- Tempo livre real por dia: [ex.: 1 hora e meia à noite]\n- O que tem prazo duro ou gera prejuízo se atrasar: [ex.: pagar conta dia 10]\n\nSepare em:\n1. Fazer primeiro (urgente de verdade).\n2. Agendar para depois (importante, mas não é para hoje).\n3. Pode esperar ou ser descartado sem grande prejuízo.\n\nDepois, distribua em um plano simples de 5 dias.",
+      "dica": "Dica: depois da resposta, se um dia apertar, basta dizer: \"não consegui fazer o dia 2, reorganize o resto\"."
+    },
+    {
+      "categoria": "rotina",
+      "categoriaLabel": "Rotina e Estudo",
+      "titulo": "9. Planejar compras ou refeições dentro do orçamento",
+      "descricao": "Prático para economizar no mercado sem ficar sem ideia do que cozinhar durante a semana.",
+      "prompt": "Monte um plano simples de refeições e lista de compras para [ex.: 5 dias úteis] para [ex.: 2 adultos e 2 crianças].\n\n- Orçamento aproximado para essa parte: R$ [valor]\n- O que já tenho em casa: [ex.: arroz, feijão, óleo e frango]\n- Restrições ou o que não gostamos: [ex.: sem pimenta / sem lactose / nada muito demorado]\n\nEntregue:\n1. Um cardápio prático reaproveitando ingredientes para não estragar comida.\n2. A lista de compras separada por setor (hortifruti, carnes, mercearia).\n3. 2 dicas rápidas para substituir itens caros caso estejam fora de preço no mercado.",
+      "dica": "Dica: você pode tirar uma foto da geladeira/despensa e enviar junto no Gemini ou ChatGPT."
+    }
+  ]
+}
