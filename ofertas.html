@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ofertas e Achados Tech — Torres SI</title>
+  <meta name="description" content="Curadoria de ofertas e achados de tecnologia com resumo rápido, análise técnica honesta e links diretos." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Curadoria Torres SI · Custo-benefício</div>
+      <h1>Ofertas e achados de tecnologia que valem o preço.</h1>
+      <p>Poucos itens, escolhidos a dedo: explicação simples do porquê compensa, detalhe técnico real e aviso honesto de quando não vale a pena.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filtrar ofertas">
+        <button class="chip active" data-filter="all">Todos</button>
+        <button class="chip" data-filter="notebook">Notebooks</button>
+        <button class="chip" data-filter="upgrade">Upgrade / PC</button>
+        <button class="chip" data-filter="periferico">Periféricos</button>
+        <button class="chip" data-filter="gamer">Gamer</button>
+      </div>
+      <span class="meta-count" id="count">Carregando...</span>
+    </div>
+
+    <div id="ofertas-list"></div>
+
+    <p style="font-size: 0.82rem; color: #526071; margin: 2rem 0 1rem;">
+      * Os preços e estoques podem mudar a qualquer momento na loja de destino. Sempre confira o valor final e o vendedor antes de fechar a compra.
+    </p>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="site.js" defer></script>
+  <script>
+    const listEl = document.getElementById('ofertas-list');
+    const countEl = document.getElementById('count');
+    const chips = document.querySelectorAll('.chip');
+    let allOfertas = [];
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function render(filter = 'all') {
+      const items = allOfertas.filter((o) => {
+        const isAtivo = (o.status || 'ativo').toLowerCase() === 'ativo';
+        const matchCat = filter === 'all' || o.categoria === filter;
+        return isAtivo && matchCat;
+      });
+
+      countEl.textContent = `${items.length} ${items.length === 1 ? 'oferta' : 'ofertas'}`;
+
+      if (!items.length) {
+        listEl.innerHTML = '<p style="color:#526071; padding: 1.5rem 0;">Nenhuma oferta ativa nesta categoria no momento.</p>';
+        return;
+      }
+
+      listEl.innerHTML = items.map((item) => `
+        <article class="prompt-card" data-cat="${escapeHtml(item.categoria)}">
+          <div class="card-cat">
+            ${escapeHtml(item.categoriaLabel || item.categoria)} · ${escapeHtml(item.loja)} · Checado em ${escapeHtml(item.data)}
+          </div>
+          <h2>${escapeHtml(item.titulo)}</h2>
+          <p style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin: 0.35rem 0 0.75rem;">
+            ${escapeHtml(item.precoVisto)}
+          </p>
+          <p><strong>Resumo rápido:</strong> ${escapeHtml(item.resumoRapido)}</p>
+          <p style="margin-top: 0.5rem;"><strong>Análise técnica:</strong> ${escapeHtml(item.analiseTecnica)}</p>
+          <p style="margin-top: 0.5rem; color: #526071;"><strong>Não vale a pena para:</strong> ${escapeHtml(item.paraQuemNao)}</p>
+          <div class="card-foot" style="margin-top: 1rem;">
+            <span class="tip">Confira preço e frete direto na loja.</span>
+            <a class="btn-copy" href="${escapeHtml(item.linkAfiliado)}" target="_blank" rel="noopener noreferrer nofollow" style="text-decoration: none;">Ver oferta</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        render(chip.dataset.filter);
+      });
+    });
+
+    fetch('ofertas.json', { cache: 'no-store' })
+      .then((res) => res.json())
+      .then((data) => {
+        allOfertas = Array.isArray(data.ofertas) ? data.ofertas : [];
+        render('all');
+      })
+      .catch(() => {
+        countEl.textContent = '0 ofertas';
+        listEl.innerHTML = '<p style="color:#526071;">Não foi possível carregar as ofertas agora.</p>';
+      });
+  </script>
+</body>
+</html>
