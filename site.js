@@ -1,6 +1,21 @@
 (() => {
   const rawSegment = location.pathname.split("/").filter(Boolean).pop() || "index.html";
   const currentSlug = rawSegment.replace(/\.html$/i, "").toLowerCase();
+  const head = document.head;
+  if (head) {
+    if (!head.querySelector('link[rel="manifest"]')) {
+      const manifest = document.createElement("link");
+      manifest.rel = "manifest";
+      manifest.href = "manifest.json";
+      head.appendChild(manifest);
+    }
+    if (!head.querySelector('meta[name="theme-color"]')) {
+      const theme = document.createElement("meta");
+      theme.name = "theme-color";
+      theme.content = "#0b0f17";
+      head.appendChild(theme);
+    }
+  }
 
   const nav = [
     { href: "index.html", label: "Início" },
