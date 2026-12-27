@@ -79,13 +79,20 @@ header {
 /* Topo / Hero editorial */
 .hero {
   position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
   background:
-    linear-gradient(90deg, rgba(11, 15, 23, 0.92) 0%, rgba(11, 15, 23, 0.65) 55%, rgba(11, 15, 23, 0.85) 100%),
-    url("assets/hero-bg.jpeg") center / cover no-repeat,
+    linear-gradient(90deg, rgba(11, 15, 23, 0.90) 0%, rgba(11, 15, 23, 0.48) 58%, rgba(11, 15, 23, 0.65) 100%),
+    url("assets/hero-bg.jpeg") 70% 62% / cover no-repeat,
     var(--ink);
   color: #f8fafc;
-  padding: 4.5rem 0 3.75rem;
+  padding: 3.5rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero .wrap {
+  width: 100%;
 }
 
 .eyebrow {
