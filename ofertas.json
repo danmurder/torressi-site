@@ -1,0 +1,30 @@
+{
+  "ofertas": [
+    {
+      "status": "ativo",
+      "categoria": "notebook",
+      "categoriaLabel": "Notebook",
+      "titulo": "Notebook Exemplo 16 GB / SSD 512 GB",
+      "precoVisto": "R$ 3.299",
+      "loja": "Amazon",
+      "linkAfiliado": "https://torressi.com.br/notebooks",
+      "resumoRapido": "Boa opção para trabalho, estudos, várias abas abertas e chamadas de vídeo sem engasgar.",
+      "analiseTecnica": "16 GB de RAM evita gargalo no Windows 11, SSD NVMe dá abertura rápida de programas. Ponto de atenção: confira se a tela é IPS/Full HD antes de fechar.",
+      "paraQuemNao": "Quem pretende jogar lançamentos pesados em 3D ou editar vídeos longos em 4K.",
+      "data": "2026-12-27"
+    },
+    {
+      "status": "ativo",
+      "categoria": "upgrade",
+      "categoriaLabel": "Upgrade / PC",
+      "titulo": "SSD NVMe 1 TB Exemplo (Leitura rápida)",
+      "precoVisto": "R$ 389",
+      "loja": "Mercado Livre",
+      "linkAfiliado": "https://torressi.com.br/notebooks",
+      "resumoRapido": "Um dos upgrades com maior impacto real em PC ou notebook antigo que ainda usa HD.",
+      "analiseTecnica": "Formato M.2 NVMe PCIe. Antes de comprar, confirme se a sua placa-mãe ou notebook tem slot M.2 livre compatível.",
+      "paraQuemNao": "Quem já tem SSD NVMe saudável e só está sofrendo por falta de memória RAM.",
+      "data": "2026-12-27"
+    }
+  ]
+}
