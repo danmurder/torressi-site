@@ -1,5 +1,7 @@
 (() => {
-  const path = location.pathname.split("/").pop() || "index.html";
+  const rawSegment = location.pathname.split("/").filter(Boolean).pop() || "index.html";
+  const currentSlug = rawSegment.replace(/\.html$/i, "").toLowerCase();
+
   const nav = [
     { href: "index.html", label: "Início" },
     { href: "prompts.html", label: "Prompts" },
@@ -10,7 +12,9 @@
   if (headerEl) {
     const links = nav
       .map((item) => {
-        const active = path === item.href ? ' class="active"' : "";
+        const itemSlug = item.href.replace(/\.html$/i, "").toLowerCase();
+        const isHome = itemSlug === "index" && (currentSlug === "" || currentSlug === "index");
+        const active = isHome || currentSlug === itemSlug ? ' class="active"' : "";
         return `<a href="${item.href}"${active}>${item.label}</a>`;
       })
       .join("");
