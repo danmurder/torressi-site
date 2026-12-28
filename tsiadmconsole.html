@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive" />
+  <title>Console Interno — Torres SI</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .adm-wrap { max-width: 980px; margin: 32px auto; padding: 0 16px 64px; }
+    .adm-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .adm-badge { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); }
+    .adm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .adm-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px; }
+    .adm-card h2 { font-size: 1rem; margin: 0 0 6px; }
+    .adm-card p { font-size: 0.86rem; color: #94a3b8; margin: 0 0 12px; }
+    .adm-btn { display: inline-block; padding: 8px 12px; border-radius: 8px; background: #38bdf8; color: #0b0f17; font-weight: 700; text-decoration: none; font-size: 0.86rem; border: 0; cursor: pointer; }
+    .adm-btn.sec { background: rgba(255,255,255,0.09); color: #e5e7eb; border: 1px solid rgba(255,255,255,0.14); }
+    .adm-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .adm-field { display: flex; flex-direction: column; gap: 5px; }
+    .adm-field.full { grid-column: 1 / -1; }
+    .adm-field label { font-size: 0.8rem; color: #cbd5e1; }
+    .adm-field input, .adm-field select, .adm-field textarea {
+      background: #0b0f17; color: #e5e7eb; border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px; padding: 9px 10px; font-size: 0.9rem; font-family: inherit;
+    }
+    .adm-out { margin-top: 12px; width: 100%; min-height: 150px; background: #070a10; color: #34d399; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
+    .adm-status { margin-top: 8px; font-size: 0.85rem; color: #fbbf24; }
+    code.k { background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="adm-wrap">
+    <div class="adm-top">
+      <div>
+        <h1 style="margin:0 0 4px;">Console Interno — Torres SI</h1>
+        <div style="color:#94a3b8;font-size:0.9rem;">Atalhos operacionais e apoio de validação para <code class="k">torressi.com.br</code></div>
+      </div>
+      <span class="adm-badge">NOINDEX · FORA DO MENU</span>
+    </div>
+
+    <section class="adm-grid">
+      <div class="adm-card">
+        <h2>Pages CMS</h2>
+        <p>Editar Prompts, Ofertas e Mídia com commit direto na branch <code class="k">main</code>.</p>
+        <a class="adm-btn" href="https://app.pagescms.org/github/danmurder/torressi-site/main" target="_blank" rel="noopener">Abrir Pages CMS</a>
+      </div>
+      <div class="adm-card">
+        <h2>Arquivos JSON no GitHub</h2>
+        <p>Conferência rápida do histórico e estrutura de dados.</p>
+        <a class="adm-btn sec" href="https://github.com/danmurder/torressi-site/blob/main/ofertas.json" target="_blank" rel="noopener">ofertas.json</a>
+        <a class="adm-btn sec" href="https://github.com/danmurder/torressi-site/blob/main/prompts.json" target="_blank" rel="noopener">prompts.json</a>
+      </div>
+      <div class="adm-card">
+        <h2>Configuração CMS</h2>
+        <p>Arquivo <code class="k">.pages.yml</code> na raiz do repositório.</p>
+        <a class="adm-btn sec" href="https://github.com/danmurder/torressi-site/blob/main/.pages.yml" target="_blank" rel="noopener">Ver .pages.yml</a>
+      </div>
+    </section>
+
+    <section class="adm-card">
+      <h2>Gerador e Validador de Item para <code class="k">ofertas.json</code></h2>
+      <p>Como o CMS usa campos de texto em Ofertas, gere aqui o bloco já padronizado para copiar ou conferir antes de salvar.</p>
+
+      <form id="oferta-form" class="adm-form">
+        <div class="adm-field">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="ativo">ativo</option>
+            <option value="encerrado">encerrado</option>
+          </select>
+        </div>
+        <div class="adm-field">
+          <label for="categoria">Categoria (filtro)</label>
+          <select id="categoria">
+            <option value="notebook">notebook</option>
+            <option value="upgrade">upgrade</option>
+            <option value="periferico">periferico</option>
+            <option value="gamer">gamer</option>
+          </select>
+        </div>
+        <div class="adm-field">
+          <label for="categoriaLabel">Rótulo da categoria</label>
+          <input id="categoriaLabel" value="Notebook" required />
+        </div>
+        <div class="adm-field">
+          <label for="precoVisto">Preço visto</label>
+          <input id="precoVisto" placeholder="R$ 3.299" required />
+        </div>
+        <div class="adm-field">
+          <label for="titulo">Nome do produto</label>
+          <input id="titulo" required />
+        </div>
+        <div class="adm-field">
+          <label for="loja">Loja</label>
+          <input id="loja" placeholder="Amazon / Mercado Livre" required />
+        </div>
+        <div class="adm-field full">
+          <label for="linkAfiliado">Link de afiliado (https://)</label>
+          <input id="linkAfiliado" type="url" placeholder="https://..." required />
+        </div>
+        <div class="adm-field full">
+          <label for="resumoRapido">Resumo rápido</label>
+          <textarea id="resumoRapido" rows="2" required></textarea>
+        </div>
+        <div class="adm-field full">
+          <label for="analiseTecnica">Análise técnica</label>
+          <textarea id="analiseTecnica" rows="2" required></textarea>
+        </div>
+        <div class="adm-field">
+          <label for="paraQuemNao">Para quem NÃO vale a pena</label>
+          <input id="paraQuemNao" required />
+        </div>
+        <div class="adm-field">
+          <label for="data">Data (AAAA-MM-DD)</label>
+          <input id="data" value="2026-12-28" pattern="\d{4}-\d{2}-\d{2}" required />
+        </div>
+        <div class="adm-field full" style="flex-direction:row;gap:10px;flex-wrap:wrap;">
+          <button class="adm-btn" type="submit">Gerar JSON validado</button>
+          <button class="adm-btn sec" type="button" id="copiar-json">Copiar JSON</button>
+          <button class="adm-btn sec" type="button" id="auditar-atual">Auditar ofertas.json ao vivo</button>
+        </div>
+      </form>
+
+      <div id="adm-status" class="adm-status"></div>
+      <textarea id="adm-out" class="adm-out" readonly placeholder="O JSON validado ou o relatório de auditoria aparece aqui..."></textarea>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="site.js"></script>
+  <script>
+    const CAT_LABELS = {
+      notebook: "Notebook",
+      upgrade: "Upgrade / PC",
+      periferico: "Periférico",
+      gamer: "Gamer"
+    };
+    const selCat = document.getElementById("categoria");
+    const inpLabel = document.getElementById("categoriaLabel");
+    const out = document.getElementById("adm-out");
+    const statusEl = document.getElementById("adm-status");
+
+    selCat.addEventListener("change", () => {
+      if (CAT_LABELS[selCat.value]) inpLabel.value = CAT_LABELS[selCat.value];
+    });
+
+    document.getElementById("oferta-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dataVal = document.getElementById("data").value.trim();
+      const linkVal = document.getElementById("linkAfiliado").value.trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dataVal)) {
+        statusEl.textContent = "Data inválida: use o formato AAAA-MM-DD.";
+        return;
+      }
+      if (!/^https?:\/\//i.test(linkVal)) {
+        statusEl.textContent = "Link inválido: deve começar com http:// ou https://.";
+        return;
+      }
+      const item = {
+        status: document.getElementById("status").value,
+        categoria: selCat.value,
+        categoriaLabel: inpLabel.value.trim(),
+        titulo: document.getElementById("titulo").value.trim(),
+        precoVisto: document.getElementById("precoVisto").value.trim(),
+        loja: document.getElementById("loja").value.trim(),
+        linkAfiliado: linkVal,
+        resumoRapido: document.getElementById("resumoRapido").value.trim(),
+        analiseTecnica: document.getElementById("analiseTecnica").value.trim(),
+        paraQuemNao: document.getElementById("paraQuemNao").value.trim(),
+        data: dataVal
+      };
+      out.value = JSON.stringify(item, null, 2);
+      statusEl.textContent = "Item validado. Copie e use como referência no Pages CMS.";
+    });
+
+    document.getElementById("copiar-json").addEventListener("click", async () => {
+      if (!out.value.trim()) return;
+      await navigator.clipboard?.writeText(out.value).catch(() => {});
+      statusEl.textContent = "JSON copiado para a área de transferência.";
+    });
+
+    document.getElementById("auditar-atual").addEventListener("click", async () => {
+      statusEl.textContent = "Auditando ofertas.json...";
+      try {
+        const res = await fetch("ofertas.json", { cache: "no-store" });
+        const json = await res.json();
+        const lista = Array.isArray(json.ofertas) ? json.ofertas : [];
+        const problemas = [];
+        lista.forEach((o, i) => {
+          if (!["ativo", "encerrado"].includes(o.status)) problemas.push(`#${i + 1}: status fora do padrão ("${o.status}")`);
+          if (!["notebook", "upgrade", "periferico", "gamer"].includes(o.categoria)) problemas.push(`#${i + 1}: categoria fora do padrão ("${o.categoria}")`);
+          if (!/^https?:\/\//i.test(o.linkAfiliado || "")) problemas.push(`#${i + 1}: linkAfiliado inválido`);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(o.data || "")) problemas.push(`#${i + 1}: data fora de AAAA-MM-DD`);
+        });
+        out.value = JSON.stringify({ totalOfertas: lista.length, problemas }, null, 2);
+        statusEl.textContent = problemas.length ? `Encontrados ${problemas.length} ajuste(s).` : "Tudo certo: 0 problemas encontrados.";
+      } catch (err) {
+        statusEl.textContent = "Falha ao ler ofertas.json: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
