@@ -1,207 +1,732 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="googlebot" content="noindex, nofollow, noarchive" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Console Interno — Torres SI</title>
-  <link rel="stylesheet" href="style.css" />
   <style>
-    .adm-wrap { max-width: 980px; margin: 32px auto; padding: 0 16px 64px; }
-    .adm-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-    .adm-badge { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); }
-    .adm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .adm-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px; }
-    .adm-card h2 { font-size: 1rem; margin: 0 0 6px; }
-    .adm-card p { font-size: 0.86rem; color: #94a3b8; margin: 0 0 12px; }
-    .adm-btn { display: inline-block; padding: 8px 12px; border-radius: 8px; background: #38bdf8; color: #0b0f17; font-weight: 700; text-decoration: none; font-size: 0.86rem; border: 0; cursor: pointer; }
-    .adm-btn.sec { background: rgba(255,255,255,0.09); color: #e5e7eb; border: 1px solid rgba(255,255,255,0.14); }
-    .adm-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .adm-field { display: flex; flex-direction: column; gap: 5px; }
-    .adm-field.full { grid-column: 1 / -1; }
-    .adm-field label { font-size: 0.8rem; color: #cbd5e1; }
-    .adm-field input, .adm-field select, .adm-field textarea {
-      background: #0b0f17; color: #e5e7eb; border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 8px; padding: 9px 10px; font-size: 0.9rem; font-family: inherit;
+    :root {
+      --bg: #070b12;
+      --bg-elevated: #0d1420;
+      --card: #111927;
+      --card-hover: #152033;
+      --input-bg: #090f18;
+      --border: #223047;
+      --border-focus: #38bdf8;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-hover: #38bdf8;
+      --accent-soft: rgba(14, 165, 233, 0.14);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .adm-out { margin-top: 12px; width: 100%; min-height: 150px; background: #070a10; color: #34d399; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
-    .adm-status { margin-top: 8px; font-size: 0.85rem; color: #fbbf24; }
-    code.k { background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 5px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background: radial-gradient(circle at top right, #0f1e36 0%, var(--bg) 42%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header / Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 11, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent-hover);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    /* Hero Header */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .page-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .page-subtitle code {
+      color: #cbd5e1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.85em;
+    }
+
+    .badge-security {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    /* Quick Action Cards */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      border-color: #334a6b;
+      background: var(--card-hover);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .card p code {
+      color: #e2e8f0;
+      background: var(--input-bg);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      font-size: 0.85em;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 42px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04101a;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--input-bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+      background: #0f172a;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: #475569;
+    }
+
+    /* Form / Generator Panel */
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 1.35rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .panel-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .panel-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .panel-body {
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field label span {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.75rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      min-height: 44px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #64748b;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    /* Output JSON Box */
+    .output-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: sticky;
+      top: 5.5rem;
+    }
+
+    .output-header {
+      padding: 0.75rem 1rem;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .output-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .status-pill.ok {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .json-pre {
+      padding: 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 210px;
+    }
+
+    .output-actions {
+      padding: 0.85rem 1rem;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .output-actions .btn {
+      flex: 1;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      background: rgba(15, 23, 42, 0.7);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .panel-body {
+        grid-template-columns: 1fr;
+      }
+      .output-box {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 1.25rem 1rem 2.5rem;
+      }
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .quick-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .panel-header,
+      .panel-body {
+        padding: 1.15rem;
+      }
+      .btn-row .btn,
+      .output-actions .btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
-  <div id="site-header"></div>
 
-  <main class="adm-wrap">
-    <div class="adm-top">
-      <div>
-        <h1 style="margin:0 0 4px;">Console Interno — Torres SI</h1>
-        <div style="color:#94a3b8;font-size:0.9rem;">Atalhos operacionais e apoio de validação para <code class="k">torressi.com.br</code></div>
-      </div>
-      <span class="adm-badge">NOINDEX · FORA DO MENU</span>
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">Torres <span>SI</span></a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="/">Início</a>
+        <a href="/notebooks.html">Notebooks</a>
+        <a href="/checador.html">Checador</a>
+        <a href="/ofertas.html">Ofertas</a>
+        <a href="/prompts.html">Prompts</a>
+      </nav>
     </div>
+  </header>
 
-    <section class="adm-grid">
-      <div class="adm-card">
-        <h2>Pages CMS</h2>
-        <p>Editar Prompts, Ofertas e Mídia com commit direto na branch <code class="k">main</code>.</p>
-        <a class="adm-btn" href="https://app.pagescms.org/github/danmurder/torressi-site/main" target="_blank" rel="noopener">Abrir Pages CMS</a>
+  <main class="container">
+    <!-- Cabeçalho -->
+    <section class="page-header">
+      <div>
+        <h1 class="page-title">Console Interno — Torres SI</h1>
+        <p class="page-subtitle">Atalhos operacionais e validação de dados para <code>torressi.com.br</code></p>
       </div>
-      <div class="adm-card">
-        <h2>Arquivos JSON no GitHub</h2>
-        <p>Conferência rápida do histórico e estrutura de dados.</p>
-        <a class="adm-btn sec" href="https://github.com/danmurder/torressi-site/blob/main/ofertas.json" target="_blank" rel="noopener">ofertas.json</a>
-        <a class="adm-btn sec" href="https://github.com/danmurder/torressi-site/blob/main/prompts.json" target="_blank" rel="noopener">prompts.json</a>
-      </div>
-      <div class="adm-card">
-        <h2>Configuração CMS</h2>
-        <p>Arquivo <code class="k">.pages.yml</code> na raiz do repositório.</p>
-        <a class="adm-btn sec" href="https://github.com/danmurder/torressi-site/blob/main/.pages.yml" target="_blank" rel="noopener">Ver .pages.yml</a>
+      <div class="badge-security">
+        <span class="badge-dot" aria-hidden="true"></span>
+        Protegido • Zero Trust
       </div>
     </section>
 
-    <section class="adm-card">
-      <h2>Gerador e Validador de Item para <code class="k">ofertas.json</code></h2>
-      <p>Como o CMS usa campos de texto em Ofertas, gere aqui o bloco já padronizado para copiar ou conferir antes de salvar.</p>
+    <!-- Atalhos Rápidos -->
+    <div class="section-label">Atalhos Rápidos</div>
+    <section class="quick-grid">
+      <article class="card">
+        <div>
+          <h2>Pages CMS</h2>
+          <p>Editar Prompts, Ofertas e Mídia com commit direto na branch <code>main</code>.</p>
+        </div>
+        <div class="btn-row">
+          <a href="https://app.pagescms.org/" target="_blank" rel="noopener" class="btn btn-primary">Abrir Pages CMS</a>
+        </div>
+      </article>
 
-      <form id="oferta-form" class="adm-form">
-        <div class="adm-field">
-          <label for="status">Status</label>
-          <select id="status">
-            <option value="ativo">ativo</option>
-            <option value="encerrado">encerrado</option>
-          </select>
+      <article class="card">
+        <div>
+          <h2>Arquivos JSON no GitHub</h2>
+          <p>Conferência rápida do histórico e da estrutura de dados publicados.</p>
         </div>
-        <div class="adm-field">
-          <label for="categoria">Categoria (filtro)</label>
-          <select id="categoria">
-            <option value="notebook">notebook</option>
-            <option value="upgrade">upgrade</option>
-            <option value="periferico">periferico</option>
-            <option value="gamer">gamer</option>
-          </select>
+        <div class="btn-row">
+          <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-secondary">ofertas.json</a>
+          <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-secondary">prompts.json</a>
         </div>
-        <div class="adm-field">
-          <label for="categoriaLabel">Rótulo da categoria</label>
-          <input id="categoriaLabel" value="Notebook" required />
-        </div>
-        <div class="adm-field">
-          <label for="precoVisto">Preço visto</label>
-          <input id="precoVisto" placeholder="R$ 3.299" required />
-        </div>
-        <div class="adm-field">
-          <label for="titulo">Nome do produto</label>
-          <input id="titulo" required />
-        </div>
-        <div class="adm-field">
-          <label for="loja">Loja</label>
-          <input id="loja" placeholder="Amazon / Mercado Livre" required />
-        </div>
-        <div class="adm-field full">
-          <label for="linkAfiliado">Link de afiliado (https://)</label>
-          <input id="linkAfiliado" type="url" placeholder="https://..." required />
-        </div>
-        <div class="adm-field full">
-          <label for="resumoRapido">Resumo rápido</label>
-          <textarea id="resumoRapido" rows="2" required></textarea>
-        </div>
-        <div class="adm-field full">
-          <label for="analiseTecnica">Análise técnica</label>
-          <textarea id="analiseTecnica" rows="2" required></textarea>
-        </div>
-        <div class="adm-field">
-          <label for="paraQuemNao">Para quem NÃO vale a pena</label>
-          <input id="paraQuemNao" required />
-        </div>
-        <div class="adm-field">
-          <label for="data">Data (AAAA-MM-DD)</label>
-          <input id="data" value="2026-12-28" pattern="\d{4}-\d{2}-\d{2}" required />
-        </div>
-        <div class="adm-field full" style="flex-direction:row;gap:10px;flex-wrap:wrap;">
-          <button class="adm-btn" type="submit">Gerar JSON validado</button>
-          <button class="adm-btn sec" type="button" id="copiar-json">Copiar JSON</button>
-          <button class="adm-btn sec" type="button" id="auditar-atual">Auditar ofertas.json ao vivo</button>
-        </div>
-      </form>
+      </article>
 
-      <div id="adm-status" class="adm-status"></div>
-      <textarea id="adm-out" class="adm-out" readonly placeholder="O JSON validado ou o relatório de auditoria aparece aqui..."></textarea>
+      <article class="card">
+        <div>
+          <h2>Configuração CMS</h2>
+          <p>Acesso direto ao arquivo <code>.pages.yml</code> na raiz do repositório.</p>
+        </div>
+        <div class="btn-row">
+          <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-secondary">Ver .pages.yml</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Gerador e Validador -->
+    <div class="section-label">Ferramenta de Padronização</div>
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Gerador e Validador de Item para <code>ofertas.json</code></h2>
+          <p>Preencha os campos abaixo para gerar o bloco JSON padronizado e conferir antes de salvar no CMS.</p>
+        </div>
+        <button type="button" id="btnLimpar" class="btn btn-ghost">Limpar campos</button>
+      </div>
+
+      <div class="panel-body">
+        <!-- Formulário -->
+        <div>
+          <form id="ofertaForm" class="form-grid" onsubmit="return false;">
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status">
+                <option value="ativo">ativo</option>
+                <option value="pausado">pausado</option>
+                <option value="esgotado">esgotado</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="categoria">Categoria (filtro)</label>
+              <select id="categoria">
+                <option value="notebook">notebook</option>
+                <option value="pc">pc</option>
+                <option value="monitor">monitor</option>
+                <option value="periferico">periferico</option>
+                <option value="ssd">ssd / memoria</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="categoriaLabel">Rótulo da categoria</label>
+              <input id="categoriaLabel" type="text" placeholder="Ex.: Notebook" value="Notebook" />
+            </div>
+
+            <div class="field">
+              <label for="preco">Preço visto <span>ex.: R$ 3.299</span></label>
+              <input id="preco" type="text" placeholder="R$ 3.299" />
+            </div>
+
+            <div class="field full">
+              <label for="nome">Nome do produto</label>
+              <input id="nome" type="text" placeholder="Ex.: Lenovo IdeaPad Slim 3 i5-12450H 16GB 512GB SSD" />
+            </div>
+
+            <div class="field">
+              <label for="loja">Loja</label>
+              <input id="loja" type="text" placeholder="Amazon / Mercado Livre" />
+            </div>
+
+            <div class="field">
+              <label for="selo">Selo / Destaque <span>opcional</span></label>
+              <input id="selo" type="text" placeholder="Ex.: Custo-benefício" />
+            </div>
+
+            <div class="field full">
+              <label for="link">Link de afiliado (https://)</label>
+              <input id="link" type="url" placeholder="https://..." />
+            </div>
+
+            <div class="field full">
+              <label for="observacao">Resumo rápido / Specs <span>opcional</span></label>
+              <textarea id="observacao" placeholder="Ex.: Tela IPS 15.6&quot;, ótimo para trabalho e estudos, SSD NVMe expansível."></textarea>
+            </div>
+          </form>
+
+          <p class="hint" id="validationHint">
+            Preencha pelo menos <strong>Nome do produto</strong>, <strong>Preço visto</strong>, <strong>Loja</strong> e um <strong>Link https://</strong> válido.
+          </p>
+        </div>
+
+        <!-- Preview JSON -->
+        <aside class="output-box" aria-live="polite">
+          <div class="output-header">
+            <span class="output-title">Preview JSON</span>
+            <span id="statusPill" class="status-pill">Faltam campos</span>
+          </div>
+          <pre id="jsonOutput" class="json-pre"></pre>
+          <div class="output-actions">
+            <button type="button" id="btnCopiar" class="btn btn-primary">Copiar JSON</button>
+          </div>
+        </aside>
+      </div>
     </section>
   </main>
 
-  <div id="site-footer"></div>
-  <script src="site.js"></script>
   <script>
-    const CAT_LABELS = {
-      notebook: "Notebook",
-      upgrade: "Upgrade / PC",
-      periferico: "Periférico",
-      gamer: "Gamer"
+    const fields = {
+      status: document.getElementById("status"),
+      categoria: document.getElementById("categoria"),
+      categoriaLabel: document.getElementById("categoriaLabel"),
+      preco: document.getElementById("preco"),
+      nome: document.getElementById("nome"),
+      loja: document.getElementById("loja"),
+      selo: document.getElementById("selo"),
+      link: document.getElementById("link"),
+      observacao: document.getElementById("observacao")
     };
-    const selCat = document.getElementById("categoria");
-    const inpLabel = document.getElementById("categoriaLabel");
-    const out = document.getElementById("adm-out");
-    const statusEl = document.getElementById("adm-status");
 
-    selCat.addEventListener("change", () => {
-      if (CAT_LABELS[selCat.value]) inpLabel.value = CAT_LABELS[selCat.value];
-    });
+    const jsonOutput = document.getElementById("jsonOutput");
+    const statusPill = document.getElementById("statusPill");
+    const validationHint = document.getElementById("validationHint");
+    const btnCopiar = document.getElementById("btnCopiar");
+    const btnLimpar = document.getElementById("btnLimpar");
 
-    document.getElementById("oferta-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const dataVal = document.getElementById("data").value.trim();
-      const linkVal = document.getElementById("linkAfiliado").value.trim();
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(dataVal)) {
-        statusEl.textContent = "Data inválida: use o formato AAAA-MM-DD.";
-        return;
-      }
-      if (!/^https?:\/\//i.test(linkVal)) {
-        statusEl.textContent = "Link inválido: deve começar com http:// ou https://.";
-        return;
-      }
-      const item = {
-        status: document.getElementById("status").value,
-        categoria: selCat.value,
-        categoriaLabel: inpLabel.value.trim(),
-        titulo: document.getElementById("titulo").value.trim(),
-        precoVisto: document.getElementById("precoVisto").value.trim(),
-        loja: document.getElementById("loja").value.trim(),
-        linkAfiliado: linkVal,
-        resumoRapido: document.getElementById("resumoRapido").value.trim(),
-        analiseTecnica: document.getElementById("analiseTecnica").value.trim(),
-        paraQuemNao: document.getElementById("paraQuemNao").value.trim(),
-        data: dataVal
+    function gerarJSON() {
+      const obj = {
+        status: fields.status.value,
+        categoria: fields.categoria.value,
+        categoria_label: fields.categoriaLabel.value.trim(),
+        nome: fields.nome.value.trim(),
+        preco: fields.preco.value.trim(),
+        loja: fields.loja.value.trim(),
+        selo: fields.selo.value.trim(),
+        link: fields.link.value.trim(),
+        observacao: fields.observacao.value.trim()
       };
-      out.value = JSON.stringify(item, null, 2);
-      statusEl.textContent = "Item validado. Copie e use como referência no Pages CMS.";
+
+      if (!obj.selo) delete obj.selo;
+      if (!obj.observacao) delete obj.observacao;
+
+      jsonOutput.textContent = JSON.stringify(obj, null, 2);
+
+      const faltam = [];
+      if (!obj.nome) faltam.push("Nome do produto");
+      if (!obj.preco) faltam.push("Preço visto");
+      if (!obj.loja) faltam.push("Loja");
+      if (!obj.link || !obj.link.startsWith("https://")) faltam.push("Link https:// válido");
+
+      if (faltam.length === 0) {
+        statusPill.textContent = "Pronto para copiar";
+        statusPill.classList.add("ok");
+        validationHint.innerHTML = "Tudo válido. Clique em <strong>Copiar JSON</strong> e cole no <code>ofertas.json</code>.";
+      } else {
+        statusPill.textContent = "Faltam campos";
+        statusPill.classList.remove("ok");
+        validationHint.innerHTML = "Pendente: <strong>" + faltam.join(", ") + "</strong>.";
+      }
+    }
+
+    Object.values(fields).forEach(el => {
+      el.addEventListener("input", gerarJSON);
+      el.addEventListener("change", gerarJSON);
     });
 
-    document.getElementById("copiar-json").addEventListener("click", async () => {
-      if (!out.value.trim()) return;
-      await navigator.clipboard?.writeText(out.value).catch(() => {});
-      statusEl.textContent = "JSON copiado para a área de transferência.";
-    });
-
-    document.getElementById("auditar-atual").addEventListener("click", async () => {
-      statusEl.textContent = "Auditando ofertas.json...";
+    btnCopiar.addEventListener("click", async () => {
       try {
-        const res = await fetch("ofertas.json", { cache: "no-store" });
-        const json = await res.json();
-        const lista = Array.isArray(json.ofertas) ? json.ofertas : [];
-        const problemas = [];
-        lista.forEach((o, i) => {
-          if (!["ativo", "encerrado"].includes(o.status)) problemas.push(`#${i + 1}: status fora do padrão ("${o.status}")`);
-          if (!["notebook", "upgrade", "periferico", "gamer"].includes(o.categoria)) problemas.push(`#${i + 1}: categoria fora do padrão ("${o.categoria}")`);
-          if (!/^https?:\/\//i.test(o.linkAfiliado || "")) problemas.push(`#${i + 1}: linkAfiliado inválido`);
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(o.data || "")) problemas.push(`#${i + 1}: data fora de AAAA-MM-DD`);
-        });
-        out.value = JSON.stringify({ totalOfertas: lista.length, problemas }, null, 2);
-        statusEl.textContent = problemas.length ? `Encontrados ${problemas.length} ajuste(s).` : "Tudo certo: 0 problemas encontrados.";
-      } catch (err) {
-        statusEl.textContent = "Falha ao ler ofertas.json: " + err.message;
+        await navigator.clipboard.writeText(jsonOutput.textContent);
+        const original = btnCopiar.textContent;
+        btnCopiar.textContent = "Copiado!";
+        setTimeout(() => { btnCopiar.textContent = original; }, 1600);
+      } catch (e) {
+        alert("Não foi possível copiar automaticamente. Selecione o texto no Preview JSON e copie manualmente.");
       }
     });
+
+    btnLimpar.addEventListener("click", () => {
+      fields.preco.value = "";
+      fields.nome.value = "";
+      fields.loja.value = "";
+      fields.selo.value = "";
+      fields.link.value = "";
+      fields.observacao.value = "";
+      gerarJSON();
+    });
+
+    gerarJSON();
   </script>
 </body>
 </html>
