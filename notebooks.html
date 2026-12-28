@@ -59,7 +59,7 @@
       <div id="ad-resultado" style="margin-top: 1.5rem;" aria-live="polite"></div>
     </section>
 
-    <!-- BLOCO 2: TRIAGEM POR PERFIL (JÁ EXISTENTE) -->
+    <!-- BLOCO 2: TRIAGEM POR PERFIL -->
     <section id="raio-x" class="diag-box">
       <div class="card-cat">Diagnóstico por Perfil</div>
       <h2 class="section-title">Ainda não achou um anúncio? Simule o que procurar</h2>
@@ -209,7 +209,7 @@
         // 1. Memória RAM
         const ramMatch = t.match(/\b(4|8|12|16|20|24|32|64)\s*gb\b/);
         if (/\b4\s*gb\b/.test(t)) {
-          alertas.push("Memória RAM de 4 GB: muito pouca hoje em dia; vai engasgar até com navegador e YouTube abertos.");
+          alertas.push("Memória RAM de 4 GB: muito pouca hoje em dia; tende a engasgar até com navegador e YouTube abertos.");
           riscoScore += 3;
         } else if (/\b8\s*gb\b/.test(t)) {
           if (uso === "pesado") {
@@ -234,11 +234,11 @@
 
         // 2. Armazenamento
         if (/emmc/.test(t)) {
-          alertas.push("Armazenamento eMMC: muito lento e geralmente soldado. Fuja se for seu computador principal.");
+          alertas.push("Armazenamento eMMC: muito lento e geralmente soldado. Evite se for seu computador principal.");
           riscoScore += 3;
           explicacoes.push("eMMC parece SSD no anúncio, mas funciona mais devagar e enche rápido com atualizações do Windows.");
         } else if (/\bhd\b|\bhdd\b/.test(t) && !/ssd/.test(t)) {
-          alertas.push("Usa HD mecânico antigo (sem SSD): o Windows vai demorar para ligar e abrir programas.");
+          alertas.push("Usa HD mecânico antigo (sem SSD): o Windows tende a demorar para ligar e abrir programas.");
           riscoScore += 2;
         } else if (/ssd/.test(t)) {
           if (/nvme|m\.2/.test(t)) {
@@ -295,25 +295,58 @@
           }
         }
 
-        // 4. Tela
+        // 4. Placa de vídeo (GPU)
+        const gpuMatch = t.match(/\b(rtx\s*\d{4}|gtx\s*\d{3,4}|rx\s*\d{4}|mx\s*\d{3})\b/);
+        if (gpuMatch) {
+          pontosBons.push(`Placa de vídeo dedicada identificada (${gpuMatch[1].toUpperCase()}): ajuda em jogos, edição e IA.`);
+        } else if (uso === "pesado") {
+          alertas.push("Para edição de vídeo, jogos ou IA, não foi identificada placa de vídeo dedicada (RTX/GTX/RX) no texto.");
+          riscoScore += 2;
+        }
+
+        // 5. Tela e taxa de atualização
         if (/\btn\b/.test(t)) {
           alertas.push("Tela TN: as cores ficam lavadas se você olhar de lado e cansa mais a vista em uso longo.");
           riscoScore += 1;
+        } else if (/\boled\b/.test(t)) {
+          pontosBons.push("Tela OLED: contraste e qualidade de cor excelentes para mídia e edição.");
         } else if (/\bips\b|wva/.test(t)) {
           pontosBons.push("Tela IPS/WVA: melhor conforto visual e cores mais fieis.");
         }
+
+        if (/(120|144|165|240)\s*hz/.test(t)) {
+          pontosBons.push("Tela de alta taxa de atualização (120Hz+): imagem mais fluida.");
+        }
+        if (/100%\s*srgb/.test(t)) {
+          pontosBons.push("Boa fidelidade de cores (100% sRGB): ótimo para quem edita fotos/vídeos.");
+        }
+
         if (/full\s*hd|fhd|1920\s*[x×]\s*1080/.test(t)) {
           pontosBons.push("Resolução Full HD (1920×1080): mais nitidez e espaço na tela.");
         } else if (/1366\s*[x×]\s*768|\bhd\b/.test(t) && !/full\s*hd/.test(t)) {
           alertas.push("Tela HD básica (1366×768): imagem menos nítida que Full HD.");
         }
 
-        // 5. Faixa de preço
+        // 6. Sistema operacional
+        if (/linux|keepos|endless\s*os|\bdos\b|freedos/.test(t) && !/windows/.test(t)) {
+          alertas.push("Vem com Linux/FreeDOS (sem Windows instalado): não é defeito, mas se você precisa de Windows terá que instalar por fora.");
+          explicacoes.push("Notebooks com Linux costumam ser mais baratos, mas exigem configurar o Windows depois se você depender dele.");
+        }
+
+        // 7. Carregador / USB-C / bateria
+        if (/usb[-\s]?c|thunderbolt/.test(t)) {
+          pontosBons.push("Cita conexão USB-C/Thunderbolt: mais praticidade para monitores, hubs ou carregamento.");
+        }
+        if (/\b(180|200|230|240|300)\s*w\b/.test(t)) {
+          pontosBons.push("Fonte de alta potência citada — comum em modelos mais robustos (atenção ao peso para levar na mochila).");
+        }
+
+        // 8. Faixa de preço
         if (preco !== null) {
           if (preco < 1700) {
             alertas.push(`Preço de R$ ${preco.toLocaleString("pt-BR")} está muito baixo para notebook novo — redobre a atenção com produto usado, reembalado ou golpe.`);
             riscoScore += 2;
-          } else if (preco > 3800 && /\b8\s*gb\b/.test(t) && !/rtx|gtx/.test(t)) {
+          } else if (preco > 3800 && /\b8\s*gb\b/.test(t) && !gpuMatch) {
             alertas.push(`Preço de R$ ${preco.toLocaleString("pt-BR")} parece salgado para apenas 8 GB de RAM sem placa de vídeo dedicada.`);
             riscoScore += 2;
           }
