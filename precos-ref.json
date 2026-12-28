@@ -1,0 +1,65 @@
+{
+  "atualizadoEm": "2026-12-28",
+  "modelos": [
+    {
+      "nome": "Acer Nitro V16 (RTX 5050 / 16GB)",
+      "keywords": ["nitro v16", "rtx 5050"],
+      "min": 5800,
+      "alvo": 6500,
+      "max": 7400,
+      "obs": "Com Linux costuma aparecer mais barato à vista; se for com Windows, o teto sobe um pouco."
+    },
+    {
+      "nome": "Predator Helios Neo 16 (RTX 5070 / 32GB)",
+      "keywords": ["helios neo", "rtx 5070"],
+      "min": 11500,
+      "alvo": 13000,
+      "max": 14800,
+      "obs": "Linha entusiasta; compare promoções à vista no Pix vs. parcelado antes de fechar."
+    }
+  ],
+  "tiersGpu": [
+    {
+      "nome": "Notebook com RTX 5050",
+      "regex": "rtx\\s*5050",
+      "min": 5500,
+      "alvo": 6500,
+      "max": 7600
+    },
+    {
+      "nome": "Notebook com RTX 5060",
+      "regex": "rtx\\s*5060",
+      "min": 6800,
+      "alvo": 8000,
+      "max": 9500
+    },
+    {
+      "nome": "Notebook com RTX 5070",
+      "regex": "rtx\\s*5070",
+      "min": 10500,
+      "alvo": 12800,
+      "max": 15000
+    },
+    {
+      "nome": "Notebook com RTX 4050",
+      "regex": "rtx\\s*4050",
+      "min": 4600,
+      "alvo": 5400,
+      "max": 6400
+    },
+    {
+      "nome": "Notebook com RTX 4060",
+      "regex": "rtx\\s*4060",
+      "min": 5800,
+      "alvo": 6900,
+      "max": 8200
+    },
+    {
+      "nome": "Notebook de entrada/intermediário (sem GPU dedicada)",
+      "regex": "sem_gpu",
+      "min": 2100,
+      "alvo": 2900,
+      "max": 3800
+    }
+  ]
+}
