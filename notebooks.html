@@ -357,14 +357,28 @@
           pontosBons.push("Fonte de alta potência citada — comum em modelos mais robustos (atenção ao peso para levar na mochila).");
         }
 
-        // 8. Faixa de preço
+        // 8. Faixa de preço (estimativa estática por tier + alerta de extremos)
+        let comentarioPreco = null;
         if (preco !== null) {
+          const precoFmt = `R$ ${preco.toLocaleString("pt-BR")}`;
+          const temGpuForte = Boolean(gpuMatch);
+
           if (preco < 1700) {
-            alertas.push(`Preço de R$ ${preco.toLocaleString("pt-BR")} está muito baixo para notebook novo — redobre a atenção com produto usado, reembalado ou golpe.`);
+            alertas.push(`Preço de ${precoFmt} está muito baixo para notebook novo — redobre a atenção com usado, reembalado ou golpe.`);
             riscoScore += 2;
-          } else if (preco > 3800 && tem8Ram && !gpuMatch) {
-            alertas.push(`Preço de R$ ${preco.toLocaleString("pt-BR")} parece salgado para apenas 8 GB de RAM sem placa de vídeo dedicada.`);
+            comentarioPreco = `Abaixo do piso comum para novo (${precoFmt}).`;
+          } else if (temGpuForte) {
+            comentarioPreco = `Notebook com GPU dedicada (${precoFmt}): avalie contra o histórico recente do modelo exato (promoções à vista vs. parcelado) e compare com concorrentes da mesma placa.`;
+            if (preco > 9500 && !/5070|5080|5090|4080|4090/.test(t)) {
+              alertas.push(`Preço de ${precoFmt} pede comparação rigorosa: confirme se não há modelos da mesma GPU mais baratos à vista.`);
+              riscoScore += 1;
+            }
+          } else if (preco > 3800 && tem8Ram) {
+            alertas.push(`Preço de ${precoFmt} parece alto para 8 GB de RAM sem GPU dedicada.`);
             riscoScore += 2;
+            comentarioPreco = `Acima da referência para configuração básica sem GPU (${precoFmt}).`;
+          } else {
+            comentarioPreco = `Preço informado: ${precoFmt} (referência estática — compare à vista vs. parcelado antes de fechar).`;
           }
         }
 
