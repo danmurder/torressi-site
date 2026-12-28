@@ -70,7 +70,7 @@
       "titulo": "9. Planejar compras ou refeições dentro do orçamento",
       "descricao": "Prático para economizar no mercado sem ficar sem ideia do que cozinhar durante a semana.",
       "prompt": "Monte um plano simples de refeições e lista de compras para [ex.: 5 dias úteis] para [ex.: 2 adultos e 2 crianças].\n\n- Orçamento aproximado para essa parte: R$ [valor]\n- O que já tenho em casa: [ex.: arroz, feijão, óleo e frango]\n- Restrições ou o que não gostamos: [ex.: sem pimenta / sem lactose / nada muito demorado]\n\nEntregue:\n1. Um cardápio prático reaproveitando ingredientes para não estragar comida.\n2. A lista de compras separada por setor (hortifruti, carnes, mercearia).\n3. 2 dicas rápidas para substituir itens caros caso estejam fora de preço no mercado.",
-      "dica": "Dica: você pode tirar uma foto da geladeira/despensa e enviar junto no Gemini ou ChatGPT."
+      "dica": "Dica: você pode tirar uma foto da geladeira/despensa e enviar junto no Gemini ou ChatGPT.."
     }
   ]
 }
