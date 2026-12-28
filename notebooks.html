@@ -206,12 +206,27 @@
         const explicacoes = [];
         let riscoScore = 0;
 
-        // 1. Memória RAM
-        const ramMatch = t.match(/\b(4|8|12|16|20|24|32|64)\s*gb\b/);
-        if (/\b4\s*gb\b/.test(t)) {
+        // 1. Memória RAM (priorizando RAM/DDR do sistema e evitando confundir com VRAM da GPU)
+        const textoSemGpuGb = t.replace(
+          /\b(?:rtx|gtx|rx|arc|quadro|mx)\s*[a-z0-9-]*\s*\d+\s*(?:ti|super)?\s*(?:laptop|mobile|gpu)?\s*\d+\s*gb\b/g,
+          " "
+        );
+
+        const ramExplicita = textoSemGpuGb.match(
+          /\b(4|8|12|16|20|24|32|48|64|96|128)\s*gb\s*(?:ddr[345]|lpddr[345x]*|ram|de\s*ram)\b|\b(?:ram|memoria\s*ram|ddr[345]|lpddr[345x]*)[:\s-]*(4|8|12|16|20|24|32|48|64|96|128)\s*gb\b/
+        );
+        const ramFallback = textoSemGpuGb.match(/\b(4|8|12|16|20|24|32|48|64)\s*gb\b/);
+        const ramGb = ramExplicita
+          ? parseInt(ramExplicita[1] || ramExplicita[2], 10)
+          : (ramFallback ? parseInt(ramFallback[1], 10) : null);
+
+        const tem8Ram = ramGb === 8;
+        const tem4Ram = ramGb === 4;
+
+        if (tem4Ram) {
           alertas.push("Memória RAM de 4 GB: muito pouca hoje em dia; tende a engasgar até com navegador e YouTube abertos.");
           riscoScore += 3;
-        } else if (/\b8\s*gb\b/.test(t)) {
+        } else if (tem8Ram) {
           if (uso === "pesado") {
             alertas.push("8 GB de RAM para edição/jogos/IA é insuficiente.");
             riscoScore += 2;
@@ -220,8 +235,8 @@
             riscoScore += 1;
           }
           explicacoes.push("RAM soldada significa que a memória vem colada na placa e não dá para trocar no futuro.");
-        } else if (/\b(16|20|24|32|64)\s*gb\b/.test(t)) {
-          pontosBons.push(`Ótima quantidade de memória RAM (${ramMatch[1]} GB): garante folga para várias abas e programas.`);
+        } else if (ramGb && ramGb >= 16) {
+          pontosBons.push(`Ótima quantidade de memória RAM (${ramGb} GB): garante folga para várias abas e programas.`);
         } else {
           alertas.push("O anúncio não deixa claro quanta memória RAM tem — sinal de alerta para perguntar antes de pagar.");
           riscoScore += 1;
@@ -231,7 +246,7 @@
           alertas.push("O texto menciona peça/memória soldada: verifique se isso impede upgrade futuro.");
           riscoScore += 1;
         }
-
+        
         // 2. Armazenamento
         if (/emmc/.test(t)) {
           alertas.push("Armazenamento eMMC: muito lento e geralmente soldado. Evite se for seu computador principal.");
@@ -295,10 +310,11 @@
           }
         }
 
-        // 4. Placa de vídeo (GPU)
-        const gpuMatch = t.match(/\b(rtx\s*\d{4}|gtx\s*\d{3,4}|rx\s*\d{4}|mx\s*\d{3})\b/);
+        // 4. Placa de vídeo (GPU + VRAM quando informada)
+        const gpuMatch = t.match(/\b(rtx\s*\d{4}|gtx\s*\d{3,4}|rx\s*\d{4}|mx\s*\d{3})(?:\s*(?:ti|super))?(?:\s*(?:laptop|gpu)?\s*(\d+)\s*gb)?\b/);
         if (gpuMatch) {
-          pontosBons.push(`Placa de vídeo dedicada identificada (${gpuMatch[1].toUpperCase()}): ajuda em jogos, edição e IA.`);
+          const vramTxt = gpuMatch[2] ? ` (${gpuMatch[2]} GB de VRAM)` : "";
+          pontosBons.push(`Placa de vídeo dedicada identificada (${gpuMatch[1].toUpperCase()}${vramTxt}): ajuda em jogos, edição e IA.`);
         } else if (uso === "pesado") {
           alertas.push("Para edição de vídeo, jogos ou IA, não foi identificada placa de vídeo dedicada (RTX/GTX/RX) no texto.");
           riscoScore += 2;
@@ -346,7 +362,7 @@
           if (preco < 1700) {
             alertas.push(`Preço de R$ ${preco.toLocaleString("pt-BR")} está muito baixo para notebook novo — redobre a atenção com produto usado, reembalado ou golpe.`);
             riscoScore += 2;
-          } else if (preco > 3800 && /\b8\s*gb\b/.test(t) && !gpuMatch) {
+          } else if (preco > 3800 && tem8Ram && !gpuMatch) {
             alertas.push(`Preço de R$ ${preco.toLocaleString("pt-BR")} parece salgado para apenas 8 GB de RAM sem placa de vídeo dedicada.`);
             riscoScore += 2;
           }
