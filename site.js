@@ -252,3 +252,9 @@
     const hits = fuse.search(query, { limit: 8 });
     if (!hits.length) {
       resultsEl.innerHTML
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+})();
