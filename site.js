@@ -1,4 +1,37 @@
 (() => {
+  // =========================================================================
+  // CONFIGURAÇÃO CENTRAL DO SITE — edite só aqui para atualizar todas as páginas
+  // =========================================================================
+  const SITE_CONFIG = {
+    brandPrefix: "Torres ",
+    brandHighlight: "SI",
+    brandFull: "Torres SI — Soluções em Informática",
+    domain: "torressi.com.br",
+    email: "contato@torressi.com.br",
+    year: new Date().getFullYear(),
+    themeColor: "#0b0f17",
+    manifestHref: "manifest.json",
+    searchIndexUrl: "search-index.json",
+    fuseCdnUrl: "https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js",
+    affiliateNote:
+      "Transparência: alguns links podem ser de afiliados e gerar comissão sem custo extra para você.",
+    nav: [
+      { href: "index.html", label: "Início" },
+      { href: "notebooks.html", label: "Notebooks" },
+      { href: "checador.html", label: "Checador" },
+      { href: "ofertas.html", label: "Ofertas" },
+      { href: "prompts.html", label: "Prompts" },
+    ],
+    // Quando criar a página sobre.html / privacidade.html, basta descomentar abaixo:
+    footerLinks: [
+      // { href: "sobre.html", label: "Sobre e Privacidade" },
+      { href: "ofertas.html", label: "Ofertas" },
+      { href: "prompts.html", label: "Prompts" },
+    ],
+  };
+
+  window.TSI_CONFIG = SITE_CONFIG;
+
   const rawSegment = location.pathname.split("/").filter(Boolean).pop() || "index.html";
   const currentSlug = rawSegment.replace(/\.html$/i, "").toLowerCase();
   const head = document.head;
@@ -7,17 +40,17 @@
     if (!head.querySelector('link[rel="manifest"]')) {
       const manifest = document.createElement("link");
       manifest.rel = "manifest";
-      manifest.href = "manifest.json";
+      manifest.href = SITE_CONFIG.manifestHref;
       head.appendChild(manifest);
     }
     if (!head.querySelector('meta[name="theme-color"]')) {
       const theme = document.createElement("meta");
       theme.name = "theme-color";
-      theme.content = "#0b0f17";
+      theme.content = SITE_CONFIG.themeColor;
       head.appendChild(theme);
     }
 
-    // Estilos da busca injetados automaticamente (tema #0b0f17)
+    // Estilos da busca e rodapé injetados automaticamente
     if (!document.getElementById("tsi-search-styles")) {
       const style = document.createElement("style");
       style.id = "tsi-search-styles";
@@ -121,6 +154,20 @@
           cursor: pointer;
         }
         .tsi-sr-empty { padding: 14px; text-align: center; font-size: 0.85rem; color: #94a3b8; }
+        .tsi-footer-inner {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .tsi-footer-inner a {
+          color: inherit;
+          text-decoration: underline;
+          text-underline-offset: 2px;
+        }
+        .tsi-footer-note {
+          font-size: 0.8rem;
+          opacity: 0.78;
+        }
         @media (max-width: 720px) {
           .tsi-search-input { width: 140px; }
           .tsi-search-input:focus { width: 180px; }
@@ -131,17 +178,9 @@
     }
   }
 
-  const nav = [
-    { href: "index.html", label: "Início" },
-    { href: "notebooks.html", label: "Notebooks" },
-    { href: "checador.html", label: "Checador" },
-    { href: "ofertas.html", label: "Ofertas" },
-    { href: "prompts.html", label: "Prompts" },
-  ];
-
   const headerEl = document.getElementById("site-header");
   if (headerEl) {
-    const links = nav
+    const links = SITE_CONFIG.nav
       .map((item) => {
         const itemSlug = item.href.replace(/\.html$/i, "").toLowerCase();
         const isHome = itemSlug === "index" && (currentSlug === "" || currentSlug === "index");
@@ -153,7 +192,7 @@
     headerEl.innerHTML = `
       <header>
         <div class="wrap nav">
-          <a class="brand" href="index.html">Torres <span>SI</span></a>
+          <a class="brand" href="index.html">${SITE_CONFIG.brandPrefix}<span>${SITE_CONFIG.brandHighlight}</span></a>
           <nav class="nav-links">${links}</nav>
           <div class="tsi-search-wrap">
             <input
@@ -174,10 +213,19 @@
 
   const footerEl = document.getElementById("site-footer");
   if (footerEl) {
+    const extraLinks = SITE_CONFIG.footerLinks
+      .map((l) => `<a href="${l.href}">${l.label}</a>`)
+      .join(" · ");
+
     footerEl.innerHTML = `
       <footer>
-        <div class="wrap">
-          Torres SI — Soluções em Informática · torressi.com.br · danilo@torressi.com.br
+        <div class="wrap tsi-footer-inner">
+          <div>
+            © ${SITE_CONFIG.year} ${SITE_CONFIG.brandFull} · ${SITE_CONFIG.domain} ·
+            <a href="mailto:${SITE_CONFIG.email}">${SITE_CONFIG.email}</a>
+            ${extraLinks ? ` · ${extraLinks}` : ""}
+          </div>
+          ${SITE_CONFIG.affiliateNote ? `<div class="tsi-footer-note">${SITE_CONFIG.affiliateNote}</div>` : ""}
         </div>
       </footer>
     `;
@@ -204,8 +252,8 @@
     new Promise((resolve, reject) => {
       if (window.Fuse) return resolve(window.Fuse);
       const s = document.createElement("script");
-      // Se quiser offline 100%, salve o fuse.min.js em assets/ e troque o src para "assets/fuse.min.js"
-      s.src = "https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js";
+      // Se quiser offline 100%, salve o fuse.min.js em assets/ e troque fuseCdnUrl no SITE_CONFIG
+      s.src = SITE_CONFIG.fuseCdnUrl;
       s.async = true;
       s.onload = () => resolve(window.Fuse);
       s.onerror = reject;
@@ -218,7 +266,7 @@
     try {
       const [FuseLib, res] = await Promise.all([
         loadFuseScript(),
-        fetch("search-index.json", { cache: "no-store" }),
+        fetch(SITE_CONFIG.searchIndexUrl, { cache: "no-store" }),
       ]);
       if (!res.ok) throw new Error("search-index.json não encontrado");
       searchData = await res.json();
@@ -306,7 +354,18 @@
       e.preventDefault();
       e.stopPropagation();
       const code = btn.dataset.coupon;
-      navigator.clipboard?.writeText(code).catch(() => {});
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = code;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
       btn.textContent = `Copiado: ${code}`;
       setTimeout(() => (btn.textContent = `Cupom: ${code}`), 1500);
     });
