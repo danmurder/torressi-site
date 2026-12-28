@@ -419,6 +419,7 @@ Me responda em linguagem simples e direta:
           <div class="diag-result">
             <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:${badgeColor};margin-bottom:0.35rem;">${esc(badge)}</div>
             <div class="diag-verdict" style="margin-bottom:0.35rem;">${esc(resumoUso)}</div>
+            ${comentarioPreco ? `<p style="margin:0 0 1rem;padding:0.75rem 0.95rem;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:0.9rem;color:var(--text);"><strong>Leitura de preço:</strong> ${esc(comentarioPreco)}</p>` : ""}
 
             <div class="diag-cols">
               <div class="diag-panel">
