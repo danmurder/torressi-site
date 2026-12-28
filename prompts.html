@@ -7,7 +7,7 @@
   <meta name="description" content="Entenda o que é um prompt, onde colar e use modelos prontos e detalhados para trabalho, compras de tecnologia e rotina." />
   <link rel="stylesheet" href="style.css" />
   <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#0b0f17" />
+  <meta name="theme-color" content="#0b0f17" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -73,7 +73,8 @@
       return String(text || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function render(filter = 'all') {
@@ -82,6 +83,11 @@
         : allPrompts.filter((p) => p.categoria === filter);
 
       countEl.textContent = `${items.length} ${items.length === 1 ? 'prompt' : 'prompts'}`;
+
+      if (!items.length) {
+        listEl.innerHTML = '<p style="color:#526071; padding: 1.5rem 0;">Nenhum prompt encontrado nessa categoria.</p>';
+        return;
+      }
 
       listEl.innerHTML = items.map((item) => `
         <article class="prompt-card" data-cat="${escapeHtml(item.categoria)}">
@@ -99,14 +105,30 @@
       listEl.querySelectorAll('[data-copy]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const code = btn.closest('.prompt-card').querySelector('pre').innerText;
-          await navigator.clipboard.writeText(code);
-          const prev = btn.textContent;
-          btn.textContent = 'Copiado';
-          btn.classList.add('ok');
-          setTimeout(() => {
-            btn.textContent = prev;
-            btn.classList.remove('ok');
-          }, 1600);
+          let copied = false;
+          try {
+            await navigator.clipboard.writeText(code);
+            copied = true;
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+
+          if (copied) {
+            const prev = btn.textContent;
+            btn.textContent = 'Copiado';
+            btn.classList.add('ok');
+            setTimeout(() => {
+              btn.textContent = prev;
+              btn.classList.remove('ok');
+            }, 1600);
+          }
         });
       });
     }
@@ -120,7 +142,10 @@
     });
 
     fetch('prompts.json', { cache: 'no-store' })
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
       .then((data) => {
         allPrompts = Array.isArray(data.prompts) ? data.prompts : [];
         render('all');
