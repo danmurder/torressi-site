@@ -132,8 +132,8 @@
     </section>
 
     <section id="perfis" class="section">
-      <h2 class="section-title">Perfis de compra (prontos para seus links de afiliado)</h2>
-      <p class="section-sub">Substitua os links <code>#</code> pelos seus links rastreados quando aprovar nos programas (Amazon, Mercado Livre, Kabum, Shopee).</p>
+      <h2 class="section-title">Perfis de compra recomendados</h2>
+      <p class="section-sub">Escolha o perfil mais próximo do seu uso para conferir as ofertas filtradas no site.</p>
 
       <div class="grid">
         <article class="card">
@@ -142,7 +142,7 @@
             <h3>Escritório, estudo e navegação</h3>
             <p>Foco em silêncio, bateria decente e abertura rápida de documentos. Sem gastar com placa dedicada que você não vai usar.</p>
           </div>
-          <a href="#" class="card-link" rel="nofollow sponsored">Ver opções no afiliado →</a>
+          <a href="ofertas.html" class="card-link">Ver opções recomendadas →</a>
         </article>
 
         <article class="card">
@@ -151,7 +151,7 @@
             <h3>Multitarefa pesada e edição leve</h3>
             <p>Para quem alterna dezenas de abas, edição de vídeo curto e ferramentas de IA no navegador com folga.</p>
           </div>
-          <a href="#" class="card-link" rel="nofollow sponsored">Ver opções no afiliado →</a>
+          <a href="ofertas.html" class="card-link">Ver opções recomendadas →</a>
         </article>
 
         <article class="card">
@@ -160,9 +160,13 @@
             <h3>Projetos pesados e gráficos</h3>
             <p>Só faz sentido se houver necessidade real de GPU dedicada, refrigeração robusta e fonte maior.</p>
           </div>
-          <a href="#" class="card-link" rel="nofollow sponsored">Ver opções no afiliado →</a>
+          <a href="ofertas.html" class="card-link">Ver opções recomendadas →</a>
         </article>
       </div>
+
+      <p style="font-size: 0.82rem; color: #526071; margin: 1.5rem 0 0; line-height: 1.5;">
+        Transparência: alguns links de recomendação no site podem ser de afiliados (Mercado Livre, Shopee, Amazon, KaBuM! ou parceiros), o que pode gerar comissão ao Torres SI sem custo extra para você.
+      </p>
     </section>
   </main>
 
@@ -251,7 +255,7 @@
           alertas.push("O texto menciona peça/memória soldada: verifique se isso impede upgrade futuro.");
           riscoScore += 1;
         }
-        
+
         // 2. Armazenamento
         if (/emmc/.test(t)) {
           alertas.push("Armazenamento eMMC: muito lento e geralmente soldado. Evite se for seu computador principal.");
@@ -376,17 +380,14 @@
           } else {
             let ref = null;
             if (precosRef) {
-              // 1º tenta bater por modelo exato
               ref = (precosRef.modelos || []).find((m) =>
                 m.keywords.every((k) => t.includes(k))
               );
-              // 2º se não achar modelo, tenta pela placa de vídeo
               if (!ref && temGpuForte) {
                 ref = (precosRef.tiersGpu || []).find(
                   (g) => g.regex !== "sem_gpu" && new RegExp(g.regex, "i").test(t)
                 );
               }
-              // 3º se não tiver GPU dedicada, usa tier básico/intermediário
               if (!ref && !temGpuForte) {
                 ref = (precosRef.tiersGpu || []).find((g) => g.regex === "sem_gpu");
               }
@@ -474,9 +475,9 @@ Me responda em linguagem simples e direta:
               <button type="button" class="btn-copy" id="btn-copy-ia">Copiar pronto para Gemini / ChatGPT</button>
               <div id="ia-instrucao" style="display:none;margin-top:0.85rem;padding:0.9rem 1rem;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:0.88rem;line-height:1.5;">
                 <strong>Pronto! Texto copiado com as instruções para o seu assistente de IA.</strong><br />
-                1. Abra o <strong>Gemini</strong>, <strong>ChatGPT</strong> ou o assistente que você costuma usar.<br />
-                2. Clique (ou segure, no celular) na linha onde você digita e toque em <strong>Colar</strong>.<br />
-                3. Envie — ele já vai te devolver a análise completa e as perguntas para fazer ao vendedor.
+1. Abra o <strong>Gemini</strong>, <strong>ChatGPT</strong> ou o assistente que você costuma usar.<br />
+2. Clique (ou segure, no celular) na linha onde você digita e toque em <strong>Colar</strong>.<br />
+3. Envie — ele já vai te devolver a análise completa e as perguntas para fazer ao vendedor.
               </div>
             </div>
           </div>
@@ -485,16 +486,28 @@ Me responda em linguagem simples e direta:
         const btnCopyIa = document.getElementById("btn-copy-ia");
         const boxInst = document.getElementById("ia-instrucao");
         btnCopyIa?.addEventListener("click", async () => {
+          let copied = false;
           try {
             await navigator.clipboard.writeText(promptCompleto);
+            copied = true;
+          } catch {
+            const ta = document.createElement("textarea");
+            ta.value = promptCompleto;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            copied = document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+
+          if (copied) {
             btnCopyIa.textContent = "Copiado! Veja o passo a passo abaixo";
             btnCopyIa.classList.add("ok");
             if (boxInst) boxInst.style.display = "block";
-          } catch {
-            if (boxInst) {
-              boxInst.style.display = "block";
-              boxInst.textContent = "Não foi possível copiar automaticamente neste navegador. Tente selecionar e copiar manualmente.";
-            }
+          } else if (boxInst) {
+            boxInst.style.display = "block";
+            boxInst.textContent = "Não foi possível copiar automaticamente neste navegador. Tente selecionar e copiar manualmente.";
           }
         });
       };
