@@ -7,7 +7,7 @@
   <meta name="description" content="Curadoria de ofertas e achados de tecnologia com resumo rápido, análise técnica honesta e links diretos." />
   <link rel="stylesheet" href="style.css" />
   <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#0b0f17" />
+  <meta name="theme-color" content="#0b0f17" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -43,8 +43,8 @@
 
     <div id="ofertas-list"></div>
 
-    <p style="font-size: 0.82rem; color: #526071; margin: 2rem 0 1rem;">
-      * Os preços e estoques podem mudar a qualquer momento na loja de destino. Sempre confira o valor final e o vendedor antes de fechar a compra.
+    <p style="font-size: 0.82rem; color: #526071; margin: 2rem 0 1rem; line-height: 1.5;">
+      Transparência: alguns links desta página podem ser de afiliados (Mercado Livre, Shopee, Amazon, KaBuM! ou parceiros), o que pode gerar comissão ao Torres SI sem custo extra para você. Preços, cupons e estoques mudam sem aviso — confira o valor final, o vendedor e o frete antes de fechar.
     </p>
   </main>
 
@@ -63,7 +63,19 @@
       return String(text || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function safeUrl(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return '#';
+      try {
+        const u = new URL(val, window.location.origin);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '#';
+      } catch {
+        return '#';
+      }
     }
 
     function render() {
@@ -91,24 +103,29 @@
         return;
       }
 
-      listEl.innerHTML = items.map((item) => `
-        <article class="prompt-card" data-cat="${escapeHtml(item.categoria)}">
-          <div class="card-cat">
-            ${escapeHtml(item.categoriaLabel || item.categoria)} · ${escapeHtml(item.loja)} · Checado em ${escapeHtml(item.data)}
-          </div>
-          <h2>${escapeHtml(item.titulo)}</h2>
-          <p style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin: 0.35rem 0 0.75rem;">
-            ${escapeHtml(item.precoVisto)}
-          </p>
-          <p><strong>Resumo rápido:</strong> ${escapeHtml(item.resumoRapido)}</p>
-          <p style="margin-top: 0.5rem;"><strong>Análise técnica:</strong> ${escapeHtml(item.analiseTecnica)}</p>
-          <p style="margin-top: 0.5rem; color: #526071;"><strong>Não vale a pena para:</strong> ${escapeHtml(item.paraQuemNao)}</p>
-          <div class="card-foot" style="margin-top: 1rem;">
-            <span class="tip">Confira preço e frete direto na loja.</span>
-            <a class="btn-copy" href="${escapeHtml(item.linkAfiliado)}" target="_blank" rel="noopener noreferrer nofollow" style="text-decoration: none;">Ver oferta</a>
-          </div>
-        </article>
-      `).join('');
+      listEl.innerHTML = items.map((item) => {
+        const url = safeUrl(item.linkAfiliado);
+        const targetAttrs = url === '#' ? '' : ' target="_blank" rel="noopener noreferrer nofollow"';
+
+        return `
+          <article class="prompt-card" data-cat="${escapeHtml(item.categoria)}">
+            <div class="card-cat">
+              ${escapeHtml(item.categoriaLabel || item.categoria)} · ${escapeHtml(item.loja)} · Checado em ${escapeHtml(item.data)}
+            </div>
+            <h2>${escapeHtml(item.titulo)}</h2>
+            <p style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin: 0.35rem 0 0.75rem;">
+              ${escapeHtml(item.precoVisto)}
+            </p>
+            <p><strong>Resumo rápido:</strong> ${escapeHtml(item.resumoRapido)}</p>
+            <p style="margin-top: 0.5rem;"><strong>Análise técnica:</strong> ${escapeHtml(item.analiseTecnica)}</p>
+            <p style="margin-top: 0.5rem; color: #526071;"><strong>Não vale a pena para:</strong> ${escapeHtml(item.paraQuemNao)}</p>
+            <div class="card-foot" style="margin-top: 1rem;">
+              <span class="tip">Confira preço e frete direto na loja.</span>
+              <a class="btn-copy" href="${escapeHtml(url)}"${targetAttrs} style="text-decoration: none;">Ver oferta</a>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     chips.forEach((chip) => {
@@ -123,7 +140,10 @@
     searchInput.addEventListener('input', render);
 
     fetch('ofertas.json', { cache: 'no-store' })
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
       .then((data) => {
         allOfertas = Array.isArray(data.ofertas) ? data.ofertas : [];
         render();
