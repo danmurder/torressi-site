@@ -3,24 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guia de Notebook Custo-Benefício — Torres SI</title>
-  <meta name="description" content="O que realmente importa antes de comprar um notebook para trabalho, estudo ou uso misto — sem sopa de letrinhas." />
+  <title>Raio-X de Notebooks — Torres SI</title>
+  <meta name="description" content="Descubra o notebook ideal sem cair em RAM soldada, tela ruim ou anúncio enganoso." />
   <link rel="stylesheet" href="style.css" />
   <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#0b0f17" />
+  <meta name="theme-color" content="#0b0f17" />
 </head>
 <body>
- <div id="site-header"></div>
+  <div id="site-header"></div>
 
   <section class="hero">
     <div class="wrap">
-      <div class="eyebrow">Hardware e Compras · Guia Prático</div>
-      <h1>Como escolher um notebook sem cair em pegadinha.</h1>
-      <p>Esqueça sigla bonita de anúncio. Veja o que trava de verdade no dia a dia e onde vale economizar.</p>
+      <div class="eyebrow">Hardware e Compras · Ferramenta de Decisão</div>
+      <h1>Raio-X de notebook: evite comprar uma cilada.</h1>
+      <p>Escolha seu cenário abaixo e veja o mínimo que faz sentido hoje, o porquê de cada peça e onde as lojas costumam esconder defeito.</p>
+      <div class="hero-actions">
+        <a href="#raio-x" class="btn-primary">Abrir diagnóstico</a>
+        <a href="#perfis" class="btn-ghost">Ver perfis de compra</a>
+      </div>
     </div>
   </section>
 
   <main class="wrap">
+    <section id="raio-x" class="diag-box">
+      <div class="card-cat">Diagnóstico Interativo</div>
+      <h2 class="section-title">Simule sua compra antes de abrir o carrinho</h2>
+      <p class="section-sub">Resposta direta baseada em uso real — não em ficha decorada de anúncio.</p>
+
+      <div class="diag-grid">
+        <div class="diag-group">
+          <label for="rx-orcamento">Faixa de preço</label>
+          <select id="rx-orcamento" class="diag-select">
+            <option value="ate-2500">Até R$ 2.500</option>
+            <option value="2500-3500" selected>R$ 2.500 a R$ 3.500</option>
+            <option value="acima-3500">Acima de R$ 3.500</option>
+          </select>
+        </div>
+
+        <div class="diag-group">
+          <label for="rx-uso">Uso principal</label>
+          <select id="rx-uso" class="diag-select">
+            <option value="basico">Estudo, textos e navegador leve</option>
+            <option value="misto" selected>Trabalho, abas pesadas e planilhas</option>
+            <option value="criacao">Edição leve, mídia ou IA</option>
+          </select>
+        </div>
+
+        <div class="diag-group">
+          <label for="rx-upgrade">Upgrade futuro</label>
+          <select id="rx-upgrade" class="diag-select">
+            <option value="exigir" selected>Quero slot livre (RAM/SSD)</option>
+            <option value="aceitar">Não ligo se já vier fechado</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="rx-resultado" class="diag-result" aria-live="polite"></div>
+    </section>
+
     <section class="section">
       <h2 class="section-title">A regra de ouro antes de olhar preço</h2>
       <p class="section-sub">A maioria das compras ruins acontece por equilibrar errado um desses 3 pontos.</p>
@@ -29,17 +69,17 @@
         <article class="card">
           <div>
             <div class="card-cat">01 · Memória</div>
-            <h3>RAM: 16 GB é o novo mínimo confortável</h3>
-            <p>8 GB hoje aperta com navegador cheio, planilhas e chamadas de vídeo. Se vier com 8 GB, confirme se dá para expandir antes de fechar.</p>
+            <h3>RAM: por que 8 GB já aperta</h3>
+            <p>Navegador com várias abas, planilhas e chamada de vídeo consomem memória rápido. Se vier com 8 GB, confirme se há slot livre antes de fechar.</p>
           </div>
-          <span class="card-link muted">Evite soldada sem slot livre</span>
+          <span class="card-link muted">Evite soldada sem expansão</span>
         </article>
 
         <article class="card">
           <div>
             <div class="card-cat">02 · Resposta</div>
-            <h3>SSD NVMe: velocidade real</h3>
-            <p>Não aceite armazenamento lento ou eMMC em máquina principal. 512 GB evita dor de cabeça no primeiro ano.</p>
+            <h3>SSD NVMe: onde mora a agilidade</h3>
+            <p>Armazenamento lento ou eMMC em máquina principal trava o sistema inteiro. 512 GB dá respiro real para evitar limpeza constante.</p>
           </div>
           <span class="card-link muted">Priorize NVMe M.2</span>
         </article>
@@ -47,15 +87,15 @@
         <article class="card">
           <div>
             <div class="card-cat">03 · Durabilidade</div>
-            <h3>Tela e construção</h3>
-            <p>Painel TN lavado cansa a vista e dobradiça frágil encarece o conserto. Se for trabalhar horas na tela, IPS faz diferença.</p>
+            <h3>Tela e dobradiça: o custo invisível</h3>
+            <p>Painel TN lavado cansa a vista em horas de uso e carcaça frágil encarece qualquer conserto. Para trabalho contínuo, IPS compensa.</p>
           </div>
           <span class="card-link muted">Conforto visual conta</span>
         </article>
       </div>
     </section>
 
-    <section class="section">
+    <section id="perfis" class="section">
       <h2 class="section-title">Perfis de compra (prontos para seus links de afiliado)</h2>
       <p class="section-sub">Substitua os links <code>#</code> pelos seus links rastreados quando aprovar nos programas (Amazon, Mercado Livre, Kabum, Shopee).</p>
 
@@ -91,6 +131,92 @@
   </main>
 
   <div id="site-footer"></div>
-<script src="site.js" defer></script>
+
+  <script>
+    (() => {
+      const orcEl = document.getElementById("rx-orcamento");
+      const usoEl = document.getElementById("rx-uso");
+      const upgEl = document.getElementById("rx-upgrade");
+      const outEl = document.getElementById("rx-resultado");
+      if (!orcEl || !usoEl || !upgEl || !outEl) return;
+
+      const esc = (s) =>
+        String(s).replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+
+      const render = () => {
+        const orc = orcEl.value;
+        const uso = usoEl.value;
+        const upg = upgEl.value;
+
+        let alvo = "16 GB RAM (ou 8 GB + slot livre) · SSD NVMe 512 GB";
+        let veredito = "Equilíbrio saudável para evitar troca precoce.";
+        const porque = [
+          "RAM insuficiente faz o sistema usar disco como apoio e engasga troca de abas.",
+          "SSD NVMe reduz muito o tempo de abertura de apps frente a eMMC ou HD antigo."
+        ];
+        const pegadinhas = [
+          "Anúncio citando só 'Core i5' ou 'Ryzen' sem geração ou modelo exato.",
+          "8 GB de RAM totalmente soldada sem possibilidade de expansão."
+        ];
+
+        if (orc === "ate-2500") {
+          veredito = "Faixa apertada: fuja de promessas exageradas e foque no básico honesto.";
+          pegadinhas.push("Modelos de entrada com tela TN e pouca margem de upgrade.");
+        } else if (orc === "acima-3500" && uso === "criacao") {
+          alvo = "16 GB–32 GB RAM · SSD NVMe 512 GB–1 TB · Tela IPS boa";
+          veredito = "Faixa para exigir construção sólida, boa tela e folga térmica.";
+          porque.push("Projetos contínuos cobram refrigeração estável para não perder desempenho.");
+        }
+
+        if (upg === "exigir") {
+          porque.push("Exigir slot livre protege seu investimento caso o uso cresça no próximo ano.");
+        } else {
+          pegadinhas.push("Se vier fechado de fábrica, só vale se já sair com memória e SSD suficientes.");
+        }
+
+        const promptAuditoria =
+          `Avalie este anúncio de notebook como técnico independente (${orcEl.options[orcEl.selectedIndex].text}, foco em ${usoEl.options[usoEl.selectedIndex].text}). ` +
+          `Aponte riscos de RAM soldada, tela ruim, geração antiga e 3 perguntas para fazer ao vendedor: [COLE O ANÚNCIO AQUI]`;
+
+        outEl.innerHTML = `
+          <div class="diag-verdict">${esc(veredito)}</div>
+          <p class="section-sub" style="margin-bottom:0;"><strong>Alvo recomendado:</strong> ${esc(alvo)}</p>
+          <div class="diag-cols">
+            <div class="diag-panel">
+              <h4>Por que isso importa</h4>
+              <ul>${porque.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+            </div>
+            <div class="diag-panel">
+              <h4>Pegadinhas comuns</h4>
+              <ul>${pegadinhas.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+            </div>
+          </div>
+          <div class="diag-actions">
+            <button type="button" class="btn-copy" id="rx-copy-audit">Copiar verificação para IA</button>
+            <a href="ofertas.html" class="btn-primary">Ver ofertas filtradas</a>
+          </div>
+        `;
+
+        const btn = document.getElementById("rx-copy-audit");
+        btn?.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(promptAuditoria);
+            btn.textContent = "Copiado!";
+            btn.classList.add("ok");
+            setTimeout(() => {
+              btn.textContent = "Copiar verificação para IA";
+              btn.classList.remove("ok");
+            }, 1600);
+          } catch {}
+        });
+      };
+
+      [orcEl, usoEl, upgEl].forEach((el) => el.addEventListener("change", render));
+      render();
+    })();
+  </script>
+  <script src="site.js" defer></script>
 </body>
 </html>
