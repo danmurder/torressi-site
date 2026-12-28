@@ -1,12 +1,5 @@
 [
   {
-    "titulo": "Biblioteca de Prompts",
-    "categoria": "Prompt",
-    "tags": ["ia", "chatgpt", "gemini", "produtividade", "trabalho", "rotina"],
-    "resumo": "Modelos testados e organizados por categoria com botão de copiar em um clique.",
-    "link": "prompts.html"
-  },
-  {
     "titulo": "Guia de Notebook Custo-Benefício",
     "categoria": "Guia",
     "tags": ["notebook", "hardware", "memoria", "ssd", "tela", "compras"],
@@ -21,14 +14,86 @@
     "link": "notebooks.html"
   },
   {
-    "titulo": "Exemplo: SSD NVMe 1TB (Oferta Teste)",
-    "categoria": "Oferta",
-    "tags": ["ssd", "nvme", "1tb", "armazenamento", "upgrade"],
-    "resumo": "Exemplo de card de oferta com histórico de preço e cupom copiável.",
-    "link": "ofertas.html",
-    "preco": 349.90,
-    "menor_preco_30d": 349.90,
-    "cupom": "TORRES10",
-    "loja": "Mercado Livre"
+    "titulo": "Notebook Exemplo 16 GB / SSD 512 GB",
+    "categoria": "Notebook",
+    "tags": ["oferta", "notebook", "amazon"],
+    "resumo": "Boa opção para trabalho, estudos, várias abas abertas e chamadas de vídeo sem engasgar.",
+    "link": "https://torressi.com.br/notebooks",
+    "preco": 3299.0,
+    "loja": "Amazon",
+    "data": "2026-12-27"
+  },
+  {
+    "titulo": "SSD NVMe 1 TB Exemplo (Leitura rápida)",
+    "categoria": "Upgrade / PC",
+    "tags": ["oferta", "upgrade", "mercado livre"],
+    "resumo": "Um dos upgrades com maior impacto real em PC ou notebook antigo que ainda usa HD.",
+    "link": "https://torressi.com.br/notebooks",
+    "preco": 389.0,
+    "loja": "Mercado Livre",
+    "data": "2026-12-27"
+  },
+  {
+    "titulo": "1. Responder mensagem difícil sem perder a calma",
+    "categoria": "Prompt · Trabalho",
+    "tags": ["prompt", "ia", "trabalho"],
+    "resumo": "Para cobrar um atraso, recusar um pedido fora do combinado ou responder alguém ríspido sem gerar briga.",
+    "link": "prompts.html"
+  },
+  {
+    "titulo": "2. Melhorar e revisar um texto antes de enviar",
+    "categoria": "Prompt · Trabalho",
+    "tags": ["prompt", "ia", "trabalho"],
+    "resumo": "Tira erros de português, corta repetições e deixa seu e-mail, aviso ou proposta muito mais claro.",
+    "link": "prompts.html"
+  },
+  {
+    "titulo": "3. Estruturar orçamento ou proposta simples",
+    "categoria": "Prompt · Trabalho",
+    "tags": ["prompt", "ia", "trabalho"],
+    "resumo": "Ajuda quem presta serviço ou vende sob encomenda a mandar uma proposta organizada que passa confiança.",
+    "link": "prompts.html"
+  },
+  {
+    "titulo": "4. Comparar dois aparelhos antes de gastar",
+    "categoria": "Prompt · Hardware e Compras",
+    "tags": ["prompt", "ia", "compras", "hardware e compras"],
+    "resumo": "Serve para notebook, celular, TV ou eletrodoméstico — traduz o \"tecniquês\" da loja em vantagem real.",
+    "link": "prompts.html"
+  },
+  {
+    "titulo": "5. Descobrir por que o computador está lento",
+    "categoria": "Prompt · Hardware e Compras",
+    "tags": ["prompt", "ia", "compras", "hardware e compras"],
+    "resumo": "Antes de gastar dinheiro comprando um novo ou trocando peça no chute, faça um diagnóstico guiado.",
+    "link": "prompts.html"
+  },
+  {
+    "titulo": "6. Checar se um anúncio ou oferta parece furada",
+    "categoria": "Prompt · Hardware e Compras",
+    "tags": ["prompt", "ia", "compras", "hardware e compras"],
+    "resumo": "Ótimo para evitar produto antigo vendido como \"novo\", garantia confusa ou descrição enganosa.",
+    "link": "prompts.html"
+  },
+  {
+    "titulo": "7. Traduzir contrato, conta ou texto difícil",
+    "categoria": "Prompt · Rotina e Estudo",
+    "tags": ["prompt", "ia", "rotina", "rotina e estudo"],
+    "resumo": "Para entender letras miúdas, faturas, regulamentos ou qualquer assunto novo sem palavras complicadas.",
+    "link": "prompts.html"
+  },
+  {
+    "titulo": "8. Organizar uma semana bagunçada de verdade",
+    "categoria": "Prompt · Rotina e Estudo",
+    "tags": ["prompt", "ia", "rotina", "rotina e estudo"],
+    "resumo": "Pega uma lista solta de tarefas da cabeça e transforma em plano realista para o tempo que você tem.",
+    "link": "prompts.html"
+  },
+  {
+    "titulo": "9. Planejar compras ou refeições dentro do orçamento",
+    "categoria": "Prompt · Rotina e Estudo",
+    "tags": ["prompt", "ia", "rotina", "rotina e estudo"],
+    "resumo": "Prático para economizar no mercado sem ficar sem ideia do que cozinhar durante a semana.",
+    "link": "prompts.html"
   }
 ]
