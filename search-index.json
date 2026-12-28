@@ -1,0 +1,34 @@
+[
+  {
+    "titulo": "Biblioteca de Prompts",
+    "categoria": "Prompt",
+    "tags": ["ia", "chatgpt", "gemini", "produtividade", "trabalho", "rotina"],
+    "resumo": "Modelos testados e organizados por categoria com botão de copiar em um clique.",
+    "link": "prompts.html"
+  },
+  {
+    "titulo": "Guia de Notebook Custo-Benefício",
+    "categoria": "Guia",
+    "tags": ["notebook", "hardware", "memoria", "ssd", "tela", "compras"],
+    "resumo": "O que realmente importa olhar antes de comprar sem cair em propaganda de loja.",
+    "link": "notebooks.html"
+  },
+  {
+    "titulo": "Seu PC aguenta IA?",
+    "categoria": "Guia",
+    "tags": ["pc", "gpu", "ram", "upgrade", "ia", "hardware"],
+    "resumo": "Checklist direto para saber se seu computador dá conta das ferramentas de hoje.",
+    "link": "notebooks.html"
+  },
+  {
+    "titulo": "Exemplo: SSD NVMe 1TB (Oferta Teste)",
+    "categoria": "Oferta",
+    "tags": ["ssd", "nvme", "1tb", "armazenamento", "upgrade"],
+    "resumo": "Exemplo de card de oferta com histórico de preço e cupom copiável.",
+    "link": "ofertas.html",
+    "preco": 349.90,
+    "menor_preco_30d": 349.90,
+    "cupom": "TORRES10",
+    "loja": "Mercado Livre"
+  }
+]
