@@ -49,20 +49,10 @@ content:
         fields:
           - name: status
             label: Status
-            type: select
-            options:
-              values:
-                - ativo
-                - encerrado
+            type: string
           - name: categoria
             label: Categoria (filtro)
-            type: select
-            options:
-              values:
-                - notebook
-                - upgrade
-                - periferico
-                - gamer
+            type: string
           - name: categoriaLabel
             label: Rótulo da categoria
             type: string
@@ -70,23 +60,23 @@ content:
             label: Nome do produto
             type: string
           - name: precoVisto
-            label: Preço visto (ex.: R$ 3.299)
+            label: Preço visto
             type: string
           - name: loja
-            label: Loja (ex.: Amazon, Mercado Livre)
+            label: Loja
             type: string
           - name: linkAfiliado
             label: Link de afiliado
             type: string
           - name: resumoRapido
-            label: Resumo rápido (para leigos)
+            label: Resumo rápido
             type: text
           - name: analiseTecnica
-            label: Análise técnica (detalhe real)
+            label: Análise técnica
             type: text
           - name: paraQuemNao
             label: Para quem NÃO vale a pena
             type: string
           - name: data
-            label: Data da checagem (AAAA-MM-DD)
+            label: Data da checagem
             type: string
