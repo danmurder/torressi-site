@@ -279,15 +279,29 @@
       });
 
       btnCopy?.addEventListener("click", async () => {
+        let copied = false;
         try {
           await navigator.clipboard.writeText(perguntas);
+          copied = true;
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = perguntas;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+
+        if (copied) {
           btnCopy.textContent = "Perguntas copiadas!";
           btnCopy.classList.add("ok");
           setTimeout(() => {
             btnCopy.textContent = "Copiar 3 perguntas para o vendedor";
             btnCopy.classList.remove("ok");
           }, 1800);
-        } catch {}
+        }
       });
 
       atualizar();
