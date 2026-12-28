@@ -1,3 +1,38 @@
 media:
   input: assets
   output: assets
+
+content:
+  - name: prompts_config
+    label: Biblioteca de Prompts
+    path: prompts.json
+    type: file
+    fields:
+      - name: prompts
+        label: Prompts
+        type: object
+        list: true
+        fields:
+          - name: categoria
+            label: Categoria (filtro)
+            type: select
+            options:
+              values:
+                - trabalho
+                - compras
+                - rotina
+          - name: categoriaLabel
+            label: Rótulo da categoria
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: descricao
+            label: Descrição curta
+            type: string
+          - name: prompt
+            label: Texto do prompt
+            type: text
+          - name: dica
+            label: Dica / ajuste fino
+            type: string
