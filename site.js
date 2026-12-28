@@ -251,8 +251,86 @@
 
     const hits = fuse.search(query, { limit: 8 });
     if (!hits.length) {
-      resultsEl.innerHTML
-if ("serviceWorker" in navigator) {
+      resultsEl.innerHTML = `<div class="tsi-sr-empty">Nenhum resultado para "<strong>${escapeHtml(query)}</strong>".</div>`;
+      resultsEl.classList.add("open");
+      return;
+    }
+
+    resultsEl.innerHTML = hits
+      .map(({ item }) => {
+        const isLowest =
+          typeof item.preco === "number" &&
+          typeof item.menor_preco_30d === "number" &&
+          item.preco <= item.menor_preco_30d;
+
+        const metaParts = [];
+        if (typeof item.preco === "number") {
+          metaParts.push(`<span class="tsi-sr-price">${formatBRL(item.preco)}</span>`);
+        }
+        if (isLowest) {
+          metaParts.push(`<span class="tsi-sr-low">Menor preço 30d</span>`);
+        }
+        if (item.cupom) {
+          metaParts.push(
+            `<button type="button" class="tsi-sr-coupon" data-coupon="${escapeHtml(item.cupom)}">Cupom: ${escapeHtml(item.cupom)}</button>`
+          );
+        }
+
+        return `
+          <a class="tsi-sr-item" href="${escapeHtml(item.link)}">
+            <div class="tsi-sr-top">
+              <span class="tsi-sr-title">${escapeHtml(item.titulo)}</span>
+              <span class="tsi-sr-badge">${escapeHtml(item.categoria)}</span>
+            </div>
+            <div class="tsi-sr-desc">${escapeHtml(item.resumo)}</div>
+            ${metaParts.length ? `<div class="tsi-sr-meta">${metaParts.join("")}</div>` : ""}
+          </a>
+        `;
+      })
+      .join("");
+
+    resultsEl.classList.add("open");
+  };
+
+  if (input && resultsEl) {
+    input.addEventListener("focus", initSearch);
+    input.addEventListener("input", (e) => {
+      if (!fuse) initSearch();
+      renderResults(e.target.value.trim());
+    });
+
+    resultsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tsi-sr-coupon");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const code = btn.dataset.coupon;
+      navigator.clipboard?.writeText(code).catch(() => {});
+      btn.textContent = `Copiado: ${code}`;
+      setTimeout(() => (btn.textContent = `Cupom: ${code}`), 1500);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".tsi-search-wrap")) {
+        resultsEl.classList.remove("open");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        input.focus();
+      } else if (e.key === "/" && !/input|textarea/i.test(document.activeElement?.tagName || "")) {
+        e.preventDefault();
+        input.focus();
+      } else if (e.key === "Escape") {
+        resultsEl.classList.remove("open");
+        input.blur();
+      }
+    });
+  }
+
+  if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     });
