@@ -133,9 +133,10 @@
 
   const nav = [
     { href: "index.html", label: "Início" },
+    { href: "notebooks.html", label: "Notebooks" },
+    { href: "checador.html", label: "Checador" },
     { href: "ofertas.html", label: "Ofertas" },
     { href: "prompts.html", label: "Prompts" },
-    { href: "notebooks.html", label: "Notebooks" },
   ];
 
   const headerEl = document.getElementById("site-header");
