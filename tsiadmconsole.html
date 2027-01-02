@@ -10,10 +10,8 @@
       --bg: #070b12;
       --bg-elevated: #0d1420;
       --card: #111927;
-      --card-hover: #152033;
       --input-bg: #090f18;
       --border: #223047;
-      --border-focus: #38bdf8;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #0ea5e9;
@@ -27,26 +25,20 @@
       --font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font);
       background: radial-gradient(circle at top right, #0f1e36 0%, var(--bg) 42%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(7, 11, 18, 0.85);
+      background: rgba(7, 11, 18, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -62,350 +54,89 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-
+    .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; }
     .brand span { color: var(--accent-hover); }
+    .nav-links { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; padding: 0.4rem 0.7rem; border-radius: 8px; }
+    .nav-links a:hover { background: var(--card); color: var(--text); }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .nav-links a:hover {
-      background: var(--card);
-      color: var(--text);
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 3.5rem;
-    }
-
-    .page-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-    }
-
-    .page-title {
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.35rem;
-    }
-
+    .container { max-width: 1180px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+    .page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .page-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 0.25rem; }
     .page-subtitle { color: var(--text-muted); font-size: 0.95rem; }
+    .badge-security { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--accent-soft); color: var(--accent-hover); border: 1px solid rgba(56, 189, 248, 0.35); padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
 
-    .page-subtitle code, .card p code, .panel-header code, .hint code {
-      color: #e2e8f0;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      padding: 0.1rem 0.38rem;
-      border-radius: 6px;
-      font-size: 0.85em;
-    }
-
-    .badge-security {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--accent-soft);
-      color: var(--accent-hover);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 0.45rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 8px var(--success);
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 0.85rem;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      margin-bottom: 2.25rem;
-    }
-
-    .card {
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .tab-btn {
       background: var(--card);
+      color: var(--text-muted);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.15rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
+    .tab-btn.active { background: var(--accent-soft); color: var(--accent-hover); border-color: var(--accent); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
 
-    .card:hover {
-      border-color: #334a6b;
-      background: var(--card-hover);
+    .panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 1.5rem; }
+    .panel-header { padding: 1.25rem 1.4rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+    .panel-header p { color: var(--text-muted); font-size: 0.88rem; }
+    .panel-body { padding: 1.4rem; display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 1.4rem; align-items: start; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.68rem 0.85rem; font-family: inherit; font-size: 0.9rem; min-height: 42px; outline: none;
     }
-
-    .card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
-    .card p { color: var(--text-muted); font-size: 0.88rem; }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent-hover); }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      min-height: 42px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.62rem 1rem; border-radius: var(--radius-sm); font-size: 0.87rem; font-weight: 600;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer; min-height: 40px;
     }
-
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #04101a; font-weight: 700; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
     .btn-secondary { background: var(--input-bg); color: var(--text); border-color: var(--border); }
-    .btn-secondary:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-hover); }
     .btn-ghost { background: transparent; color: var(--text-muted); border-color: var(--border); }
-    .btn-ghost:hover:not(:disabled) { color: var(--text); border-color: #475569; }
-    .btn-danger { background: rgba(239, 68, 68, 0.12); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
-    .panel {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 1.5rem;
-    }
-
-    .panel-header {
-      padding: 1.35rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .panel-header h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.25rem; }
-    .panel-header p { color: var(--text-muted); font-size: 0.9rem; }
-
-    .panel-body {
-      padding: 1.5rem;
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .field { display: flex; flex-direction: column; gap: 0.4rem; }
-    .field.full { grid-column: 1 / -1; }
-
-    .field label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .field label span { color: var(--text-muted); font-weight: 400; font-size: 0.75rem; }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      background: var(--input-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.72rem 0.9rem;
-      font-family: inherit;
-      font-size: 0.92rem;
-      min-height: 44px;
-      outline: none;
-    }
-
-    .field textarea { min-height: 76px; resize: vertical; }
-
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-    }
-
-    .output-box {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      position: sticky;
-      top: 5.5rem;
-    }
-
-    .output-header {
-      padding: 0.75rem 1rem;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .output-title { font-size: 0.8rem; font-weight: 700; color: #cbd5e1; text-transform: uppercase; }
-
-    .status-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.15);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.3);
-    }
-
-    .status-pill.ok {
-      background: rgba(34, 197, 94, 0.15);
-      color: #4ade80;
-      border-color: rgba(34, 197, 94, 0.3);
-    }
-
-    .status-pill.err {
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    .json-pre {
-      padding: 1rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      line-height: 1.5;
-      color: #e2e8f0;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-      min-height: 220px;
-      max-height: 420px;
-    }
-
-    .output-actions {
-      padding: 0.85rem 1rem;
-      border-top: 1px solid var(--border);
-      background: var(--card);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-
+    .output-box { background: var(--input-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; position: sticky; top: 5.5rem; }
+    .output-header { padding: 0.7rem 0.95rem; background: var(--card); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .status-pill { font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .status-pill.ok { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+    .status-pill.err { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    .json-pre { padding: 0.95rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.79rem; white-space: pre-wrap; word-break: break-word; max-height: 390px; overflow-y: auto; }
+    .output-actions { padding: 0.8rem; border-top: 1px solid var(--border); background: var(--card); display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .output-actions .btn { flex: 1; }
+    .hint { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.85rem; padding: 0.65rem 0.85rem; background: rgba(15, 23, 42, 0.7); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
 
-    .hint {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 0.85rem;
-      padding: 0.65rem 0.85rem;
-      background: rgba(15, 23, 42, 0.7);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-    }
+    .lista-ofertas { padding: 1.2rem 1.4rem; display: grid; gap: 0.7rem; }
+    .oferta-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .oferta-meta { color: var(--text-muted); font-size: 0.83rem; }
 
-    .lista-ofertas {
-      padding: 1.25rem 1.5rem;
-      display: grid;
-      gap: 0.75rem;
-    }
-
-    .oferta-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.9rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .oferta-meta { color: var(--text-muted); font-size: 0.84rem; }
-
-    @media (max-width: 960px) {
-      .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .panel-body { grid-template-columns: 1fr; }
-      .output-box { position: static; }
-    }
-
-    @media (max-width: 640px) {
-      .container { padding: 1.25rem 1rem 2.5rem; }
-      .topbar-inner { flex-direction: column; align-items: flex-start; }
-      .quick-grid, .form-grid { grid-template-columns: 1fr; }
-      .panel-header, .panel-body { padding: 1.15rem; }
-      .btn-row .btn, .output-actions .btn { width: 100%; }
-    }
+    @media (max-width: 960px) { .panel-body { grid-template-columns: 1fr; } .output-box { position: static; } }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a href="/" class="brand">Torres <span>SI</span></a>
-      <nav class="nav-links" aria-label="Navegação principal">
+      <nav class="nav-links">
         <a href="/">Início</a>
+        <a href="/ofertas.html">Ofertas</a>
         <a href="/notebooks.html">Notebooks</a>
         <a href="/checador.html">Checador</a>
-        <a href="/ofertas.html">Ofertas</a>
         <a href="/prompts.html">Prompts</a>
       </nav>
     </div>
@@ -415,160 +146,185 @@
     <section class="page-header">
       <div>
         <h1 class="page-title">Console Interno — Torres SI</h1>
-        <p class="page-subtitle">Conectado a <code>/api/ofertas</code> via Cloudflare Worker</p>
+        <p class="page-subtitle">Painel unificado de <code>ofertas.json</code> e configuração visual (<code>site-config.json</code>)</p>
       </div>
-      <div class="badge-security">
-        <span class="badge-dot" aria-hidden="true"></span>
-        Worker Ativo • GitHub Sync
-      </div>
+      <div class="badge-security"><span class="badge-dot"></span>Worker Ativo</div>
     </section>
 
-    <div class="section-label">Atalhos Rápidos</div>
-    <section class="quick-grid">
-      <article class="card">
-        <div>
-          <h2>Pages CMS</h2>
-          <p>Editar Prompts, Ofertas e Mídia com commit direto na branch <code>main</code>.</p>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="ofertas">Ofertas (ofertas.json)</button>
+      <button type="button" class="tab-btn" data-tab="visual">Visual / Home (site-config.json)</button>
+    </div>
+
+    <!-- ABA OFERTAS -->
+    <div id="tab-ofertas" class="tab-pane active">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Gerenciador de <code>ofertas.json</code></h2>
+            <p>Adicione ou edite uma oferta e publique direto no GitHub via Cloudflare Worker.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btnRecarregar" class="btn btn-secondary">Recarregar</button>
+            <button type="button" id="btnLimpar" class="btn btn-ghost">Limpar</button>
+          </div>
         </div>
-        <div class="btn-row">
-          <a href="https://app.pagescms.org/" target="_blank" rel="noopener" class="btn btn-primary">Abrir Pages CMS</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <h2>Arquivos JSON no GitHub</h2>
-          <p>Conferência rápida do histórico e da estrutura de dados publicados.</p>
-        </div>
-        <div class="btn-row">
-          <a href="https://github.com/danmurder/torressi-site/blob/main/ofertas.json" target="_blank" rel="noopener" class="btn btn-secondary">ofertas.json</a>
-          <a href="https://github.com/danmurder/torressi-site/blob/main/prompts.json" target="_blank" rel="noopener" class="btn btn-secondary">prompts.json</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <h2>Configuração CMS</h2>
-          <p>Acesso direto ao arquivo <code>.pages.yml</code> na raiz do repositório.</p>
-        </div>
-        <div class="btn-row">
-          <a href="https://github.com/danmurder/torressi-site/blob/main/.pages.yml" target="_blank" rel="noopener" class="btn btn-secondary">Ver .pages.yml</a>
-        </div>
-      </article>
-    </section>
-
-    <div class="section-label">Editor e Publicação</div>
-    <section class="panel">
-      <div class="panel-header">
-        <div>
-          <h2>Gerenciador de <code>ofertas.json</code></h2>
-          <p>Adicione ou edite uma oferta, revise o JSON e publique direto no GitHub via Worker.</p>
-        </div>
-        <div class="btn-row">
-          <button type="button" id="btnRecarregar" class="btn btn-secondary">Recarregar do GitHub</button>
-          <button type="button" id="btnLimpar" class="btn btn-ghost">Novo / Limpar</button>
-        </div>
-      </div>
-
-      <div class="panel-body">
-        <div>
-          <form id="ofertaForm" class="form-grid" onsubmit="return false;">
-            <div class="field">
-              <label for="status">Status</label>
-              <select id="status">
-                <option value="ativo">ativo</option>
-                <option value="pausado">pausado</option>
-                <option value="esgotado">esgotado</option>
-              </select>
+        <div class="panel-body">
+          <div>
+            <form id="ofertaForm" class="form-grid" onsubmit="return false;">
+              <div class="field">
+                <label for="status">Status</label>
+                <select id="status">
+                  <option value="ativo">ativo</option>
+                  <option value="pausado">pausado</option>
+                  <option value="esgotado">esgotado</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="categoria">Categoria</label>
+                <select id="categoria">
+                  <option value="notebook">notebook</option>
+                  <option value="upgrade">upgrade</option>
+                  <option value="pc">pc</option>
+                  <option value="monitor">monitor</option>
+                  <option value="periferico">periferico</option>
+                  <option value="casa">casa</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="categoriaLabel">Rótulo</label>
+                <input id="categoriaLabel" type="text" value="Notebook" />
+              </div>
+              <div class="field">
+                <label for="precoVisto">Preço visto</label>
+                <input id="precoVisto" type="text" placeholder="R$ 3.299" />
+              </div>
+              <div class="field full">
+                <label for="titulo">Título do produto</label>
+                <input id="titulo" type="text" placeholder="Ex.: Lenovo IdeaPad Slim 3 i5 16GB 512GB" />
+              </div>
+              <div class="field">
+                <label for="loja">Loja</label>
+                <input id="loja" type="text" placeholder="Shopee / Amazon / Mercado Livre" />
+              </div>
+              <div class="field">
+                <label for="data">Data</label>
+                <input id="data" type="date" />
+              </div>
+              <div class="field full">
+                <label for="linkAfiliado">Link de afiliado (https://)</label>
+                <input id="linkAfiliado" type="url" placeholder="https://..." />
+              </div>
+              <div class="field full">
+                <label for="resumoRapido">Resumo rápido</label>
+                <textarea id="resumoRapido"></textarea>
+              </div>
+              <div class="field full">
+                <label for="analiseTecnica">Análise técnica (opcional)</label>
+                <textarea id="analiseTecnica"></textarea>
+              </div>
+              <div class="field full">
+                <label for="paraQuemNao">Não indicado para (opcional)</label>
+                <input id="paraQuemNao" type="text" />
+              </div>
+            </form>
+            <div class="btn-row" style="margin-top: 1rem;">
+              <button type="button" id="btnSalvarItem" class="btn btn-secondary">Adicionar / Atualizar</button>
+              <button type="button" id="btnPublicar" class="btn btn-primary">Publicar ofertas.json</button>
             </div>
-
-            <div class="field">
-              <label for="categoria">Categoria (filtro)</label>
-              <select id="categoria">
-                <option value="notebook">notebook</option>
-                <option value="upgrade">upgrade</option>
-                <option value="pc">pc</option>
-                <option value="monitor">monitor</option>
-                <option value="periferico">periferico</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="categoriaLabel">Rótulo da categoria</label>
-              <input id="categoriaLabel" type="text" value="Notebook" placeholder="Ex.: Notebook" />
-            </div>
-
-            <div class="field">
-              <label for="precoVisto">Preço visto <span>ex.: R$ 3.299</span></label>
-              <input id="precoVisto" type="text" placeholder="R$ 3.299" />
-            </div>
-
-            <div class="field full">
-              <label for="titulo">Título do produto</label>
-              <input id="titulo" type="text" placeholder="Ex.: Lenovo IdeaPad Slim 3 i5-12450H 16GB 512GB SSD" />
-            </div>
-
-            <div class="field">
-              <label for="loja">Loja</label>
-              <input id="loja" type="text" placeholder="Amazon / Mercado Livre" />
-            </div>
-
-            <div class="field">
-              <label for="data">Data</label>
-              <input id="data" type="date" />
-            </div>
-
-            <div class="field full">
-              <label for="linkAfiliado">Link de afiliado (https://)</label>
-              <input id="linkAfiliado" type="url" placeholder="https://..." />
-            </div>
-
-            <div class="field full">
-              <label for="resumoRapido">Resumo rápido</label>
-              <textarea id="resumoRapido" placeholder="Boa opção para trabalho, estudos e várias abas..."></textarea>
-            </div>
-
-            <div class="field full">
-              <label for="analiseTecnica">Análise técnica <span>opcional</span></label>
-              <textarea id="analiseTecnica" placeholder="Ponto de atenção de RAM, SSD, tela ou compatibilidade..."></textarea>
-            </div>
-
-            <div class="field full">
-              <label for="paraQuemNao">Para quem não é indicado <span>opcional</span></label>
-              <input id="paraQuemNao" type="text" placeholder="Ex.: Quem busca jogos 3D pesados..." />
-            </div>
-          </form>
-
-          <div class="btn-row" style="margin-top: 1rem;">
-            <button type="button" id="btnSalvarItem" class="btn btn-secondary">Adicionar / Atualizar na lista</button>
-            <button type="button" id="btnPublicar" class="btn btn-primary">Publicar ofertas.json no GitHub</button>
+            <p class="hint" id="validationHint">Carregando ofertas...</p>
           </div>
 
-          <p class="hint" id="validationHint">Carregando ofertas atuais do Worker...</p>
+          <aside class="output-box">
+            <div class="output-header">
+              <strong style="font-size: 0.78rem; text-transform: uppercase;">Preview ofertas.json</strong>
+              <span id="statusPill" class="status-pill">Sincronizando</span>
+            </div>
+            <pre id="jsonOutput" class="json-pre"></pre>
+            <div class="output-actions">
+              <button type="button" id="btnCopiar" class="btn btn-secondary">Copiar JSON</button>
+            </div>
+          </aside>
         </div>
+      </section>
 
-        <aside class="output-box" aria-live="polite">
-          <div class="output-header">
-            <span class="output-title">Preview ofertas.json</span>
-            <span id="statusPill" class="status-pill">Sincronizando</span>
-          </div>
-          <pre id="jsonOutput" class="json-pre"></pre>
-          <div class="output-actions">
-            <button type="button" id="btnCopiar" class="btn btn-secondary">Copiar JSON</button>
-          </div>
-        </aside>
-      </div>
-    </section>
+      <section class="panel">
+        <div class="panel-header"><h2>Itens carregados (<span id="qtdOfertas">0</span>)</h2></div>
+        <div id="listaOfertas" class="lista-ofertas"></div>
+      </section>
+    </div>
 
-    <div class="section-label">Itens carregados (<span id="qtdOfertas">0</span>)</div>
-    <section class="panel">
-      <div id="listaOfertas" class="lista-ofertas"></div>
-    </section>
+    <!-- ABA VISUAL / SITE-CONFIG -->
+    <div id="tab-visual" class="tab-pane">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Painel Visual (<code>site-config.json</code>)</h2>
+            <p>Edite textos do Hero, limite de destaques e imagens de fundo com <em>overlay</em> sem mexer em HTML.</p>
+          </div>
+          <button type="button" id="btnCfgReload" class="btn btn-secondary">Recarregar atual</button>
+        </div>
+        <div class="panel-body">
+          <div>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="cfgEyebrow">Selo superior (Eyebrow)</label>
+                <input id="cfgEyebrow" type="text" placeholder="Curadoria independente • Amazon, Shopee e Mercado Livre" />
+              </div>
+              <div class="field full">
+                <label for="cfgPrefix">Título do Hero — parte inicial</label>
+                <input id="cfgPrefix" type="text" placeholder="Tecnologia sem enrolação." />
+              </div>
+              <div class="field">
+                <label for="cfgHighlight">Destaque em gradiente</label>
+                <input id="cfgHighlight" type="text" placeholder="Compre e melhore" />
+              </div>
+              <div class="field">
+                <label for="cfgSuffix">Parte final do título</label>
+                <input id="cfgSuffix" type="text" placeholder="o que realmente vale a pena." />
+              </div>
+              <div class="field">
+                <label for="cfgLimit">Destaques na Home</label>
+                <input id="cfgLimit" type="number" min="1" max="12" value="3" />
+              </div>
+              <div class="field full">
+                <label for="cfgImages">Imagens de fundo (1 URL https:// por linha para crossfade)</label>
+                <textarea id="cfgImages" placeholder="https://.../fundo-1.webp&#10;https://.../fundo-2.webp"></textarea>
+              </div>
+            </div>
+            <p class="hint" id="cfgHint">Edite os campos e clique em <strong>Baixar site-config.json</strong> (ou copie) para subir no GitHub.</p>
+          </div>
+
+          <aside class="output-box">
+            <div class="output-header">
+              <strong style="font-size: 0.78rem; text-transform: uppercase;">Preview site-config.json</strong>
+              <span id="cfgPill" class="status-pill ok">Pronto</span>
+            </div>
+            <pre id="cfgOutput" class="json-pre"></pre>
+            <div class="output-actions">
+              <button type="button" id="btnCfgCopy" class="btn btn-secondary">Copiar JSON</button>
+              <button type="button" id="btnCfgDownload" class="btn btn-primary">Baixar site-config.json</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script>
     const API_URL = "https://torressi-admin-api.danilo-99b.workers.dev/api/ofertas";
 
+    // Abas
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Ofertas
     const fields = {
       status: document.getElementById("status"),
       categoria: document.getElementById("categoria"),
@@ -582,185 +338,124 @@
       analiseTecnica: document.getElementById("analiseTecnica"),
       paraQuemNao: document.getElementById("paraQuemNao")
     };
-
     const jsonOutput = document.getElementById("jsonOutput");
     const statusPill = document.getElementById("statusPill");
     const validationHint = document.getElementById("validationHint");
     const listaOfertas = document.getElementById("listaOfertas");
     const qtdOfertas = document.getElementById("qtdOfertas");
-
-    let ofertas = [];
-    let currentSha = "";
-    let editIndex = -1;
-
+    let ofertas = [], currentSha = "", editIndex = -1;
     fields.data.value = new Date().toISOString().slice(0, 10);
 
-    function setPill(text, mode) {
-      statusPill.textContent = text;
-      statusPill.className = "status-pill" + (mode ? " " + mode : "");
-    }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+    function setPill(t, m) { statusPill.textContent = t; statusPill.className = "status-pill" + (m ? " " + m : ""); }
 
-    function montarItem() {
-      const item = {
-        status: fields.status.value,
-        categoria: fields.categoria.value,
-        categoriaLabel: fields.categoriaLabel.value.trim(),
-        titulo: fields.titulo.value.trim(),
-        precoVisto: fields.precoVisto.value.trim(),
-        loja: fields.loja.value.trim(),
-        linkAfiliado: fields.linkAfiliado.value.trim(),
-        resumoRapido: fields.resumoRapido.value.trim(),
-        analiseTecnica: fields.analiseTecnica.value.trim(),
-        paraQuemNao: fields.paraQuemNao.value.trim(),
-        data: fields.data.value || new Date().toISOString().slice(0, 10)
-      };
-      if (!item.analiseTecnica) delete item.analiseTecnica;
-      if (!item.paraQuemNao) delete item.paraQuemNao;
-      return item;
-    }
-
-    function renderPreview() {
+    function renderOfertas() {
       jsonOutput.textContent = JSON.stringify({ ofertas }, null, 2);
       qtdOfertas.textContent = String(ofertas.length);
-
-      if (!ofertas.length) {
-        listaOfertas.innerHTML = '<p class="oferta-meta">Nenhuma oferta carregada.</p>';
-        return;
-      }
-
-      listaOfertas.innerHTML = ofertas.map((o, idx) => `
+      listaOfertas.innerHTML = ofertas.length ? ofertas.map((o, idx) => `
         <div class="oferta-item">
-          <div>
-            <strong>${escapeHtml(o.titulo || "Sem título")}</strong>
-            <div class="oferta-meta">${escapeHtml(o.loja || "")} • ${escapeHtml(o.precoVisto || "")} • ${escapeHtml(o.status || "")}</div>
-          </div>
+          <div><strong>${esc(o.titulo)}</strong><div class="oferta-meta">${esc(o.loja)} • ${esc(o.precoVisto)} • ${esc(o.status)}</div></div>
           <div class="btn-row">
             <button type="button" class="btn btn-secondary" onclick="editarOferta(${idx})">Editar</button>
             <button type="button" class="btn btn-danger" onclick="removerOferta(${idx})">Excluir</button>
           </div>
         </div>
-      `).join("");
+      `).join("") : '<p class="oferta-meta">Nenhuma oferta carregada.</p>';
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    window.editarOferta = function(idx) {
-      const o = ofertas[idx];
-      if (!o) return;
-      editIndex = idx;
-      fields.status.value = o.status || "ativo";
-      fields.categoria.value = o.categoria || "notebook";
-      fields.categoriaLabel.value = o.categoriaLabel || "";
-      fields.precoVisto.value = o.precoVisto || "";
-      fields.titulo.value = o.titulo || "";
-      fields.loja.value = o.loja || "";
-      fields.linkAfiliado.value = o.linkAfiliado || "";
-      fields.resumoRapido.value = o.resumoRapido || "";
-      fields.analiseTecnica.value = o.analiseTecnica || "";
-      fields.paraQuemNao.value = o.paraQuemNao || "";
-      fields.data.value = o.data || new Date().toISOString().slice(0, 10);
-      validationHint.innerHTML = `Editando item <strong>#${idx + 1}</strong>. Clique em <em>Adicionar / Atualizar na lista</em> para aplicar.`;
+    window.editarOferta = i => {
+      const o = ofertas[i]; if (!o) return; editIndex = i;
+      Object.keys(fields).forEach(k => fields[k].value = o[k] || "");
+      validationHint.innerHTML = `Editando item <strong>#${i + 1}</strong>.`;
     };
-
-    window.removerOferta = function(idx) {
-      ofertas.splice(idx, 1);
-      if (editIndex === idx) editIndex = -1;
-      renderPreview();
-      setPill("Alterado (não publicado)", "");
-    };
+    window.removerOferta = i => { ofertas.splice(i, 1); if (editIndex === i) editIndex = -1; renderOfertas(); setPill("Alterado", ""); };
 
     async function carregarOfertas() {
       setPill("Carregando...", "");
       try {
         const res = await fetch(API_URL);
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Falha ao carregar");
+        if (!res.ok) throw new Error(data.error || "Falha no GET");
         ofertas = Array.isArray(data.ofertas) ? data.ofertas : [];
         currentSha = data.sha || "";
-        renderPreview();
-        setPill("Sincronizado", "ok");
-        validationHint.innerHTML = `Carregado do GitHub (SHA <code>${currentSha.slice(0, 7)}</code>).`;
-      } catch (err) {
-        setPill("Erro GET", "err");
-        validationHint.innerHTML = `Erro ao carregar: <strong>${escapeHtml(err.message)}</strong>`;
-      }
+        renderOfertas(); setPill("Sincronizado", "ok");
+        validationHint.innerHTML = `SHA atual: <code>${currentSha.slice(0, 7)}</code>.`;
+      } catch (e) { setPill("Erro GET", "err"); validationHint.textContent = e.message; }
     }
 
     document.getElementById("btnSalvarItem").addEventListener("click", () => {
-      const item = montarItem();
-      const faltam = [];
-      if (!item.titulo) faltam.push("Título");
-      if (!item.precoVisto) faltam.push("Preço visto");
-      if (!item.loja) faltam.push("Loja");
-      if (!item.linkAfiliado || !item.linkAfiliado.startsWith("https://")) faltam.push("Link https:// válido");
-
-      if (faltam.length) {
-        setPill("Faltam campos", "err");
-        validationHint.innerHTML = "Pendente: <strong>" + faltam.join(", ") + "</strong>.";
-        return;
+      const item = {};
+      Object.keys(fields).forEach(k => item[k] = fields[k].value.trim());
+      if (!item.analiseTecnica) delete item.analiseTecnica;
+      if (!item.paraQuemNao) delete item.paraQuemNao;
+      if (!item.titulo || !item.precoVisto || !item.loja || !item.linkAfiliado.startsWith("https://")) {
+        setPill("Faltam campos", "err"); validationHint.textContent = "Preencha título, preço, loja e link https://."; return;
       }
-
-      if (editIndex >= 0 && editIndex < ofertas.length) {
-        ofertas[editIndex] = item;
-        editIndex = -1;
-      } else {
-        ofertas.unshift(item);
-      }
-
-      renderPreview();
-      setPill("Alterado (não publicado)", "");
-      validationHint.innerHTML = "Lista atualizada localmente. Clique em <strong>Publicar ofertas.json no GitHub</strong> para salvar.";
+      if (editIndex >= 0) { ofertas[editIndex] = item; editIndex = -1; } else { ofertas.unshift(item); }
+      renderOfertas(); setPill("Alterado", "");
     });
 
     document.getElementById("btnPublicar").addEventListener("click", async () => {
-      const btn = document.getElementById("btnPublicar");
-      btn.disabled = true;
-      setPill("Publicando...", "");
+      const btn = document.getElementById("btnPublicar"); btn.disabled = true; setPill("Publicando...", "");
       try {
-        const res = await fetch(API_URL, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ofertas,
-            message: "chore(ofertas): atualiza ofertas.json via tsiadmconsole"
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Falha ao publicar");
-        currentSha = data.sha || currentSha;
-        setPill("Publicado", "ok");
-        validationHint.innerHTML = `Commit realizado! Novo SHA: <code>${(data.sha || "").slice(0, 7)}</code>.`;
-      } catch (err) {
-        setPill("Erro PUT", "err");
-        validationHint.innerHTML = `Erro ao publicar: <strong>${escapeHtml(err.message)}</strong>`;
-      } finally {
-        btn.disabled = false;
-      }
+        const res = await fetch(API_URL, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ofertas, message: "chore(ofertas): atualiza via tsiadmconsole" }) });
+        const data = await res.json(); if (!res.ok) throw new Error(data.error || "Falha no PUT");
+        currentSha = data.sha || currentSha; setPill("Publicado", "ok");
+        validationHint.innerHTML = `Commit feito! Novo SHA: <code>${(data.sha || "").slice(0, 7)}</code>.`;
+      } catch (e) { setPill("Erro PUT", "err"); validationHint.textContent = e.message; } finally { btn.disabled = false; }
     });
 
     document.getElementById("btnRecarregar").addEventListener("click", carregarOfertas);
+    document.getElementById("btnLimpar").addEventListener("click", () => { editIndex = -1; Object.keys(fields).forEach(k => { if (k !== "status" && k !== "categoria" && k !== "categoriaLabel" && k !== "data") fields[k].value = ""; }); });
+    document.getElementById("btnCopiar").addEventListener("click", async () => { await navigator.clipboard.writeText(jsonOutput.textContent); setPill("Copiado", "ok"); });
 
-    document.getElementById("btnLimpar").addEventListener("click", () => {
-      editIndex = -1;
-      fields.precoVisto.value = "";
-      fields.titulo.value = "";
-      fields.loja.value = "";
-      fields.linkAfiliado.value = "";
-      fields.resumoRapido.value = "";
-      fields.analiseTecnica.value = "";
-      fields.paraQuemNao.value = "";
-      fields.data.value = new Date().toISOString().slice(0, 10);
-      validationHint.innerHTML = "Formulário limpo para novo item.";
-    });
+    // Painel Visual (site-config.json)
+    const cfgIds = ["cfgEyebrow", "cfgPrefix", "cfgHighlight", "cfgSuffix", "cfgLimit", "cfgImages"];
+    const cfgOutput = document.getElementById("cfgOutput");
 
-    document.getElementById("btnCopiar").addEventListener("click", async () => {
-      await navigator.clipboard.writeText(jsonOutput.textContent);
-      setPill("JSON copiado", "ok");
+    function buildConfig() {
+      const urls = document.getElementById("cfgImages").value.split(/\r?\n/).map(s => s.trim()).filter(s => /^https?:\/\//i.test(s));
+      return {
+        brand: "Torres SI",
+        eyebrow: document.getElementById("cfgEyebrow").value.trim(),
+        heroTitlePrefix: document.getElementById("cfgPrefix").value.trim(),
+        heroTitleHighlight: document.getElementById("cfgHighlight").value.trim(),
+        heroTitleSuffix: document.getElementById("cfgSuffix").value.trim(),
+        featuredLimit: Math.max(1, Math.min(12, Number(document.getElementById("cfgLimit").value) || 3)),
+        backdropImages: urls
+      };
+    }
+
+    function renderConfig() { cfgOutput.textContent = JSON.stringify(buildConfig(), null, 2); }
+    cfgIds.forEach(id => document.getElementById(id).addEventListener("input", renderConfig));
+
+    async function loadConfig() {
+      try {
+        const r = await fetch("/site-config.json", { cache: "no-store" });
+        const c = await r.json();
+        document.getElementById("cfgEyebrow").value = c.eyebrow || "";
+        document.getElementById("cfgPrefix").value = c.heroTitlePrefix || "";
+        document.getElementById("cfgHighlight").value = c.heroTitleHighlight || "";
+        document.getElementById("cfgSuffix").value = c.heroTitleSuffix || "";
+        document.getElementById("cfgLimit").value = c.featuredLimit || 3;
+        document.getElementById("cfgImages").value = (Array.isArray(c.backdropImages) ? c.backdropImages : []).join("\n");
+      } catch (_) {}
+      renderConfig();
+    }
+
+    document.getElementById("btnCfgReload").addEventListener("click", loadConfig);
+    document.getElementById("btnCfgCopy").addEventListener("click", async () => { await navigator.clipboard.writeText(cfgOutput.textContent); document.getElementById("cfgPill").textContent = "Copiado!"; });
+    document.getElementById("btnCfgDownload").addEventListener("click", () => {
+      const blob = new Blob([cfgOutput.textContent], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "site-config.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
     });
 
     carregarOfertas();
+    loadConfig();
   </script>
 </body>
 </html>
