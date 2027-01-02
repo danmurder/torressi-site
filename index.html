@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torres SI — Tecnologia Prática, Upgrades e Achados Curados</title>
+  <meta name="description" content="Hub de tecnologia sem enrolação: diagnóstico rápido de upgrade, achados curados da Amazon, Shopee e Mercado Livre, notebooks, periféricos e guias de IA para leigos." />
+  <meta name="theme-color" content="#060a12" />
+  <link rel="manifest" href="/manifest.json" />
+  <style>
+    :root {
+      --bg: #060a12;
+      --bg-elevated: #0b1220;
+      --card: #0f172a;
+      --card-hover: #131f38;
+      --input-bg: #080d17;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --accent: #0ea5e9;
+      --accent-2: #6366f1;
+      --accent-hover: #38bdf8;
+      --accent-soft: rgba(14, 165, 233, 0.14);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --shopee: #f97316;
+      --amazon: #f59e0b;
+      --ml: #eab308;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Fundo tecnológico sutil */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.16), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.14), transparent 38%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: auto, auto, 48px 48px, 48px 48px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.2) 70%, transparent);
+    }
+
+    a { color: inherit; }
+
+    /* Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(6, 10, 18, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #03101d;
+      font-weight: 900;
+      font-size: 0.85rem;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.35);
+    }
+
+    .brand span { color: var(--accent-hover); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.45rem 0.8rem;
+      border-radius: 9px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(148, 163, 184, 0.1);
+    }
+
+    .nav-cta {
+      background: var(--accent-soft) !important;
+      color: var(--accent-hover) !important;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.8vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.15rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 60%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 58ch;
+      margin-bottom: 1.85rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #03101d;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .hero-stats {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .stat span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Card visual lateral no Hero */
+    .hero-panel {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(11, 18, 32, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-hover);
+    }
+
+    .pill-mini {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .mini-item {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .mini-item:hover {
+      border-color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .mini-item strong {
+      display: block;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .mini-item span {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .arrow {
+      color: var(--accent-hover);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* Seções */
+    .section {
+      padding: 3.5rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-hover);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 58ch;
+      margin-top: 0.25rem;
+    }
+
+    /* Bento Grid de Categorias */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .bento-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .bento-card.wide {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(15, 23, 42, 0.95) 55%);
+    }
+
+    .bento-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .bento-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .bento-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .bento-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-hover);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Diagnóstico Interativo */
+    .diag-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .diag-controls {
+      padding: 1.75rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .diag-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .diag-group:last-child { margin-bottom: 0; }
+
+    .diag-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+      margin-bottom: 0.65rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      background: var(--input-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.48rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: #475569;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border-color: var(--accent);
+    }
+
+    .diag-result {
+      padding: 1.75rem;
+      background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.1), transparent 55%), var(--card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .result-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .diag-result h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .diag-result p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 0.85rem;
+    }
+
+    .diag-warning {
+      font-size: 0.83rem;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 3px solid var(--warning);
+      padding: 0.6rem 0.8rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Vitrine de Ofertas */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .offer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .offer-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .offer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .tag-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .tag-store {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .offer-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .offer-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #4ade80;
+      margin-bottom: 0.55rem;
+    }
+
+    .offer-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .offer-note {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      margin-top: 0.65rem;
+    }
+
+    /* Confiança / Transparência */
+    .trust-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .trust-item h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .trust-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 960px) {
+      .hero,
+      .diag-box {
+        grid-template-columns: 1fr;
+      }
+      .diag-controls {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .bento-grid,
+      .offers-grid,
+      .trust-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bento-card.wide {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 2.75rem 0 2rem; }
+      .bento-grid,
+      .offers-grid,
+      .trust-strip {
+        grid-template-columns: 1fr;
+      }
+      .bento-card.wide { grid-column: span 1; }
+      .btn-row .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">TS</span>
+        Torres <span>SI</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="/" class="active">Início</a>
+        <a href="/ofertas.html">Ofertas</a>
+        <a href="/notebooks.html">Notebooks</a>
+        <a href="/checador.html">Checador</a>
+        <a href="/prompts.html" class="nav-cta">Prompts IA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          Curadoria independente • Amazon, Shopee e Mercado Livre
+        </div>
+        <h1>
+          Tecnologia sem enrolação.<br />
+          <span class="gradient-text">Compre e melhore</span> o que realmente vale a pena.
+        </h1>
+        <p class="hero-sub">
+          Chega de lista genérica e propaganda disfarçada. Aqui você diagnostica o seu gargalo, confere achados reais com alerta de "para quem não é" e aprende a usar IA e hardware do jeito simples.
+        </p>
+        <div class="btn-row">
+          <a href="#diagnostico" class="btn btn-primary">Fazer Diagnóstico Rápido</a>
+          <a href="/ofertas.html" class="btn btn-secondary">Ver Achados e Ofertas</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>Sem patrocínio oculto</strong>
+            <span>Só entra o que faz sentido técnico</span>
+          </div>
+          <div class="stat">
+            <strong>Para quem não é</strong>
+            <span>Cada oferta avisa quando evitar</span>
+          </div>
+          <div class="stat">
+            <strong>Direto ao ponto</strong>
+            <span>Feito para leigos e entusiastas</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Acesso rápido">
+        <div class="hero-panel-head">
+          <span class="panel-title">Acesso Rápido</span>
+          <span class="pill-mini">Atualizado</span>
+        </div>
+        <div class="mini-list">
+          <a href="/ofertas.html" class="mini-item">
+            <div>
+              <strong>Radar de Ofertas & Achados</strong>
+              <span>Notebooks, upgrades, periféricos e casa inteligente</span>
+            </div>
+            <span class="arrow">→</span>
+          </a>
+          <a href="/checador.html" class="mini-item">
+            <div>
+              <strong>Checador de Compra</strong>
+              <span>Evite cilada de RAM soldada, tela ruim ou preço inflado</span>
+            </div>
+            <span class="arrow">→</span>
+          </a>
+          <a href="/notebooks.html" class="mini-item">
+            <div>
+              <strong>Guia de Notebooks</strong>
+              <span>O mínimo recomendado para trabalho, estudo e jogos</span>
+            </div>
+            <span class="arrow">→</span>
+          </a>
+          <a href="/prompts.html" class="mini-item">
+            <div>
+              <strong>Prompts Práticos de IA</strong>
+              <span>Copie, cole e resolva tarefas reais em segundos</span>
+            </div>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Diagnóstico Interativo -->
+    <section class="section" id="diagnostico">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Ferramenta Interativa</div>
+          <h2>Diagnóstico Rápido: onde vale investir agora?</h2>
+          <p>Escolha seu cenário e orçamento para ver uma recomendação prática e o erro mais comum para evitar.</p>
+        </div>
+      </div>
+
+      <div class="diag-box">
+        <div class="diag-controls">
+          <div class="diag-group">
+            <span class="diag-label">1. Qual é o seu principal objetivo?</span>
+            <div class="chip-row" data-group="objetivo">
+              <button type="button" class="chip active" data-value="lento">Reviver PC/Notebook lento</button>
+              <button type="button" class="chip" data-value="setup">Melhorar Setup / Home Office</button>
+              <button type="button" class="chip" data-value="novo">Comprar Notebook novo</button>
+              <button type="button" class="chip" data-value="casa">Achados e Casa Inteligente</button>
+            </div>
+          </div>
+
+          <div class="diag-group">
+            <span class="diag-label">2. Quanto pretende investir agora?</span>
+            <div class="chip-row" data-group="orcamento">
+              <button type="button" class="chip" data-value="baixo">Até R$ 150</button>
+              <button type="button" class="chip active" data-value="medio">R$ 150 a R$ 500</button>
+              <button type="button" class="chip" data-value="alto">Acima de R$ 500</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="diag-result" aria-live="polite">
+          <div>
+            <span class="result-badge" id="diagBadge">Melhor retorno</span>
+            <h3 id="diagTitle">SSD NVMe ou SATA + limpeza de sistema</h3>
+            <p id="diagText">Trocar um HD antigo por SSD é o upgrade com maior impacto real no dia a dia: liga em segundos e destrava o navegador.</p>
+            <div class="diag-warning" id="diagWarning">
+              <strong>Evite:</strong> comprar SSD muito barato de marca desconhecida sem conferir se sua placa tem slot M.2 livre.
+            </div>
+          </div>
+          <div class="btn-row">
+            <a id="diagCta" href="/ofertas.html" class="btn btn-primary">Ver opções recomendadas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid de Categorias -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Explore o Torres SI</div>
+          <h2>Muito além de notebooks</h2>
+          <p>Tecnologia útil para trabalhar melhor, economizar em upgrades e garimpar gadgets que realmente funcionam.</p>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <a href="/ofertas.html" class="bento-card wide">
+          <div>
+            <div class="bento-icon">🔥</div>
+            <h3>Radar de Ofertas & Achados (Amazon, Shopee & Mercado Livre)</h3>
+            <p>Seleção enxuta com resumo rápido, análise técnica honesta e alerta de "para quem não é indicado" antes de você clicar.</p>
+          </div>
+          <span class="bento-link">Explorar ofertas agora →</span>
+        </a>
+
+        <a href="/checador.html" class="bento-card">
+          <div>
+            <div class="bento-icon">🧭</div>
+            <h3>Checador de Compra</h3>
+            <p>Passo a passo simples para conferir RAM, tela, SSD e compatibilidade antes de fechar pedido.</p>
+          </div>
+          <span class="bento-link">Abrir checador →</span>
+        </a>
+
+        <a href="/notebooks.html" class="bento-card">
+          <div>
+            <div class="bento-icon">💻</div>
+            <h3>Notebooks sem cilada</h3>
+            <p>Comparação direta por perfil de uso: estudo, trabalho, escritório e jogos leves.</p>
+          </div>
+          <span class="bento-link">Ver guia →</span>
+        </a>
+
+        <a href="/ofertas.html" class="bento-card">
+          <div>
+            <div class="bento-icon">🏠</div>
+            <h3>Setup & Casa Inteligente</h3>
+            <p>Cabos, suportes, luminárias, câmeras Wi-Fi e acessórios úteis de ótimo custo-benefício.</p>
+          </div>
+          <span class="bento-link">Ver achados →</span>
+        </a>
+
+        <a href="/prompts.html" class="bento-card">
+          <div>
+            <div class="bento-icon">⚡</div>
+            <h3>Prompts Práticos de IA</h3>
+            <p>Modelos prontos com explicação clara para quem quer usar IA no trabalho ou nos estudos sem complicar.</p>
+          </div>
+          <span class="bento-link">Acessar prompts →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Vitrine dinâmica de ofertas -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Ao vivo do nosso catálogo</div>
+          <h2>Destaques recentes</h2>
+          <p>Puxados automaticamente do nosso <code>ofertas.json</code>. Clique para ver todos os itens e detalhes.</p>
+        </div>
+        <a href="/ofertas.html" class="btn btn-secondary">Ver todas as ofertas</a>
+      </div>
+
+      <div id="ofertasDestaque" class="offers-grid">
+        <div class="offer-card">
+          <div>
+            <span class="tag-cat">Carregando...</span>
+            <p class="offer-desc" style="margin-top: 0.75rem;">Buscando as ofertas ativas mais recentes...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparência -->
+    <section class="section">
+      <div class="trust-strip">
+        <div class="trust-item">
+          <h3>Transparência de afiliados</h3>
+          <p>Como participante de programas de afiliados (como Shopee, Amazon e Mercado Livre), podemos receber comissão sem alterar o preço para você.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Curadoria real</h3>
+          <p>Preços e estoques mudam rápido. Sempre confira o valor final, o vendedor e as avaliações na página da loja antes de finalizar.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Feito para durar</h3>
+          <p>Foco em upgrades inteligentes, equipamentos equilibrados e dicas que evitam gasto desnecessário.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Torres SI — Tecnologia prática e curadoria independente.</p>
+      <div class="footer-links">
+        <a href="/ofertas.html">Ofertas</a>
+        <a href="/notebooks.html">Notebooks</a>
+        <a href="/checador.html">Checador</a>
+        <a href="/prompts.html">Prompts</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Diagnóstico Interativo
+    const state = { objetivo: "lento", orcamento: "medio" };
+
+    const recomendacoes = {
+      "lento|baixo": {
+        badge: "Alívio imediato",
+        title: "Cabo, pasta térmica ou cooler base",
+        text: "Com até R$ 150, foque em melhorar temperatura e organização (suporte elevado, pasta térmica de boa qualidade ou limpeza interna) para reduzir travamentos por aquecimento.",
+        warning: "Não gaste em 'otimizadores pagos' ou pendrive booster — não resolvem gargalo de HD ou RAM.",
+        href: "/ofertas.html",
+        cta: "Ver acessórios úteis"
+      },
+      "lento|medio": {
+        badge: "Melhor retorno",
+        title: "SSD NVMe/SATA + checagem de RAM",
+        text: "Trocar um HD antigo por SSD é o upgrade com maior impacto real no dia a dia: liga em segundos e destrava o navegador.",
+        warning: "Confira se sua placa-mãe ou notebook tem slot M.2 livre antes de comprar NVMe.",
+        href: "/ofertas.html",
+        cta: "Ver upgrades recomendados"
+      },
+      "lento|alto": {
+        badge: "Transformação total",
+        title: "SSD 1 TB + 16 GB de RAM em dual-channel",
+        text: "Combinação ideal para manter dezenas de abas abertas, edição leve e programas pesados rodando com folga por vários anos.",
+        warning: "Verifique se a memória atual do seu notebook é soldada antes de comprar pente extra.",
+        href: "/checador.html",
+        cta: "Conferir compatibilidade"
+      },
+      "setup|baixo": {
+        badge: "Custo-benefício Shopee",
+        title: "Suporte articulado, mousepad grande ou hub USB",
+        text: "Pequenos ajustes de ergonomia e iluminação (barra de luz para monitor, suporte para notebook) mudam completamente o conforto de trabalhar.",
+        warning: "Fuja de hubs USB muito baratos se for ligar HD externo — podem faltar energia.",
+        href: "/ofertas.html",
+        cta: "Ver achados até R$ 150"
+      },
+      "setup|medio": {
+        badge: "Produtividade",
+        title: "Teclado/mouse sem fio ou fone com bom mic",
+        text: "Trocar periféricos básicos por opções confortáveis reduz fadiga e melhora chamadas de vídeo e reuniões.",
+        warning: "Para jogos competitivos, prefira modelos com receptor 2.4 GHz em vez de só Bluetooth.",
+        href: "/ofertas.html",
+        cta: "Ver periféricos"
+      },
+      "setup|alto": {
+        badge: "Salto visual",
+        title: "Monitor IPS Full HD / 2K ou cadeira ergonômica",
+        text: "Uma tela IPS maior e mais nítida entrega ganho imediato para quem passa o dia lendo, editando ou programando.",
+        warning: "Evite monitor com painel TN se busca cores fiéis e bom ângulo de visão.",
+        href: "/ofertas.html",
+        cta: "Ver destaques de setup"
+      },
+      "novo|baixo": {
+        badge: "Atenção ao orçamento",
+        title: "Melhor guardar e focar em upgrade do atual",
+        text: "Até R$ 150 não compra notebook novo viável. Use esse valor para melhorar o aparelho atual ou juntar para um modelo com SSD e 8–16 GB.",
+        warning: "Cuidado com ofertas 'boas demais para ser verdade' em redes sociais.",
+        href: "/notebooks.html",
+        cta: "Ver mínimo recomendado"
+      },
+      "novo|medio": {
+        badge: "Atenção",
+        title: "Avalie usado revisado ou continue juntando",
+        text: "Nessa faixa, vale pesquisar upgrades ou esperar promoções. Para notebook novo durável, o ideal é mirar acima de R$ 2.500.",
+        warning: "Evite notebooks com apenas 4 GB de RAM e armazenamento eMMC de 64/128 GB.",
+        href: "/notebooks.html",
+        cta: "Ler guia de notebooks"
+      },
+      "novo|alto": {
+        badge: "Escolha certa",
+        title: "16 GB RAM + SSD 512 GB + Tela IPS Full HD",
+        text: "Esse é o tripé que garante longevidade real para trabalho, estudos, várias abas e multitarefa no Windows 11.",
+        warning: "Confira se a tela é realmente IPS (e não TN) antes de finalizar o pedido.",
+        href: "/checador.html",
+        cta: "Usar o Checador antes"
+      },
+      "casa|baixo": {
+        badge: "Achados práticos",
+        title: "Tomadas inteligentes, fitas LED ou organizadores",
+        text: "Itens baratos da Shopee e Mercado Livre que resolvem bagunça de cabos e automação simples do dia a dia.",
+        warning: "Confira a voltagem/amperagem (10A vs 20A) antes de ligar eletrodomésticos em tomada Wi-Fi.",
+        href: "/ofertas.html",
+        cta: "Ver achados"
+      },
+      "casa|medio": {
+        badge: "Conforto e segurança",
+        title: "Câmera Wi-Fi, repetidor Mesh ou fone ANC",
+        text: "Excelente faixa para melhorar o sinal de Wi-Fi em casa ou adicionar monitoramento básico pelo celular.",
+        warning: "Para Wi-Fi estável, prefira roteadores Gigabit em vez de repetidores antigos 2.4 GHz.",
+        href: "/ofertas.html",
+        cta: "Ver ofertas"
+      },
+      "casa|alto": {
+        badge: "Upgrade de rotina",
+        title: "Automação completa ou eletroportáteis inteligentes",
+        text: "Invista em itens que economizam tempo toda semana, como aspirador robô com mapeamento ou kit Mesh.",
+        warning: "Sempre compare preço histórico e garantia nacional antes de fechar compra alta.",
+        href: "/ofertas.html",
+        cta: "Explorar vitrine"
+      }
+    };
+
+    function atualizarDiag() {
+      const key = `${state.objetivo}|${state.orcamento}`;
+      const rec = recomendacoes[key];
+      if (!rec) return;
+      document.getElementById("diagBadge").textContent = rec.badge;
+      document.getElementById("diagTitle").textContent = rec.title;
+      document.getElementById("diagText").textContent = rec.text;
+      document.getElementById("diagWarning").innerHTML = "<strong>Evite:</strong> " + rec.warning;
+      const cta = document.getElementById("diagCta");
+      cta.href = rec.href;
+      cta.textContent = rec.cta;
+    }
+
+    document.querySelectorAll(".chip-row").forEach(row => {
+      const group = row.dataset.group;
+      row.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          row.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[group] = btn.dataset.value;
+          atualizarDiag();
+        });
+      });
+    });
+
+    // Vitrine dinâmica puxando do ofertas.json
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    async function carregarDestaques() {
+      const grid = document.getElementById("ofertasDestaque");
+      try {
+        const res = await fetch("/ofertas.json", { cache: "no-store" });
+        const data = await res.json();
+        const ativas = (Array.isArray(data.ofertas) ? data.ofertas : [])
+          .filter(o => o.status === "ativo")
+          .slice(0, 3);
+
+        if (!ativas.length) {
+          grid.innerHTML = '<div class="offer-card"><p class="offer-desc">Novas ofertas sendo selecionadas. Volte em breve ou acesse o radar completo.</p></div>';
+          return;
+        }
+
+        grid.innerHTML = ativas.map(o => `
+          <article class="offer-card">
+            <div>
+              <div class="offer-top">
+                <span class="tag-cat">${escapeHtml(o.categoriaLabel || o.categoria || "Oferta")}</span>
+                <span class="tag-store">${escapeHtml(o.loja || "Loja")}</span>
+              </div>
+              <h3>${escapeHtml(o.titulo)}</h3>
+              <div class="offer-price">${escapeHtml(o.precoVisto || "")}</div>
+              <p class="offer-desc">${escapeHtml(o.resumoRapido || "")}</p>
+              ${o.paraQuemNao ? `<div class="offer-note"><strong>Não indicado para:</strong> ${escapeHtml(o.paraQuemNao)}</div>` : ""}
+            </div>
+            <a href="${escapeHtml(o.linkAfiliado || "/ofertas.html")}" target="_blank" rel="noopener sponsored" class="btn btn-primary" style="width: 100%;">Ver oferta na ${escapeHtml(o.loja || "loja")}</a>
+          </article>
+        `).join("");
+      } catch (e) {
+        grid.innerHTML = '<div class="offer-card"><p class="offer-desc">Não foi possível carregar os destaques agora. <a href="/ofertas.html" style="color: #38bdf8;">Abrir página de ofertas</a>.</p></div>';
+      }
+    }
+
+    atualizarDiag();
+    carregarDestaques();
+  </script>
+</body>
+</html>
