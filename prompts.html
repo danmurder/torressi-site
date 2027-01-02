@@ -3,157 +3,144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prompts Práticos — Torres SI</title>
-  <meta name="description" content="Entenda o que é um prompt, onde colar e use modelos prontos e detalhados para trabalho, compras de tecnologia e rotina." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0b0f17" />
+  <title>Prompts Práticos de IA — Torres SI</title>
+  <meta name="description" content="Biblioteca de prompts explicados para leigos e criadores: copie, adapte e resolva tarefas reais com IA." />
+  <meta name="theme-color" content="#060a12" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/theme.css" />
+  <style>
+    .page-hero { padding: 3rem 0 1.75rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    .page-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.45rem; }
+    .page-hero p { color: var(--text-muted); max-width: 60ch; }
+    .toolbar { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .input, .select { width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.72rem 0.95rem; font-family: inherit; font-size: 0.92rem; min-height: 44px; outline: none; }
+    .prompts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .prompt-body { margin-top: 0.85rem; background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.83rem; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; }
+    @media (max-width: 860px) { .toolbar, .prompts-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <div id="site-header"></div>
+  <div id="bgStageA" class="bg-stage" aria-hidden="true"></div>
+  <div id="bgStageB" class="bg-stage" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <div id="tsi-header"></div>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Guia de IA · Torres SI</div>
-      <h1>Como pedir do jeito certo para a IA.</h1>
-      <p>Modelos prontos e explicados passo a passo para quem quer respostas úteis de verdade — mesmo que você esteja usando inteligência artificial pela primeira vez.</p>
-    </div>
-  </section>
-
-  <main class="wrap">
-
-    <section class="guide-box" aria-label="Como usar esta página">
-      <h2>Primeira vez por aqui? Leia em 30 segundos</h2>
-      <p><strong>Prompt</strong> é apenas o nome bonito para o <strong>pedido que você digita</strong> no chat da inteligência artificial. Quanto mais claro for o pedido, melhor costuma ser a resposta.</p>
-
-      <div class="steps-grid">
-        <div class="step-item">
-          <strong>1. Escolha e copie</strong>
-          <span>Procure abaixo o problema mais parecido com o seu e clique no botão <em>Copiar</em>.</span>
-        </div>
-        <div class="step-item">
-          <strong>2. Cole na IA</strong>
-          <span>Abra o <strong>Gemini</strong>, <strong>ChatGPT</strong>, <strong>Claude</strong> ou <strong>Copilot</strong> (todos funcionam de forma parecida) e cole no campo de conversa.</span>
-        </div>
-        <div class="step-item">
-          <strong>3. Troque os [colchetes]</strong>
-          <span>Antes de enviar, apague o que está entre <code>[ ]</code> e escreva a sua informação real no lugar.</span>
-        </div>
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <div class="section-tag">IA sem mistério</div>
+        <h1>Prompts Práticos</h1>
+        <p>Modelos estruturados com contexto para você não receber respostas genéricas. Copie, preencha os colchetes e rode.</p>
       </div>
-
-      <p class="guide-note">
-        <strong>Dica importante:</strong> você pode conversar depois da primeira resposta (ex.: <em>"deixe mais curto"</em> ou <em>"explique mais devagar"</em>). E sempre confira preços atuais, regras legais ou orientações de saúde com uma fonte oficial.
-      </p>
+      <a href="/ofertas.html" class="btn btn-secondary">Ver catálogo de ofertas</a>
     </section>
 
-    <div class="toolbar">
-      <div class="filters" role="group" aria-label="Filtrar prompts">
-        <button class="chip active" data-filter="all">Todos</button>
-        <button class="chip" data-filter="trabalho">Trabalho</button>
-        <button class="chip" data-filter="compras">Hardware e Compras</button>
-        <button class="chip" data-filter="rotina">Rotina e Estudo</button>
-      </div>
-      <span class="meta-count" id="count">Carregando...</span>
-    </div>
+    <section class="toolbar">
+      <input id="buscaPrompt" class="input" type="search" placeholder="Buscar prompt por tema, estudo, vendas, revisão..." />
+      <select id="catPrompt" class="select" aria-label="Categoria de prompt">
+        <option value="todas">Todas as categorias</option>
+      </select>
+    </section>
 
-    <div id="prompts-list"></div>
-
+    <section id="listaPrompts" class="prompts-grid" aria-live="polite"></section>
   </main>
 
-  <div id="site-footer"></div>
-
-  <script src="site.js" defer></script>
+  <div id="tsi-footer"></div>
+  <script src="/ui-shell.js"></script>
   <script>
-    const listEl = document.getElementById('prompts-list');
-    const countEl = document.getElementById('count');
-    const chips = document.querySelectorAll('.chip');
-    let allPrompts = [];
+    const FALLBACK_PROMPTS = [
+      {
+        titulo: "Comparador honesto de compra",
+        categoria: "Compras",
+        resumo: "Obriga a IA a apontar trade-offs reais antes de recomendar.",
+        texto: "Atue como consultor técnico independente. Compare [PRODUTO A] e [PRODUTO B] para [OBJETIVO] com orçamento de [VALOR]. Liste 3 prós reais, 3 contras e para quem cada um NÃO é indicado."
+      },
+      {
+        titulo: "Explicação para leigos com exemplo",
+        categoria: "Estudos",
+        resumo: "Traduz conceito técnico em linguagem simples sem perder precisão.",
+        texto: "Explique [CONCEITO] como se eu tivesse 12 anos, usando uma analogia do dia a dia, depois mostre 1 erro comum de iniciante e 1 checklist de 3 passos."
+      }
+    ];
 
-    function escapeHtml(text) {
-      return String(text || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    let prompts = [];
+
+    function esc(v) {
+      return String(v || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
     }
 
-    function render(filter = 'all') {
-      const items = filter === 'all'
-        ? allPrompts
-        : allPrompts.filter((p) => p.categoria === filter);
+    function render() {
+      const q = document.getElementById("buscaPrompt").value.trim().toLowerCase();
+      const cat = document.getElementById("catPrompt").value;
+      const host = document.getElementById("listaPrompts");
 
-      countEl.textContent = `${items.length} ${items.length === 1 ? 'prompt' : 'prompts'}`;
+      const filtrados = prompts.filter(p => {
+        if (cat !== "todas" && String(p.categoria || "") !== cat) return false;
+        if (!q) return true;
+        return [p.titulo, p.categoria, p.resumo, p.texto].join(" ").toLowerCase().includes(q);
+      });
 
-      if (!items.length) {
-        listEl.innerHTML = '<p style="color:#526071; padding: 1.5rem 0;">Nenhum prompt encontrado nessa categoria.</p>';
+      if (!filtrados.length) {
+        host.innerHTML = '<div class="surface-card"><p style="color:var(--text-muted);">Nenhum prompt encontrado para esse filtro.</p></div>';
         return;
       }
 
-      listEl.innerHTML = items.map((item) => `
-        <article class="prompt-card" data-cat="${escapeHtml(item.categoria)}">
-          <div class="card-cat">${escapeHtml(item.categoriaLabel || item.categoria)}</div>
-          <h2>${escapeHtml(item.titulo)}</h2>
-          <p>${escapeHtml(item.descricao)}</p>
-          <pre>${escapeHtml(item.prompt)}</pre>
-          <div class="card-foot">
-            <span class="tip">${escapeHtml(item.dica)}</span>
-            <button class="btn-copy" type="button" data-copy>Copiar</button>
+      host.innerHTML = filtrados.map((p, i) => `
+        <article class="surface-card">
+          <div class="section-tag">${esc(p.categoria || "Geral")}</div>
+          <h2 style="font-size: 1.12rem; margin-top: 0.2rem;">${esc(p.titulo || "Prompt")}</h2>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.25rem;">${esc(p.resumo || "")}</p>
+          <pre class="prompt-body" id="pText-${i}">${esc(p.texto || "")}</pre>
+          <div class="btn-row" style="margin-top: 0.85rem;">
+            <button type="button" class="btn btn-primary" data-copy="${i}">Copiar prompt</button>
           </div>
         </article>
-      `).join('');
+      `).join("");
 
-      listEl.querySelectorAll('[data-copy]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const code = btn.closest('.prompt-card').querySelector('pre').innerText;
-          let copied = false;
-          try {
-            await navigator.clipboard.writeText(code);
-            copied = true;
-          } catch {
-            const ta = document.createElement('textarea');
-            ta.value = code;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            copied = document.execCommand('copy');
-            document.body.removeChild(ta);
-          }
-
-          if (copied) {
-            const prev = btn.textContent;
-            btn.textContent = 'Copiado';
-            btn.classList.add('ok');
-            setTimeout(() => {
-              btn.textContent = prev;
-              btn.classList.remove('ok');
-            }, 1600);
-          }
+      host.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.dataset.copy);
+          const texto = filtrados[idx]?.texto || "";
+          await navigator.clipboard.writeText(texto);
+          const prev = btn.textContent;
+          btn.textContent = "Copiado!";
+          setTimeout(() => { btn.textContent = prev; }, 1400);
         });
       });
     }
 
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chips.forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        render(chip.dataset.filter);
-      });
-    });
+    (async () => {
+      let cfg = {};
+      try {
+        const r = await fetch("/site-config.json", { cache: "no-store" });
+        if (r.ok) cfg = await r.json();
+      } catch (_) {}
+      window.TSIShell.mountShell({ backdropImages: cfg.backdropImages || [] });
 
-    fetch('prompts.json', { cache: 'no-store' })
-      .then((res) => {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then((data) => {
-        allPrompts = Array.isArray(data.prompts) ? data.prompts : [];
-        render('all');
-      })
-      .catch(() => {
-        countEl.textContent = '0 prompts';
-        listEl.innerHTML = '<p style="color:#526071;">Não foi possível carregar os prompts agora.</p>';
+      try {
+        const r = await fetch("/prompts.json", { cache: "no-store" });
+        const data = await r.json();
+        const lista = Array.isArray(data) ? data : (Array.isArray(data.prompts) ? data.prompts : []);
+        prompts = lista.length ? lista : FALLBACK_PROMPTS;
+      } catch (_) {
+        prompts = FALLBACK_PROMPTS;
+      }
+
+      const sel = document.getElementById("catPrompt");
+      const cats = [...new Set(prompts.map(p => p.categoria).filter(Boolean))];
+      cats.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        sel.appendChild(opt);
       });
+
+      document.getElementById("buscaPrompt").addEventListener("input", render);
+      sel.addEventListener("change", render);
+      render();
+    })();
   </script>
 </body>
 </html>

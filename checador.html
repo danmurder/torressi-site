@@ -3,310 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checador Anti-Golpe e Anúncios — Torres SI</title>
-  <meta name="description" content="Checklist interativo e inspeção básica de endereço para saber se um anúncio, loja ou mensagem parece golpe antes de pagar." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0b0f17" />
+  <title>Checador de Compra — Torres SI</title>
+  <meta name="description" content="Checklist interativo para evitar ciladas em notebooks, SSDs, RAM, monitores e compras na Amazon, Shopee e Mercado Livre." />
+  <meta name="theme-color" content="#060a12" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/theme.css" />
+  <style>
+    .page-hero { padding: 3rem 0 1.75rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    .page-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.45rem; }
+    .page-hero p { color: var(--text-muted); max-width: 60ch; }
+    .checker-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1.35rem; align-items: start; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--text-soft); }
+    .field select, .field input { width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.72rem 0.9rem; font-family: inherit; font-size: 0.92rem; min-height: 44px; outline: none; }
+    .field select:focus, .field input:focus { border-color: var(--accent); }
+    .verdict-box { position: sticky; top: 5.5rem; }
+    .verdict-badge { display: inline-block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem; }
+    .verdict-ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .verdict-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .verdict-bad { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .checklist { display: grid; gap: 0.65rem; margin-top: 1rem; }
+    .check-item { background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem 0.9rem; font-size: 0.87rem; color: var(--text-soft); }
+    @media (max-width: 900px) { .checker-grid { grid-template-columns: 1fr; } .verdict-box { position: static; } }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <div id="site-header"></div>
+  <div id="bgStageA" class="bg-stage" aria-hidden="true"></div>
+  <div id="bgStageB" class="bg-stage" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <div id="tsi-header"></div>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Segurança Digital · Ferramenta Prática</div>
-      <h1>Checador anti-golpe: confira antes de pagar.</h1>
-      <p>Teste o endereço do site e marque os sinais que você notou no anúncio ou conversa. Tudo roda no seu navegador, sem enviar seus dados.</p>
-      <div class="hero-actions">
-        <a href="#checador" class="btn-primary">Fazer checagem agora</a>
-        <a href="#se-pagou" class="btn-ghost">Já fiz o pagamento</a>
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <div class="section-tag">Diagnóstico pré-compra</div>
+        <h1>Checador de Compra</h1>
+        <p>Responda o que o anúncio promete e veja na hora se compensa, onde está o gargalo e o que exigir do vendedor.</p>
       </div>
-    </div>
-  </section>
-
-  <main class="wrap">
-    <!-- BLOCO 1: INSPEÇÃO BÁSICA DE ENDEREÇO (URL) -->
-    <section id="checador-url" class="diag-box">
-      <div class="card-cat">Passo 1 · Inspeção básica de endereço (opcional)</div>
-      <h2 class="section-title">Recebeu um link? Confira a estrutura antes de clicar ou pagar</h2>
-      <p class="section-sub">Esta checagem analisa o formato do endereço (não abre o site nem lê o conteúdo interno da loja).</p>
-
-      <div class="diag-group" style="margin-bottom: 0.9rem;">
-        <label for="chk-url">Cole o endereço do site ou anúncio</label>
-        <input id="chk-url" type="text" class="diag-select" placeholder="Ex.: https://www.loja-exemplo.com.br/produto" />
-      </div>
-
-      <div class="diag-actions" style="margin-top: 0.5rem;">
-        <button type="button" id="chk-url-btn" class="btn-primary" style="border: 0; cursor: pointer;">Verificar endereço</button>
-        <button type="button" id="chk-url-limpar" class="btn-copy">Limpar</button>
-      </div>
-
-      <div id="chk-url-res" style="margin-top: 1rem;" aria-live="polite"></div>
+      <a href="/ofertas.html" class="btn btn-secondary">Ver ofertas aprovadas</a>
     </section>
 
-    <!-- BLOCO 2: CHECKLIST DE SINAIS -->
-    <section id="checador" class="diag-box">
-      <div class="card-cat">Passo 2 · Checklist Interativo</div>
-      <h2 class="section-title">Quais sinais aparecem nesse anúncio ou conversa?</h2>
-      <p class="section-sub">Pode marcar quantos quiser. O resultado atualiza automaticamente logo abaixo.</p>
+    <section class="checker-grid">
+      <div class="surface-card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="tipoItem">Tipo de compra</label>
+            <select id="tipoItem">
+              <option value="notebook">Notebook</option>
+              <option value="ssd">SSD / Upgrade de armazenamento</option>
+              <option value="monitor">Monitor / Tela</option>
+              <option value="gadget">Acessório / Casa Inteligente</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="usoAlvo">Uso principal</label>
+            <select id="usoAlvo">
+              <option value="basico">Navegação, estudo e escritório</option>
+              <option value="multitarefa">Muitas abas, planilhas e chamadas</option>
+              <option value="criacao">Edição de vídeo, 3D ou IA local</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ramNivel">Memória RAM / Capacidade</label>
+            <select id="ramNivel">
+              <option value="baixa">4 GB / Muito baixa</option>
+              <option value="media" selected>8 GB / Entrada</option>
+              <option value="alta">16 GB+ / Folgada</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="armazenamento">Armazenamento / Painel</label>
+            <select id="armazenamento">
+              <option value="emmc">eMMC / HD antigo / Painel TN</option>
+              <option value="ssd-ok" selected>SSD SATA/NVMe ou IPS básico</option>
+              <option value="nvme-top">NVMe gen4 / IPS calibrado</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="vendedor">Loja e reputação</label>
+            <select id="vendedor">
+              <option value="oficial">Loja oficial / Vendedor verificado</option>
+              <option value="terceiro">Terceiro com boas avaliações</option>
+              <option value="duvidoso">Sem histórico / Preço fora da curva</option>
+            </select>
+          </div>
+        </div>
 
-      <div id="chk-lista" style="display:grid;gap:0.65rem;margin:1.25rem 0 1.5rem;">
-        <label class="step-item" style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
-          <input type="checkbox" value="3" data-motivo="Preço muito abaixo do mercado costuma ser isca para golpe ou produto falsificado/com defeito." style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--accent);" />
-          <span><strong>Preço bom demais para ser verdade</strong>Muito mais barato do que em lojas conhecidas (ex.: 40% ou 50% abaixo).</span>
-        </label>
-
-        <label class="step-item" style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
-          <input type="checkbox" value="3" data-motivo="Pagar por Pix ou link fora da plataforma (Mercado Livre, Amazon, Shopee, OLX Pay) tira a sua proteção de reembolso." style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--accent);" />
-          <span><strong>Pedem para pagar fora da plataforma</strong>Querem fechar por Pix direto no WhatsApp, ou mandaram link de pagamento separado.</span>
-        </label>
-
-        <label class="step-item" style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
-          <input type="checkbox" value="2" data-motivo="Urgência artificial serve para impedir que você pesquise ou peça opinião a alguém de confiança." style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--accent);" />
-          <span><strong>Pressa ou pressão para fechar agora</strong>Frases como "última unidade", "só seguro até hoje" ou "tem outro interessado pagando".</span>
-        </label>
-
-        <label class="step-item" style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
-          <input type="checkbox" value="2" data-motivo="Perfil novo ou sem avaliações reais não tem histórico para comprovar entrega e pós-venda." style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--accent);" />
-          <span><strong>Vendedor ou loja sem histórico</strong>Conta criada recentemente, sem avaliações reais ou sem CNPJ/endereço claro no site.</span>
-        </label>
-
-        <label class="step-item" style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
-          <input type="checkbox" value="2" data-motivo="Endereços com letras trocadas ou finais estranhos imitam lojas famosas para enganar o comprador." style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--accent);" />
-          <span><strong>Endereço do site (link) estranho</strong>Nome parecido com loja famosa, mas com erros, números ou final incomum.</span>
-        </label>
-
-        <label class="step-item" style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
-          <input type="checkbox" value="1" data-motivo="Descrição vaga esconde geração antiga, peça inferior ou defeito no produto." style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--accent);" />
-          <span><strong>Descrição vaga ou faltando informação</strong>Não diz modelo exato, estado real, garantia ou se acompanha nota fiscal.</span>
-        </label>
-
-        <label class="step-item" style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
-          <input type="checkbox" value="1" data-motivo="Produto usado anunciado só com foto de catálogo pode não existir ou estar muito diferente da imagem." style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--accent);" />
-          <span><strong>Só tem foto de internet (sem foto real)</strong>Especialmente em item usado, não mostram o produto de verdade em ângulos reais.</span>
-        </label>
-
-        <label class="step-item" style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
-          <input type="checkbox" value="2" data-motivo="Taxa de 'frete', 'desbloqueio' ou 'nota fiscal' cobrada depois da compra é golpe comum." style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--accent);" />
-          <span><strong>Pedem taxa extra ou "confirmação"</strong>Cobram valor adicional para liberar entrega, ativar garantia ou desbloquear pedido.</span>
-        </label>
+        <div class="checklist" id="checklistPontos"></div>
       </div>
 
-      <div id="chk-resultado" class="diag-result" aria-live="polite"></div>
-
-      <div class="diag-actions">
-        <button type="button" id="chk-copy-perguntas" class="btn-copy">Copiar 3 perguntas para o vendedor</button>
-        <button type="button" id="chk-limpar" class="btn-copy">Desmarcar tudo</button>
-      </div>
-    </section>
-
-    <section id="se-pagou" class="section">
-      <h2 class="section-title">Já fez o pagamento e desconfiou?</h2>
-      <p class="section-sub">Aja rápido — os primeiros minutos são os que mais aumentam a chance de recuperar o dinheiro.</p>
-
-      <div class="grid">
-        <article class="card">
-          <div>
-            <div class="card-cat">01 · Pix</div>
-            <h3>Acione o MED no seu banco</h3>
-            <p>Entre no app do seu banco e procure por "Contestar Pix" ou "Mecanismo Especial de Devolução (MED)". Avise que foi vítima de golpe.</p>
-          </div>
-          <span class="card-link muted">Quanto antes, melhor</span>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-cat">02 · Cartão</div>
-            <h3>Peça contestação (chargeback)</h3>
-            <p>Fale no suporte do cartão e explique que não recebeu o produto ou caiu em site falso. Se digitou dados em site suspeito, bloqueie o cartão.</p>
-          </div>
-          <span class="card-link muted">Guarde o protocolo</span>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-cat">03 · Provas</div>
-            <h3>Salve tudo antes de bloquearem</h3>
-            <p>Tire prints do anúncio, da conversa, do link do site e do comprovante de pagamento. Depois registre Boletim de Ocorrência online.</p>
-          </div>
-          <span class="card-link muted">Não apague a conversa</span>
-        </article>
-      </div>
+      <aside class="surface-card verdict-box" aria-live="polite">
+        <span id="verdictBadge" class="verdict-badge verdict-warn">Atenção</span>
+        <h2 id="verdictTitle" style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.45rem;">Avaliando...</h2>
+        <p id="verdictDesc" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+        <div class="btn-row" style="margin-top: 1.15rem;">
+          <a href="/ofertas.html" class="btn btn-primary" style="width: 100%;">Comparar com o radar</a>
+        </div>
+      </aside>
     </section>
   </main>
 
-  <div id="site-footer"></div>
-
+  <div id="tsi-footer"></div>
+  <script src="/ui-shell.js"></script>
   <script>
-    (() => {
-      const esc = (s) =>
-        String(s).replace(/[&<>"']/g, (m) => ({
-          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-        }[m]));
+    const ids = ["tipoItem", "usoAlvo", "ramNivel", "armazenamento", "vendedor"];
 
-      // --- PARTE 1: INSPEÇÃO BÁSICA DE URL ---
-      const urlInput = document.getElementById("chk-url");
-      const urlBtn = document.getElementById("chk-url-btn");
-      const urlLimpar = document.getElementById("chk-url-limpar");
-      const urlRes = document.getElementById("chk-url-res");
+    function avaliar() {
+      const tipo = document.getElementById("tipoItem").value;
+      const uso = document.getElementById("usoAlvo").value;
+      const ram = document.getElementById("ramNivel").value;
+      const arm = document.getElementById("armazenamento").value;
+      const vend = document.getElementById("vendedor").value;
 
-      const checarUrl = () => {
-        const raw = (urlInput.value || "").trim();
-        if (!raw) {
-          urlRes.innerHTML = `<div class="diag-result"><p style="margin:0;color:var(--muted);">Cole um link acima para verificar o formato do endereço.</p></div>`;
-          return;
-        }
+      let pontos = 0;
+      pontos += ram === "alta" ? 3 : ram === "media" ? 1 : -2;
+      pontos += arm === "nvme-top" ? 3 : arm === "ssd-ok" ? 1 : -2;
+      pontos += vend === "oficial" ? 2 : vend === "terceiro" ? 1 : -3;
+      if (uso === "criacao" && ram !== "alta") pontos -= 2;
+      if (uso === "multitarefa" && ram === "baixa") pontos -= 2;
 
-        let parsed;
-        try {
-          parsed = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
-        } catch {
-          urlRes.innerHTML = `<div class="diag-result"><p style="margin:0;color:#b91c1c;"><strong>Endereço inválido:</strong> confira se copiou o link completo.</p></div>`;
-          return;
-        }
+      const badge = document.getElementById("verdictBadge");
+      const title = document.getElementById("verdictTitle");
+      const desc = document.getElementById("verdictDesc");
 
-        const host = parsed.hostname.toLowerCase();
-        const alertas = [];
-        const ok = [];
+      if (pontos >= 5) {
+        badge.className = "verdict-badge verdict-ok";
+        badge.textContent = "Compra sólida";
+        title.textContent = "Vale avançar (confira o preço final)";
+        desc.textContent = "Conjunto equilibrado para o cenário escolhido. Só valide cupom, frete e política de devolução antes de pagar.";
+      } else if (pontos >= 1) {
+        badge.className = "verdict-badge verdict-warn";
+        badge.textContent = "Atenção ao gargalo";
+        title.textContent = "Funciona, mas tem concessões";
+        desc.textContent = "Pode atender se o preço estiver realmente agressivo, porém você pode sentir limite em breve em abas, espaço ou cor.";
+      } else {
+        badge.className = "verdict-badge verdict-bad";
+        badge.textContent = "Evitar / Revisar";
+        title.textContent = "Alto risco de arrependimento";
+        desc.textContent = "Há combinação fraca de especificações ou procedência. Prefira esperar promoção ou subir um degrau no orçamento.";
+      }
 
-        if (parsed.protocol === "http:") {
-          alertas.push("Usa HTTP sem cadeado (não é HTTPS). Evite digitar senha ou cartão.");
-        } else {
-          ok.push("Usa HTTPS (conexão criptografada — o que é bom, mas lembre que sites falsos também podem ter cadeado).");
-        }
+      const dicas = [
+        tipo === "notebook" ? "Confirme se a RAM é expansível ou soldada de fábrica." : "Confirme compatibilidade física (slot, cabo, voltagem ou padrão VESA).",
+        arm === "emmc" ? "Evite eMMC para sistema principal: trava rápido com atualizações." : "Verifique garantia nacional e nota fiscal no nome do comprador.",
+        vend === "duvidoso" ? "Desconfie de desconto extremo sem histórico de vendas reais." : "Guarde vídeo da abertura da caixa se comprar em marketplace."
+      ];
 
-        if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
-          alertas.push("O link usa um número de IP em vez de um nome de loja — sinal forte de site suspeito.");
-        }
+      document.getElementById("checklistPontos").innerHTML = dicas
+        .map(d => `<div class="check-item">• ${d}</div>`)
+        .join("");
+    }
 
-        if (/(bit\.ly|tinyurl\.com|is\.gd|cutt\.ly|shorturl|rb\.gy)/.test(host)) {
-          alertas.push("É um link encurtado: ele esconde o destino real. Evite pagar ou preencher dados sem confirmar para onde ele leva.");
-        }
-
-        if (host.split(".").length >= 4) {
-          alertas.push("O endereço tem muitos subdomínios — truque comum para esconder o domínio verdadeiro no final.");
-        }
-
-        if (/-(promo|oferta|desconto|oficial|liquida|store|shop|outlet)\./.test(host) || /(mercadolivre|amazon|magalu|shopee|americanas|casasbahia).*\.(xyz|top|shop|site|online|click|club|vip)/.test(host)) {
-          alertas.push("O endereço parece imitar nome de loja famosa ou usar termo de promoção com final incomum.");
-        }
-
-        if (alertas.length === 0) {
-          ok.push(`Domínio principal identificado: ${host}. Confirme se é exatamente o nome da loja que você conhece.`);
-        }
-
-        const badge = alertas.length ? "Atenção ao endereço" : "Formato aparentemente normal";
-        const color = alertas.length ? "#b45309" : "var(--ok)";
-
-        urlRes.innerHTML = `
-          <div class="diag-result">
-            <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:${color};margin-bottom:0.35rem;">${esc(badge)}</div>
-            <p class="section-sub" style="margin-bottom:0.75rem;"><strong>Domínio analisado:</strong> <code>${esc(host)}</code></p>
-            <div class="diag-cols">
-              <div class="diag-panel">
-                <h4>Alertas do endereço</h4>
-                <ul>${alertas.length ? alertas.map((a) => `<li>${esc(a)}</li>`).join("") : "<li>Nenhum padrão estranho encontrado no formato do link.</li>"}</ul>
-              </div>
-              <div class="diag-panel">
-                <h4>Observações</h4>
-                <ul>${ok.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
-              </div>
-            </div>
-          </div>
-        `;
-      };
-
-      urlBtn?.addEventListener("click", checarUrl);
-      urlLimpar?.addEventListener("click", () => {
-        urlInput.value = "";
-        urlRes.innerHTML = "";
-        urlInput.focus();
-      });
-
-      // --- PARTE 2: CHECKLIST DE SINAIS ---
-      const lista = document.getElementById("chk-lista");
-      const out = document.getElementById("chk-resultado");
-      const btnCopy = document.getElementById("chk-copy-perguntas");
-      const btnLimpar = document.getElementById("chk-limpar");
-      if (!lista || !out) return;
-
-      const perguntas =
-`Olá! Antes de fechar, você pode confirmar 3 pontos rápidos?
-1. Qual o modelo exato e o tempo de uso/estado real do produto?
-2. Acompanha nota fiscal e garantia?
-3. Podemos finalizar o pagamento direto pela plataforma (sem Pix por fora)?`;
-
-      const atualizar = () => {
-        const marcados = Array.from(lista.querySelectorAll("input[type='checkbox']:checked"));
-        const score = marcados.reduce((acc, el) => acc + parseInt(el.value, 10), 0);
-        const motivos = marcados.map((el) => el.dataset.motivo).filter(Boolean);
-
-        let badge = "Risco baixo (pelos itens marcados)";
-        let color = "var(--ok)";
-        let titulo = "Nenhum sinal grave marcado até agora.";
-        let acao = "Mesmo assim, mantenha o pagamento dentro da plataforma oficial e confira nota fiscal e garantia antes de concluir.";
-
-        if (score >= 5) {
-          badge = "Risco alto de golpe";
-          color = "#b91c1c";
-          titulo = "Pare e não faça o pagamento agora.";
-          acao = "Os sinais marcados são típicos de golpe ou anúncio problemático. Não envie Pix por fora, não clique em links recebidos no WhatsApp e confirme a loja por um canal oficial.";
-        } else if (score >= 2) {
-          badge = "Atenção redobrada";
-          color = "#b45309";
-          titulo = "Existem pontos suspeitos que precisam de resposta clara.";
-          acao = "Não feche no impulso. Use o botão abaixo para copiar 3 perguntas objetivas e mande para o vendedor antes de pagar.";
-        }
-
-        out.innerHTML = `
-          <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:${color};margin-bottom:0.35rem;">${esc(badge)} · Pontuação: ${score}</div>
-          <div class="diag-verdict">${esc(titulo)}</div>
-          <p class="section-sub" style="margin-bottom:${motivos.length ? "0.9rem" : "0"};">${esc(acao)}</p>
-          ${motivos.length ? `
-            <div class="diag-panel">
-              <h4>Por que isso merece atenção</h4>
-              <ul>${motivos.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
-            </div>
-          ` : ""}
-        `;
-      };
-
-      lista.addEventListener("change", atualizar);
-
-      btnLimpar?.addEventListener("click", () => {
-        lista.querySelectorAll("input[type='checkbox']").forEach((c) => (c.checked = false));
-        atualizar();
-      });
-
-      btnCopy?.addEventListener("click", async () => {
-        let copied = false;
-        try {
-          await navigator.clipboard.writeText(perguntas);
-          copied = true;
-        } catch {
-          const ta = document.createElement("textarea");
-          ta.value = perguntas;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          copied = document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
-
-        if (copied) {
-          btnCopy.textContent = "Perguntas copiadas!";
-          btnCopy.classList.add("ok");
-          setTimeout(() => {
-            btnCopy.textContent = "Copiar 3 perguntas para o vendedor";
-            btnCopy.classList.remove("ok");
-          }, 1800);
-        }
-      });
-
-      atualizar();
+    (async () => {
+      let cfg = {};
+      try {
+        const r = await fetch("/site-config.json", { cache: "no-store" });
+        if (r.ok) cfg = await r.json();
+      } catch (_) {}
+      window.TSIShell.mountShell({ backdropImages: cfg.backdropImages || [] });
+      ids.forEach(id => document.getElementById(id).addEventListener("change", avaliar));
+      avaliar();
     })();
   </script>
-  <script src="site.js" defer></script>
 </body>
 </html>

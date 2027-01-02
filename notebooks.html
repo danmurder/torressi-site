@@ -3,584 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raio-X de Notebooks — Torres SI</title>
-  <meta name="description" content="Descubra o notebook ideal e faça uma pré-análise do anúncio antes de pagar — sem cair em RAM soldada, tela ruim ou tecnologia antiga." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0b0f17" />
+  <title>Guia de Notebooks — Torres SI</title>
+  <meta name="description" content="Como escolher notebook sem cair em armadilha: perfis de uso, especificações mínimas e o que evitar." />
+  <meta name="theme-color" content="#060a12" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/theme.css" />
+  <style>
+    .page-hero { padding: 3rem 0 1.75rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    .page-hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.45rem; }
+    .page-hero p { color: var(--text-muted); max-width: 60ch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .spec-list { list-style: none; display: grid; gap: 0.45rem; margin: 0.9rem 0 1.15rem; font-size: 0.88rem; color: var(--text-soft); }
+    .warn-card { border-left: 3px solid var(--warning); }
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <div id="site-header"></div>
+  <div id="bgStageA" class="bg-stage" aria-hidden="true"></div>
+  <div id="bgStageB" class="bg-stage" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <div id="tsi-header"></div>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Hardware e Compras · Ferramenta de Decisão</div>
-      <h1>Raio-X de notebook: evite comprar uma cilada.</h1>
-      <p>Escolha seu cenário ou cole o texto de um anúncio real para receber uma pré-análise imediata, traduzida em português claro.</p>
-      <div class="hero-actions">
-        <a href="#analisador" class="btn-primary">Analisar um anúncio</a>
-        <a href="#raio-x" class="btn-ghost">Simular por perfil</a>
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <div class="section-tag">Critério técnico direto</div>
+        <h1>Guia de Notebooks</h1>
+        <p>Em vez de decorar siglas de marketing, compare o mínimo recomendado por perfil e evite máquinas que envelhecem rápido.</p>
       </div>
-    </div>
-  </section>
-
-  <main class="wrap">
-    <!-- BLOCO 1: ANALISADOR DE ANÚNCIO EM TEMPO REAL (JS LOCAL) -->
-    <section id="analisador" class="diag-box">
-      <div class="card-cat">Pré-análise instantânea · 100% no seu navegador</div>
-      <h2 class="section-title">Cole o anúncio aqui antes de comprar</h2>
-      <p class="section-sub">Copie o título e a ficha técnica da loja (Amazon, Mercado Livre, Kabum, Shopee) e cole abaixo. O próprio site procura sinais de alerta.</p>
-
-      <div class="diag-group" style="margin-bottom: 1rem;">
-        <label for="ad-texto">Título e descrição do anúncio</label>
-        <textarea id="ad-texto" class="diag-select" rows="5" placeholder="Ex.: Notebook 15.6&quot; Full HD IPS Intel Core i5-1235U 8GB RAM 256GB SSD NVMe Windows 11..." style="resize: vertical; font-family: inherit;"></textarea>
-      </div>
-
-      <div class="diag-grid" style="margin-top: 0.75rem; margin-bottom: 1rem;">
-        <div class="diag-group">
-          <label for="ad-preco">Preço do anúncio em R$ (opcional)</label>
-          <input id="ad-preco" type="text" inputmode="numeric" class="diag-select" placeholder="Ex.: 2899" />
-        </div>
-        <div class="diag-group">
-          <label for="ad-uso">Para que você vai usar?</label>
-          <select id="ad-uso" class="diag-select">
-            <option value="domestico">Uso doméstico leve (internet, vídeos, banco)</option>
-            <option value="trabalho" selected>Estudo, trabalho, planilhas e várias abas</option>
-            <option value="pesado">Edição de vídeo, jogos ou IA</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="diag-actions" style="margin-top: 0.5rem;">
-        <button type="button" id="btn-analisar" class="btn-primary" style="border: 0; cursor: pointer;">Analisar anúncio agora</button>
-        <button type="button" id="btn-limpar" class="btn-copy">Limpar</button>
-      </div>
-
-      <div id="ad-resultado" style="margin-top: 1.5rem;" aria-live="polite"></div>
+      <a href="/checador.html" class="btn btn-primary">Testar um anúncio no Checador</a>
     </section>
 
-    <!-- BLOCO 2: TRIAGEM POR PERFIL -->
-    <section id="raio-x" class="diag-box">
-      <div class="card-cat">Diagnóstico por Perfil</div>
-      <h2 class="section-title">Ainda não achou um anúncio? Simule o que procurar</h2>
-      <p class="section-sub">Resposta direta baseada em uso real — não em propaganda de loja.</p>
+    <section class="section" style="padding-top: 0;">
+      <div class="grid-3">
+        <article class="surface-card">
+          <div class="section-tag">Perfil 01</div>
+          <h2 style="font-size: 1.2rem; margin-top: 0.25rem;">Essencial / Estudos</h2>
+          <ul class="spec-list">
+            <li>• RAM: 8 GB (evite 4 GB)</li>
+            <li>• Armazenamento: SSD 256 GB+</li>
+            <li>• Tela: Full HD legível</li>
+          </ul>
+          <a href="/ofertas.html" class="btn btn-secondary" style="width: 100%;">Ver notebooks no radar</a>
+        </article>
 
-      <div class="diag-grid">
-        <div class="diag-group">
-          <label for="rx-orcamento">Faixa de preço</label>
-          <select id="rx-orcamento" class="diag-select">
-            <option value="ate-2500">Até R$ 2.500</option>
-            <option value="2500-3500" selected>R$ 2.500 a R$ 3.500</option>
-            <option value="acima-3500">Acima de R$ 3.500</option>
-          </select>
-        </div>
+        <article class="surface-card">
+          <div class="section-tag">Perfil 02</div>
+          <h2 style="font-size: 1.2rem; margin-top: 0.25rem;">Produtividade & Multitarefa</h2>
+          <ul class="spec-list">
+            <li>• RAM: 16 GB (ou 8 GB expansível)</li>
+            <li>• Armazenamento: SSD NVMe 512 GB+</li>
+            <li>• Tela: IPS com bom ângulo</li>
+          </ul>
+          <a href="/ofertas.html" class="btn btn-secondary" style="width: 100%;">Ver notebooks no radar</a>
+        </article>
 
-        <div class="diag-group">
-          <label for="rx-uso">Uso principal</label>
-          <select id="rx-uso" class="diag-select">
-            <option value="basico">Estudo, textos e navegador leve</option>
-            <option value="misto" selected>Trabalho, abas pesadas e planilhas</option>
-            <option value="criacao">Edição leve, mídia ou IA</option>
-          </select>
-        </div>
-
-        <div class="diag-group">
-          <label for="rx-upgrade">Upgrade futuro</label>
-          <select id="rx-upgrade" class="diag-select">
-            <option value="exigir" selected>Quero slot livre (RAM/SSD)</option>
-            <option value="aceitar">Não ligo se já vier fechado</option>
-          </select>
-        </div>
+        <article class="surface-card">
+          <div class="section-tag">Perfil 03</div>
+          <h2 style="font-size: 1.2rem; margin-top: 0.25rem;">Criação & Carga Pesada</h2>
+          <ul class="spec-list">
+            <li>• RAM: 16 GB a 32 GB</li>
+            <li>• Armazenamento: NVMe 1 TB</li>
+            <li>• Refrigeração: TDP estável + GPU</li>
+          </ul>
+          <a href="/ofertas.html" class="btn btn-secondary" style="width: 100%;">Ver notebooks no radar</a>
+        </article>
       </div>
-
-      <div id="rx-resultado" class="diag-result" aria-live="polite"></div>
     </section>
 
-    <!-- BLOCO 3: REGRAS DE OURO -->
     <section class="section">
-      <h2 class="section-title">A regra de ouro antes de olhar preço</h2>
-      <p class="section-sub">A maioria das compras ruins acontece por equilibrar errado um desses 3 pontos.</p>
-
-      <div class="grid">
-        <article class="card">
-          <div>
-            <div class="card-cat">01 · Memória</div>
-            <h3>RAM: por que 8 GB já aperta</h3>
-            <p>Navegador com várias abas, planilhas e chamada de vídeo consomem memória rápido. Se vier com 8 GB, confirme se há slot livre antes de fechar.</p>
-          </div>
-          <span class="card-link muted">Evite soldada sem expansão</span>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-cat">02 · Resposta</div>
-            <h3>SSD NVMe: onde mora a agilidade</h3>
-            <p>Armazenamento lento ou eMMC em máquina principal trava o sistema inteiro. 512 GB dá respiro real para evitar limpeza constante.</p>
-          </div>
-          <span class="card-link muted">Priorize NVMe M.2</span>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-cat">03 · Durabilidade</div>
-            <h3>Tela e dobradiça: o custo invisível</h3>
-            <p>Painel TN lavado cansa a vista em horas de uso e carcaça frágil encarece qualquer conserto. Para trabalho contínuo, IPS compensa.</p>
-          </div>
-          <span class="card-link muted">Conforto visual conta</span>
-        </article>
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Armadilhas comuns</div>
+          <h2>O que derruba a compra</h2>
+        </div>
       </div>
-    </section>
-
-    <section id="perfis" class="section">
-      <h2 class="section-title">Perfis de compra recomendados</h2>
-      <p class="section-sub">Escolha o perfil mais próximo do seu uso para conferir as ofertas filtradas no site.</p>
-
-      <div class="grid">
-        <article class="card">
-          <div>
-            <div class="card-cat">Perfil Essencial</div>
-            <h3>Escritório, estudo e navegação</h3>
-            <p>Foco em silêncio, bateria decente e abertura rápida de documentos. Sem gastar com placa dedicada que você não vai usar.</p>
-          </div>
-          <a href="ofertas.html" class="card-link">Ver opções recomendadas →</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-cat">Perfil Equilibrado</div>
-            <h3>Multitarefa pesada e edição leve</h3>
-            <p>Para quem alterna dezenas de abas, edição de vídeo curto e ferramentas de IA no navegador com folga.</p>
-          </div>
-          <a href="ofertas.html" class="card-link">Ver opções recomendadas →</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-cat">Perfil Exigente</div>
-            <h3>Projetos pesados e gráficos</h3>
-            <p>Só faz sentido se houver necessidade real de GPU dedicada, refrigeração robusta e fonte maior.</p>
-          </div>
-          <a href="ofertas.html" class="card-link">Ver opções recomendadas →</a>
-        </article>
+      <div class="grid-3">
+        <div class="surface-card warn-card">
+          <h3>Armazenamento eMMC</h3>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.35rem;">Lento e com pouca vida útil em sistemas modernos; priorize SSD real.</p>
+        </div>
+        <div class="surface-card warn-card">
+          <h3>Memória 100% soldada em 4/8 GB</h3>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.35rem;">Sem slot livre, o aparelho perde fôlego antes da hora.</p>
+        </div>
+        <div class="surface-card warn-card">
+          <h3>Tela TN lavada</h3>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.35rem;">Distorce cores ao inclinar e cansa mais em leitura longa.</p>
+        </div>
       </div>
-
-      <p style="font-size: 0.82rem; color: #526071; margin: 1.5rem 0 0; line-height: 1.5;">
-        Transparência: alguns links de recomendação no site podem ser de afiliados (Mercado Livre, Shopee, Amazon, KaBuM! ou parceiros), o que pode gerar comissão ao Torres SI sem custo extra para você.
-      </p>
     </section>
   </main>
 
-  <div id="site-footer"></div>
-
+  <div id="tsi-footer"></div>
+  <script src="/ui-shell.js"></script>
   <script>
-    (() => {
-      const esc = (s) =>
-        String(s).replace(/[&<>"']/g, (m) => ({
-          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-        }[m]));
-
-      // --- PARTE 1: ANALISADOR DE ANÚNCIO ---
-      let precosRef = null;
-      fetch("precos-ref.json", { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => { precosRef = d; })
-        .catch(() => {});
-      const adTexto = document.getElementById("ad-texto");
-      const adPreco = document.getElementById("ad-preco");
-      const adUso = document.getElementById("ad-uso");
-      const btnAnalisar = document.getElementById("btn-analisar");
-      const btnLimpar = document.getElementById("btn-limpar");
-      const adResultado = document.getElementById("ad-resultado");
-
-      const parsePreco = (raw) => {
-        if (!raw) return null;
-        const clean = raw.replace(/[^\d,]/g, "").replace(",", ".");
-        const n = parseFloat(clean);
-        return Number.isFinite(n) && n > 0 ? n : null;
-      };
-
-      const analisarAnuncio = () => {
-        const raw = (adTexto.value || "").trim();
-        if (raw.length < 10) {
-          adResultado.innerHTML = `<div class="diag-result"><p style="margin:0;color:var(--muted);">Cole pelo menos o título ou um trecho da ficha técnica do anúncio para analisarmos.</p></div>`;
-          return;
-        }
-
-        const t = raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        const preco = parsePreco(adPreco.value);
-        const uso = adUso.value;
-
-        const pontosBons = [];
-        const alertas = [];
-        const explicacoes = [];
-        let riscoScore = 0;
-
-        // 1. Memória RAM (priorizando RAM/DDR do sistema e evitando confundir com VRAM da GPU)
-        const textoSemGpuGb = t.replace(
-          /\b(?:rtx|gtx|rx|arc|quadro|mx)\s*[a-z0-9-]*\s*\d+\s*(?:ti|super)?\s*(?:laptop|mobile|gpu)?\s*\d+\s*gb\b/g,
-          " "
-        );
-
-        const ramExplicita = textoSemGpuGb.match(
-          /\b(4|8|12|16|20|24|32|48|64|96|128)\s*gb\s*(?:ddr[345]|lpddr[345x]*|ram|de\s*ram)\b|\b(?:ram|memoria\s*ram|ddr[345]|lpddr[345x]*)[:\s-]*(4|8|12|16|20|24|32|48|64|96|128)\s*gb\b/
-        );
-        const ramFallback = textoSemGpuGb.match(/\b(4|8|12|16|20|24|32|48|64)\s*gb\b/);
-        const ramGb = ramExplicita
-          ? parseInt(ramExplicita[1] || ramExplicita[2], 10)
-          : (ramFallback ? parseInt(ramFallback[1], 10) : null);
-
-        const tem8Ram = ramGb === 8;
-        const tem4Ram = ramGb === 4;
-
-        if (tem4Ram) {
-          alertas.push("Memória RAM de 4 GB: muito pouca hoje em dia; tende a engasgar até com navegador e YouTube abertos.");
-          riscoScore += 3;
-        } else if (tem8Ram) {
-          if (uso === "pesado") {
-            alertas.push("8 GB de RAM para edição/jogos/IA é insuficiente.");
-            riscoScore += 2;
-          } else {
-            alertas.push("8 GB de RAM está no limite: confirme com o vendedor se existe slot livre para expandir para 16 GB depois.");
-            riscoScore += 1;
-          }
-          explicacoes.push("RAM soldada significa que a memória vem colada na placa e não dá para trocar no futuro.");
-        } else if (ramGb && ramGb >= 16) {
-          pontosBons.push(`Ótima quantidade de memória RAM (${ramGb} GB): garante folga para várias abas e programas.`);
-        } else {
-          alertas.push("O anúncio não deixa claro quanta memória RAM tem — sinal de alerta para perguntar antes de pagar.");
-          riscoScore += 1;
-        }
-
-        if (/soldad[ao]/.test(t)) {
-          alertas.push("O texto menciona peça/memória soldada: verifique se isso impede upgrade futuro.");
-          riscoScore += 1;
-        }
-
-        // 2. Armazenamento
-        if (/emmc/.test(t)) {
-          alertas.push("Armazenamento eMMC: muito lento e geralmente soldado. Evite se for seu computador principal.");
-          riscoScore += 3;
-          explicacoes.push("eMMC parece SSD no anúncio, mas funciona mais devagar e enche rápido com atualizações do Windows.");
-        } else if (/\bhd\b|\bhdd\b/.test(t) && !/ssd/.test(t)) {
-          alertas.push("Usa HD mecânico antigo (sem SSD): o Windows tende a demorar para ligar e abrir programas.");
-          riscoScore += 2;
-        } else if (/ssd/.test(t)) {
-          if (/nvme|m\.2/.test(t)) {
-            pontosBons.push("SSD NVMe/M.2: abertura rápida do sistema e dos programas.");
-          } else {
-            pontosBons.push("Possui SSD (bom para velocidade).");
-          }
-          if (/\b128\s*gb\b/.test(t)) {
-            alertas.push("SSD de 128 GB enche muito rápido só com Windows e arquivos básicos.");
-            riscoScore += 2;
-          } else if (/\b256\s*gb\b/.test(t)) {
-            alertas.push("SSD de 256 GB atende uso leve, mas pode apertar se você guardar muitas fotos/vídeos.");
-          } else if (/\b(512\s*gb|1\s*tb|2\s*tb)\b/.test(t)) {
-            pontosBons.push("Bom espaço de armazenamento (512 GB ou mais).");
-          }
-        } else {
-          alertas.push("O tipo de armazenamento (SSD/HD) não foi informado claramente.");
-          riscoScore += 1;
-        }
-
-        // 3. Processador e geração
-        if (/celeron|pentium|athlon/.test(t)) {
-          alertas.push("Processador de entrada (Celeron/Pentium/Athlon): serve apenas para uso doméstico muito leve; envelhece rápido.");
-          riscoScore += uso === "domestico" ? 1 : 3;
-        } else {
-          const intelGen = t.match(/i[3579][-\s]?(\d{4,5})/);
-          const ryzenMatch = t.match(/ryzen\s*([3579])[-\s]?(\d{4})?/);
-
-          if (intelGen) {
-            const num = intelGen[1];
-            const gen = num.length === 5 ? parseInt(num.slice(0, 2), 10) : parseInt(num.slice(0, 1), 10);
-            if (gen <= 10) {
-              alertas.push(`Intel Core de ${gen}ª geração: já tem vários anos de mercado. Só compensa se o preço estiver bem baixo.`);
-              riscoScore += 2;
-            } else {
-              pontosBons.push(`Intel Core de ${gen}ª geração: atual o bastante para uso confortável.`);
-            }
-          } else if (/core\s*i[3579]/.test(t)) {
-            alertas.push("O anúncio cita 'Core i3/i5/i7' sem dizer a geração ou o número do modelo — peça o código exato ao vendedor.");
-            riscoScore += 1;
-            explicacoes.push("Um Core i5 de 5ª geração é bem mais lento que um de 12ª. Sem o número completo, fica impossível comparar.");
-          }
-
-          if (ryzenMatch) {
-            const serie = ryzenMatch[2] ? parseInt(ryzenMatch[2][0], 10) : null;
-            if (serie && serie <= 3) {
-              alertas.push(`Ryzen série ${serie}000: geração mais antiga; confira se o preço compensa.`);
-              riscoScore += 1;
-            } else if (serie && serie >= 5) {
-              pontosBons.push(`Ryzen série ${serie}000: boa eficiência e fôlego para o dia a dia.`);
-            } else {
-              pontosBons.push("Linha AMD Ryzen identificada (confira o número de 4 dígitos para checar a geração).");
-            }
-          }
-        }
-
-        // 4. Placa de vídeo (GPU + VRAM quando informada)
-        const gpuMatch = t.match(/\b(rtx\s*\d{4}|gtx\s*\d{3,4}|rx\s*\d{4}|mx\s*\d{3})(?:\s*(?:ti|super))?(?:\s*(?:laptop|gpu)?\s*(\d+)\s*gb)?\b/);
-        if (gpuMatch) {
-          const vramTxt = gpuMatch[2] ? ` (${gpuMatch[2]} GB de VRAM)` : "";
-          pontosBons.push(`Placa de vídeo dedicada identificada (${gpuMatch[1].toUpperCase()}${vramTxt}): ajuda em jogos, edição e IA.`);
-        } else if (uso === "pesado") {
-          alertas.push("Para edição de vídeo, jogos ou IA, não foi identificada placa de vídeo dedicada (RTX/GTX/RX) no texto.");
-          riscoScore += 2;
-        }
-
-        // 5. Tela e taxa de atualização
-        if (/\btn\b/.test(t)) {
-          alertas.push("Tela TN: as cores ficam lavadas se você olhar de lado e cansa mais a vista em uso longo.");
-          riscoScore += 1;
-        } else if (/\boled\b/.test(t)) {
-          pontosBons.push("Tela OLED: contraste e qualidade de cor excelentes para mídia e edição.");
-        } else if (/\bips\b|wva/.test(t)) {
-          pontosBons.push("Tela IPS/WVA: melhor conforto visual e cores mais fieis.");
-        }
-
-        if (/(120|144|165|240)\s*hz/.test(t)) {
-          pontosBons.push("Tela de alta taxa de atualização (120Hz+): imagem mais fluida.");
-        }
-        if (/100%\s*srgb/.test(t)) {
-          pontosBons.push("Boa fidelidade de cores (100% sRGB): ótimo para quem edita fotos/vídeos.");
-        }
-
-        if (/full\s*hd|fhd|1920\s*[x×]\s*1080/.test(t)) {
-          pontosBons.push("Resolução Full HD (1920×1080): mais nitidez e espaço na tela.");
-        } else if (/1366\s*[x×]\s*768|\bhd\b/.test(t) && !/full\s*hd/.test(t)) {
-          alertas.push("Tela HD básica (1366×768): imagem menos nítida que Full HD.");
-        }
-
-        // 6. Sistema operacional
-        if (/linux|keepos|endless\s*os|\bdos\b|freedos/.test(t) && !/windows/.test(t)) {
-          alertas.push("Vem com Linux/FreeDOS (sem Windows instalado): não é defeito, mas se você precisa de Windows terá que instalar por fora.");
-          explicacoes.push("Notebooks com Linux costumam ser mais baratos, mas exigem configurar o Windows depois se você depender dele.");
-        }
-
-        // 7. Carregador / USB-C / bateria
-        if (/usb[-\s]?c|thunderbolt/.test(t)) {
-          pontosBons.push("Cita conexão USB-C/Thunderbolt: mais praticidade para monitores, hubs ou carregamento.");
-        }
-        if (/\b(180|200|230|240|300)\s*w\b/.test(t)) {
-          pontosBons.push("Fonte de alta potência citada — comum em modelos mais robustos (atenção ao peso para levar na mochila).");
-        }
-
-        // 8. Faixa de preço (usa precos-ref.json por modelo -> GPU -> fallback)
-        let comentarioPreco = null;
-        if (preco !== null) {
-          const fmt = (v) => `R$ ${v.toLocaleString("pt-BR")}`;
-          const precoFmt = fmt(preco);
-          const temGpuForte = Boolean(gpuMatch);
-
-          if (preco < 1700) {
-            alertas.push(`Preço de ${precoFmt} está muito baixo para notebook novo — redobre a atenção com usado, reembalado ou golpe.`);
-            riscoScore += 2;
-            comentarioPreco = `Abaixo do piso comum para novo (${precoFmt}).`;
-          } else {
-            let ref = null;
-            if (precosRef) {
-              ref = (precosRef.modelos || []).find((m) =>
-                m.keywords.every((k) => t.includes(k))
-              );
-              if (!ref && temGpuForte) {
-                ref = (precosRef.tiersGpu || []).find(
-                  (g) => g.regex !== "sem_gpu" && new RegExp(g.regex, "i").test(t)
-                );
-              }
-              if (!ref && !temGpuForte) {
-                ref = (precosRef.tiersGpu || []).find((g) => g.regex === "sem_gpu");
-              }
-            }
-
-            if (ref) {
-              const faixa = `${fmt(ref.min)} a ${fmt(ref.max)}`;
-              let status = "dentro da faixa esperada";
-              if (preco < ref.min) {
-                status = "abaixo da faixa de referência (ótimo preço — só confira se não é usado ou golpe)";
-              } else if (preco > ref.max) {
-                status = "acima da faixa de referência (vale esperar promoção ou pesquisar concorrentes)";
-                riscoScore += 1;
-              } else if (preco <= ref.alvo) {
-                status = "em um bom preço (abaixo do alvo médio)";
-              }
-
-              const dataRef = precosRef?.atualizadoEm ? ` · ref. ${precosRef.atualizadoEm}` : "";
-              const obsTxt = ref.obs ? ` ${ref.obs}` : "";
-              comentarioPreco = `${precoFmt} está ${status} para ${ref.nome} (faixa: ${faixa}${dataRef}).${obsTxt}`;
-            } else if (temGpuForte) {
-              comentarioPreco = `Notebook com GPU dedicada (${precoFmt}): ainda sem faixa cadastrada para esse modelo no site — compare à vista vs. parcelado.`;
-            } else {
-              comentarioPreco = `Preço informado: ${precoFmt} (sem faixa cadastrada para essa configuração — compare à vista vs. parcelado).`;
-            }
-          }
-        }
-
-        // Veredito final
-        let badge = "Bom ponto de partida";
-        let badgeColor = "var(--ok)";
-        let resumoUso = "Parece coerente para o perfil escolhido, mas confira os detalhes abaixo antes de fechar.";
-        if (riscoScore >= 4) {
-          badge = "Risco alto de compra ruim";
-          badgeColor = "#b91c1c";
-          resumoUso = "Tem sinais fortes de lentidão, peça antiga ou informação faltando. Não feche sem esclarecer tudo.";
-        } else if (riscoScore >= 2) {
-          badge = "Atenção antes de comprar";
-          badgeColor = "#b45309";
-          resumoUso = "Pode servir para uso mais leve ou se o preço estiver realmente abaixo da média, mas tem ressalvas.";
-        }
-
-        const usoLabel = adUso.options[adUso.selectedIndex].text;
-        const precoLabel = preco ? `R$ ${preco.toLocaleString("pt-BR")}` : "não informado";
-        const promptCompleto =
-`Atue como um técnico de informática honesto e didático, ajudando alguém que não é especialista a não fazer uma compra ruim.
-
-Analise o anúncio abaixo para o seguinte uso: ${usoLabel}
-Preço pedido: ${precoLabel}
-
-Texto do anúncio:
-"""
-${raw}
-"""
-
-Me responda em linguagem simples e direta:
-1. Para qual uso esse notebook serve de verdade (e para qual NÃO serve).
-2. Se o preço faz sentido ou se existem opções mais equilibradas.
-3. Sinais de alerta escondidos (RAM soldada, tela TN, processador antigo, armazenamento lento ou falta de upgrade).
-4. 3 perguntas curtas para eu mandar ao vendedor antes de pagar.`;
-
-        adResultado.innerHTML = `
-          <div class="diag-result">
-            <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:${badgeColor};margin-bottom:0.35rem;">${esc(badge)}</div>
-            <div class="diag-verdict" style="margin-bottom:0.35rem;">${esc(resumoUso)}</div>
-            ${comentarioPreco ? `<p style="margin:0 0 1rem;padding:0.75rem 0.95rem;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:0.9rem;color:var(--text);"><strong>Leitura de preço:</strong> ${esc(comentarioPreco)}</p>` : ""}
-
-            <div class="diag-cols">
-              <div class="diag-panel">
-                <h4>Pontos positivos detectados</h4>
-                <ul>${pontosBons.length ? pontosBons.map((p) => `<li>${esc(p)}</li>`).join("") : "<li>Nenhum destaque claro encontrado no texto — pode faltar informação na ficha.</li>"}</ul>
-              </div>
-              <div class="diag-panel">
-                <h4>Alertas e o que conferir</h4>
-                <ul>${alertas.length ? alertas.map((a) => `<li>${esc(a)}</li>`).join("") : "<li>Nenhum alerta óbvio encontrado pelo texto. Ainda assim, confirme garantia e nota fiscal.</li>"}</ul>
-              </div>
-            </div>
-
-            ${explicacoes.length ? `<p class="guide-note" style="margin-top:1rem;"><strong>Traduzindo:</strong> ${explicacoes.map(esc).join(" ")}</p>` : ""}
-
-            <div style="margin-top:1.25rem;padding-top:1.1rem;border-top:1px solid var(--line);">
-              <p style="font-size:0.9rem;color:var(--text);margin-bottom:0.65rem;">
-                <strong>Quer uma segunda opinião detalhada?</strong> O botão abaixo copia o anúncio junto com instruções prontas para você colar no Gemini ou ChatGPT.
-              </p>
-              <button type="button" class="btn-copy" id="btn-copy-ia">Copiar pronto para Gemini / ChatGPT</button>
-              <div id="ia-instrucao" style="display:none;margin-top:0.85rem;padding:0.9rem 1rem;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:0.88rem;line-height:1.5;">
-                <strong>Pronto! Texto copiado com as instruções para o seu assistente de IA.</strong><br />
-1. Abra o <strong>Gemini</strong>, <strong>ChatGPT</strong> ou o assistente que você costuma usar.<br />
-2. Clique (ou segure, no celular) na linha onde você digita e toque em <strong>Colar</strong>.<br />
-3. Envie — ele já vai te devolver a análise completa e as perguntas para fazer ao vendedor.
-              </div>
-            </div>
-          </div>
-        `;
-
-        const btnCopyIa = document.getElementById("btn-copy-ia");
-        const boxInst = document.getElementById("ia-instrucao");
-        btnCopyIa?.addEventListener("click", async () => {
-          let copied = false;
-          try {
-            await navigator.clipboard.writeText(promptCompleto);
-            copied = true;
-          } catch {
-            const ta = document.createElement("textarea");
-            ta.value = promptCompleto;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            copied = document.execCommand("copy");
-            document.body.removeChild(ta);
-          }
-
-          if (copied) {
-            btnCopyIa.textContent = "Copiado! Veja o passo a passo abaixo";
-            btnCopyIa.classList.add("ok");
-            if (boxInst) boxInst.style.display = "block";
-          } else if (boxInst) {
-            boxInst.style.display = "block";
-            boxInst.textContent = "Não foi possível copiar automaticamente neste navegador. Tente selecionar e copiar manualmente.";
-          }
-        });
-      };
-
-      btnAnalisar?.addEventListener("click", analisarAnuncio);
-      btnLimpar?.addEventListener("click", () => {
-        adTexto.value = "";
-        adPreco.value = "";
-        adResultado.innerHTML = "";
-        adTexto.focus();
-      });
-
-      // --- PARTE 2: SIMULADOR POR PERFIL ---
-      const orcEl = document.getElementById("rx-orcamento");
-      const usoEl = document.getElementById("rx-uso");
-      const upgEl = document.getElementById("rx-upgrade");
-      const outEl = document.getElementById("rx-resultado");
-      if (!orcEl || !usoEl || !upgEl || !outEl) return;
-
-      const renderPerfil = () => {
-        const orc = orcEl.value;
-        const uso = usoEl.value;
-        const upg = upgEl.value;
-
-        let alvo = "16 GB RAM (ou 8 GB + slot livre) · SSD NVMe 512 GB";
-        let veredito = "Equilíbrio saudável para evitar troca precoce.";
-        const porque = [
-          "RAM insuficiente faz o sistema usar disco como apoio e engasga troca de abas.",
-          "SSD NVMe reduz muito o tempo de abertura de apps frente a eMMC ou HD antigo."
-        ];
-        const pegadinhas = [
-          "Anúncio citando só 'Core i5' ou 'Ryzen' sem geração ou modelo exato.",
-          "8 GB de RAM totalmente soldada sem possibilidade de expansão."
-        ];
-
-        if (orc === "ate-2500") {
-          veredito = "Faixa apertada: fuja de promessas exageradas e foque no básico honesto.";
-          pegadinhas.push("Modelos de entrada com tela TN e pouca margem de upgrade.");
-        } else if (orc === "acima-3500" && uso === "criacao") {
-          alvo = "16 GB–32 GB RAM · SSD NVMe 512 GB–1 TB · Tela IPS boa";
-          veredito = "Faixa para exigir construção sólida, boa tela e folga térmica.";
-          porque.push("Projetos contínuos cobram refrigeração estável para não perder desempenho.");
-        }
-
-        if (upg === "exigir") {
-          porque.push("Exigir slot livre protege seu investimento caso o uso cresça no próximo ano.");
-        } else {
-          pegadinhas.push("Se vier fechado de fábrica, só vale se já sair com memória e SSD suficientes.");
-        }
-
-        outEl.innerHTML = `
-          <div class="diag-verdict">${esc(veredito)}</div>
-          <p class="section-sub" style="margin-bottom:0;"><strong>Alvo recomendado:</strong> ${esc(alvo)}</p>
-          <div class="diag-cols">
-            <div class="diag-panel">
-              <h4>Por que isso importa</h4>
-              <ul>${porque.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
-            </div>
-            <div class="diag-panel">
-              <h4>Pegadinhas comuns</h4>
-              <ul>${pegadinhas.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
-            </div>
-          </div>
-          <div class="diag-actions">
-            <a href="ofertas.html" class="btn-primary">Ver ofertas filtradas</a>
-          </div>
-        `;
-      };
-
-      [orcEl, usoEl, upgEl].forEach((el) => el.addEventListener("change", renderPerfil));
-      renderPerfil();
+    (async () => {
+      let cfg = {};
+      try {
+        const r = await fetch("/site-config.json", { cache: "no-store" });
+        if (r.ok) cfg = await r.json();
+      } catch (_) {}
+      window.TSIShell.mountShell({ backdropImages: cfg.backdropImages || [] });
     })();
   </script>
-  <script src="site.js" defer></script>
 </body>
 </html>
