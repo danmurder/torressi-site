@@ -738,3 +738,29 @@
       } finally {
         btn.disabled = false;
       }
+    });
+
+    document.getElementById("btnRecarregar").addEventListener("click", carregarOfertas);
+
+    document.getElementById("btnLimpar").addEventListener("click", () => {
+      editIndex = -1;
+      fields.precoVisto.value = "";
+      fields.titulo.value = "";
+      fields.loja.value = "";
+      fields.linkAfiliado.value = "";
+      fields.resumoRapido.value = "";
+      fields.analiseTecnica.value = "";
+      fields.paraQuemNao.value = "";
+      fields.data.value = new Date().toISOString().slice(0, 10);
+      validationHint.innerHTML = "Formulário limpo para novo item.";
+    });
+
+    document.getElementById("btnCopiar").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(jsonOutput.textContent);
+      setPill("JSON copiado", "ok");
+    });
+
+    carregarOfertas();
+  </script>
+</body>
+</html>
