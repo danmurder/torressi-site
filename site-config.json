@@ -1,13 +1,55 @@
 {
   "brand": "Torres SI",
-  "eyebrow": "Curadoria independente • Amazon, Shopee e Mercado Livre",
-  "heroTitlePrefix": "Tecnologia sem enrolação.",
-  "heroTitleHighlight": "Compre e melhore",
-  "heroTitleSuffix": "o que realmente vale a pena.",
   "featuredLimit": 3,
   "backdropImages": [
     "https://torressi.com.br/assets/checador.jpg",
     "https://torressi.com.br/assets/notebooks2.jpg",
     "https://torressi.com.br/assets/prompt.jpg"
-  ]
+  ],
+  "nav": [
+    { "href": "/", "label": "Início" },
+    { "href": "/ofertas.html", "label": "Ofertas" },
+    { "href": "/notebooks.html", "label": "Notebooks" },
+    { "href": "/checador.html", "label": "Checador" },
+    { "href": "/prompts.html", "label": "Prompts IA", "cta": true }
+  ],
+  "pages": {
+    "/": {
+      "title": "Torres SI — Tecnologia Prática, Upgrades e Achados Curados",
+      "eyebrow": "Curadoria independente • Amazon, Shopee e Mercado Livre",
+      "heroTitlePrefix": "Tecnologia sem enrolação.",
+      "heroTitleHighlight": "Compre e melhore",
+      "heroTitleSuffix": "o que realmente vale a pena.",
+      "subtitle": "Diagnóstico rápido de gargalo, achados com alerta de para quem não é e guias diretos.",
+      "backdropImages": []
+    },
+    "/ofertas.html": {
+      "title": "Ofertas e Achados — Torres SI",
+      "eyebrow": "Catálogo com curadoria",
+      "heading": "Ofertas e Achados",
+      "subtitle": "Notebooks, upgrades, periféricos, casa inteligente e afiliados Shopee, Amazon e Mercado Livre.",
+      "backdropImages": []
+    },
+    "/notebooks.html": {
+      "title": "Guia de Notebooks — Torres SI",
+      "eyebrow": "Critério técnico direto",
+      "heading": "Guia de Notebooks",
+      "subtitle": "Compare o mínimo recomendado por perfil e evite máquinas que envelhecem rápido.",
+      "backdropImages": ["https://torressi.com.br/assets/notebooks2.jpg"]
+    },
+    "/checador.html": {
+      "title": "Checador de Compra — Torres SI",
+      "eyebrow": "Diagnóstico pré-compra",
+      "heading": "Checador de Compra",
+      "subtitle": "Avalie RAM, tela, armazenamento e procedência antes de fechar o pedido.",
+      "backdropImages": ["https://torressi.com.br/assets/checador.jpg"]
+    },
+    "/prompts.html": {
+      "title": "Prompts Práticos de IA — Torres SI",
+      "eyebrow": "IA sem mistério",
+      "heading": "Prompts Práticos",
+      "subtitle": "Modelos estruturados com contexto para copiar, adaptar e rodar.",
+      "backdropImages": ["https://torressi.com.br/assets/prompt.jpg"]
+    }
+  }
 }
