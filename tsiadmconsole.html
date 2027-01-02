@@ -180,6 +180,11 @@
       gap: 1.15rem;
     }
 
+    .card:hover {
+      border-color: #334a6b;
+      background: var(--card-hover);
+    }
+
     .card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
     .card p { color: var(--text-muted); font-size: 0.88rem; }
 
@@ -384,7 +389,11 @@
     }
 
     @media (max-width: 640px) {
+      .container { padding: 1.25rem 1rem 2.5rem; }
+      .topbar-inner { flex-direction: column; align-items: flex-start; }
       .quick-grid, .form-grid { grid-template-columns: 1fr; }
+      .panel-header, .panel-body { padding: 1.15rem; }
+      .btn-row .btn, .output-actions .btn { width: 100%; }
     }
   </style>
 </head>
@@ -433,4 +442,299 @@
         </div>
         <div class="btn-row">
           <a href="https://github.com/danmurder/torressi-site/blob/main/ofertas.json" target="_blank" rel="noopener" class="btn btn-secondary">ofertas.json</a>
-          <a href="https://github.com/danmurder/torressi-site/blob/main/prompts.json" target="_blank" rel="noopener" class="
+          <a href="https://github.com/danmurder/torressi-site/blob/main/prompts.json" target="_blank" rel="noopener" class="btn btn-secondary">prompts.json</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>Configuração CMS</h2>
+          <p>Acesso direto ao arquivo <code>.pages.yml</code> na raiz do repositório.</p>
+        </div>
+        <div class="btn-row">
+          <a href="https://github.com/danmurder/torressi-site/blob/main/.pages.yml" target="_blank" rel="noopener" class="btn btn-secondary">Ver .pages.yml</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-label">Editor e Publicação</div>
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Gerenciador de <code>ofertas.json</code></h2>
+          <p>Adicione ou edite uma oferta, revise o JSON e publique direto no GitHub via Worker.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btnRecarregar" class="btn btn-secondary">Recarregar do GitHub</button>
+          <button type="button" id="btnLimpar" class="btn btn-ghost">Novo / Limpar</button>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <div>
+          <form id="ofertaForm" class="form-grid" onsubmit="return false;">
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status">
+                <option value="ativo">ativo</option>
+                <option value="pausado">pausado</option>
+                <option value="esgotado">esgotado</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="categoria">Categoria (filtro)</label>
+              <select id="categoria">
+                <option value="notebook">notebook</option>
+                <option value="upgrade">upgrade</option>
+                <option value="pc">pc</option>
+                <option value="monitor">monitor</option>
+                <option value="periferico">periferico</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="categoriaLabel">Rótulo da categoria</label>
+              <input id="categoriaLabel" type="text" value="Notebook" placeholder="Ex.: Notebook" />
+            </div>
+
+            <div class="field">
+              <label for="precoVisto">Preço visto <span>ex.: R$ 3.299</span></label>
+              <input id="precoVisto" type="text" placeholder="R$ 3.299" />
+            </div>
+
+            <div class="field full">
+              <label for="titulo">Título do produto</label>
+              <input id="titulo" type="text" placeholder="Ex.: Lenovo IdeaPad Slim 3 i5-12450H 16GB 512GB SSD" />
+            </div>
+
+            <div class="field">
+              <label for="loja">Loja</label>
+              <input id="loja" type="text" placeholder="Amazon / Mercado Livre" />
+            </div>
+
+            <div class="field">
+              <label for="data">Data</label>
+              <input id="data" type="date" />
+            </div>
+
+            <div class="field full">
+              <label for="linkAfiliado">Link de afiliado (https://)</label>
+              <input id="linkAfiliado" type="url" placeholder="https://..." />
+            </div>
+
+            <div class="field full">
+              <label for="resumoRapido">Resumo rápido</label>
+              <textarea id="resumoRapido" placeholder="Boa opção para trabalho, estudos e várias abas..."></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="analiseTecnica">Análise técnica <span>opcional</span></label>
+              <textarea id="analiseTecnica" placeholder="Ponto de atenção de RAM, SSD, tela ou compatibilidade..."></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="paraQuemNao">Para quem não é indicado <span>opcional</span></label>
+              <input id="paraQuemNao" type="text" placeholder="Ex.: Quem busca jogos 3D pesados..." />
+            </div>
+          </form>
+
+          <div class="btn-row" style="margin-top: 1rem;">
+            <button type="button" id="btnSalvarItem" class="btn btn-secondary">Adicionar / Atualizar na lista</button>
+            <button type="button" id="btnPublicar" class="btn btn-primary">Publicar ofertas.json no GitHub</button>
+          </div>
+
+          <p class="hint" id="validationHint">Carregando ofertas atuais do Worker...</p>
+        </div>
+
+        <aside class="output-box" aria-live="polite">
+          <div class="output-header">
+            <span class="output-title">Preview ofertas.json</span>
+            <span id="statusPill" class="status-pill">Sincronizando</span>
+          </div>
+          <pre id="jsonOutput" class="json-pre"></pre>
+          <div class="output-actions">
+            <button type="button" id="btnCopiar" class="btn btn-secondary">Copiar JSON</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-label">Itens carregados (<span id="qtdOfertas">0</span>)</div>
+    <section class="panel">
+      <div id="listaOfertas" class="lista-ofertas"></div>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = "https://torressi-admin-api.danilo-99b.workers.dev/api/ofertas";
+
+    const fields = {
+      status: document.getElementById("status"),
+      categoria: document.getElementById("categoria"),
+      categoriaLabel: document.getElementById("categoriaLabel"),
+      precoVisto: document.getElementById("precoVisto"),
+      titulo: document.getElementById("titulo"),
+      loja: document.getElementById("loja"),
+      data: document.getElementById("data"),
+      linkAfiliado: document.getElementById("linkAfiliado"),
+      resumoRapido: document.getElementById("resumoRapido"),
+      analiseTecnica: document.getElementById("analiseTecnica"),
+      paraQuemNao: document.getElementById("paraQuemNao")
+    };
+
+    const jsonOutput = document.getElementById("jsonOutput");
+    const statusPill = document.getElementById("statusPill");
+    const validationHint = document.getElementById("validationHint");
+    const listaOfertas = document.getElementById("listaOfertas");
+    const qtdOfertas = document.getElementById("qtdOfertas");
+
+    let ofertas = [];
+    let currentSha = "";
+    let editIndex = -1;
+
+    fields.data.value = new Date().toISOString().slice(0, 10);
+
+    function setPill(text, mode) {
+      statusPill.textContent = text;
+      statusPill.className = "status-pill" + (mode ? " " + mode : "");
+    }
+
+    function montarItem() {
+      const item = {
+        status: fields.status.value,
+        categoria: fields.categoria.value,
+        categoriaLabel: fields.categoriaLabel.value.trim(),
+        titulo: fields.titulo.value.trim(),
+        precoVisto: fields.precoVisto.value.trim(),
+        loja: fields.loja.value.trim(),
+        linkAfiliado: fields.linkAfiliado.value.trim(),
+        resumoRapido: fields.resumoRapido.value.trim(),
+        analiseTecnica: fields.analiseTecnica.value.trim(),
+        paraQuemNao: fields.paraQuemNao.value.trim(),
+        data: fields.data.value || new Date().toISOString().slice(0, 10)
+      };
+      if (!item.analiseTecnica) delete item.analiseTecnica;
+      if (!item.paraQuemNao) delete item.paraQuemNao;
+      return item;
+    }
+
+    function renderPreview() {
+      jsonOutput.textContent = JSON.stringify({ ofertas }, null, 2);
+      qtdOfertas.textContent = String(ofertas.length);
+
+      if (!ofertas.length) {
+        listaOfertas.innerHTML = '<p class="oferta-meta">Nenhuma oferta carregada.</p>';
+        return;
+      }
+
+      listaOfertas.innerHTML = ofertas.map((o, idx) => `
+        <div class="oferta-item">
+          <div>
+            <strong>${escapeHtml(o.titulo || "Sem título")}</strong>
+            <div class="oferta-meta">${escapeHtml(o.loja || "")} • ${escapeHtml(o.precoVisto || "")} • ${escapeHtml(o.status || "")}</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="editarOferta(${idx})">Editar</button>
+            <button type="button" class="btn btn-danger" onclick="removerOferta(${idx})">Excluir</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    window.editarOferta = function(idx) {
+      const o = ofertas[idx];
+      if (!o) return;
+      editIndex = idx;
+      fields.status.value = o.status || "ativo";
+      fields.categoria.value = o.categoria || "notebook";
+      fields.categoriaLabel.value = o.categoriaLabel || "";
+      fields.precoVisto.value = o.precoVisto || "";
+      fields.titulo.value = o.titulo || "";
+      fields.loja.value = o.loja || "";
+      fields.linkAfiliado.value = o.linkAfiliado || "";
+      fields.resumoRapido.value = o.resumoRapido || "";
+      fields.analiseTecnica.value = o.analiseTecnica || "";
+      fields.paraQuemNao.value = o.paraQuemNao || "";
+      fields.data.value = o.data || new Date().toISOString().slice(0, 10);
+      validationHint.innerHTML = `Editando item <strong>#${idx + 1}</strong>. Clique em <em>Adicionar / Atualizar na lista</em> para aplicar.`;
+    };
+
+    window.removerOferta = function(idx) {
+      ofertas.splice(idx, 1);
+      if (editIndex === idx) editIndex = -1;
+      renderPreview();
+      setPill("Alterado (não publicado)", "");
+    };
+
+    async function carregarOfertas() {
+      setPill("Carregando...", "");
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Falha ao carregar");
+        ofertas = Array.isArray(data.ofertas) ? data.ofertas : [];
+        currentSha = data.sha || "";
+        renderPreview();
+        setPill("Sincronizado", "ok");
+        validationHint.innerHTML = `Carregado do GitHub (SHA <code>${currentSha.slice(0, 7)}</code>).`;
+      } catch (err) {
+        setPill("Erro GET", "err");
+        validationHint.innerHTML = `Erro ao carregar: <strong>${escapeHtml(err.message)}</strong>`;
+      }
+    }
+
+    document.getElementById("btnSalvarItem").addEventListener("click", () => {
+      const item = montarItem();
+      const faltam = [];
+      if (!item.titulo) faltam.push("Título");
+      if (!item.precoVisto) faltam.push("Preço visto");
+      if (!item.loja) faltam.push("Loja");
+      if (!item.linkAfiliado || !item.linkAfiliado.startsWith("https://")) faltam.push("Link https:// válido");
+
+      if (faltam.length) {
+        setPill("Faltam campos", "err");
+        validationHint.innerHTML = "Pendente: <strong>" + faltam.join(", ") + "</strong>.";
+        return;
+      }
+
+      if (editIndex >= 0 && editIndex < ofertas.length) {
+        ofertas[editIndex] = item;
+        editIndex = -1;
+      } else {
+        ofertas.unshift(item);
+      }
+
+      renderPreview();
+      setPill("Alterado (não publicado)", "");
+      validationHint.innerHTML = "Lista atualizada localmente. Clique em <strong>Publicar ofertas.json no GitHub</strong> para salvar.";
+    });
+
+    document.getElementById("btnPublicar").addEventListener("click", async () => {
+      const btn = document.getElementById("btnPublicar");
+      btn.disabled = true;
+      setPill("Publicando...", "");
+      try {
+        const res = await fetch(API_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ofertas,
+            message: "chore(ofertas): atualiza ofertas.json via tsiadmconsole"
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Falha ao publicar");
+        currentSha = data.sha || currentSha;
+        setPill("Publicado", "ok");
+        validationHint.innerHTML = `Commit realizado! Novo SHA: <code>${(data.sha || "").slice(0, 7)}</code>.`;
+      } catch (err) {
+        setPill("Erro PUT", "err");
+        validationHint.innerHTML = `Erro ao publicar: <strong>${escapeHtml(err.message)}</strong>`;
+      } finally {
+        btn.disabled = false;
+      }
