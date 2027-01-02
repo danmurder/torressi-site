@@ -95,14 +95,41 @@
       width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border);
       border-radius: var(--radius-sm); padding: 0.68rem 0.85rem; font-family: inherit; font-size: 0.9rem; min-height: 42px; outline: none;
     }
-    .field textarea { min-height: 82px; resize: vertical; }
+    .field textarea { min-height: 78px; resize: vertical; }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent-hover); }
+
+    .sub-box { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+    .sub-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .sub-head h3 { font-size: 1rem; font-weight: 700; }
+
+    .nav-list { display: grid; gap: 0.55rem; }
+    .nav-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr auto auto auto auto;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .nav-row input {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.85rem;
+      min-height: 36px;
+      width: 100%;
+    }
+    .cta-check { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: #cbd5e1; white-space: nowrap; }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-      padding: 0.62rem 1rem; border-radius: var(--radius-sm); font-size: 0.87rem; font-weight: 600;
-      text-decoration: none; border: 1px solid transparent; cursor: pointer; min-height: 40px;
+      padding: 0.58rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer; min-height: 38px;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #04101a; font-weight: 700; }
@@ -115,7 +142,7 @@
     .status-pill { font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
     .status-pill.ok { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
     .status-pill.err { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
-    .json-pre { padding: 0.95rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.79rem; white-space: pre-wrap; word-break: break-word; max-height: 390px; overflow-y: auto; }
+    .json-pre { padding: 0.95rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; white-space: pre-wrap; word-break: break-word; max-height: 460px; overflow-y: auto; }
     .output-actions { padding: 0.8rem; border-top: 1px solid var(--border); background: var(--card); display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .output-actions .btn { flex: 1; }
     .hint { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.85rem; padding: 0.65rem 0.85rem; background: rgba(15, 23, 42, 0.7); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
@@ -125,7 +152,7 @@
     .oferta-meta { color: var(--text-muted); font-size: 0.83rem; }
 
     @media (max-width: 960px) { .panel-body { grid-template-columns: 1fr; } .output-box { position: static; } }
-    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .nav-row { grid-template-columns: 1fr 1fr; } .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -146,14 +173,14 @@
     <section class="page-header">
       <div>
         <h1 class="page-title">Console Interno — Torres SI</h1>
-        <p class="page-subtitle">Painel unificado de <code>ofertas.json</code> e configuração visual (<code>site-config.json</code>)</p>
+        <p class="page-subtitle">Painel unificado de <code>ofertas.json</code>, <code>nav</code> e <code>pages</code> (<code>site-config.json</code>)</p>
       </div>
       <div class="badge-security"><span class="badge-dot"></span>Worker Ativo</div>
     </section>
 
     <div class="tabs" role="tablist">
       <button type="button" class="tab-btn active" data-tab="ofertas">Ofertas (ofertas.json)</button>
-      <button type="button" class="tab-btn" data-tab="visual">Visual / Home (site-config.json)</button>
+      <button type="button" class="tab-btn" data-tab="visual">Visual, Nav &amp; Páginas (site-config.json)</button>
     </div>
 
     <!-- ABA OFERTAS -->
@@ -254,45 +281,92 @@
       </section>
     </div>
 
-    <!-- ABA VISUAL / SITE-CONFIG -->
+    <!-- ABA VISUAL / NAV / PAGES -->
     <div id="tab-visual" class="tab-pane">
       <section class="panel">
         <div class="panel-header">
           <div>
-            <h2>Painel Visual (<code>site-config.json</code>)</h2>
-            <p>Edite textos do Hero, limite de destaques e imagens de fundo com <em>overlay</em> sem mexer em HTML.</p>
+            <h2>Construtor Visual (<code>site-config.json</code>)</h2>
+            <p>Edite o <strong>global</strong>, a <strong>rota atual em pages</strong> e o <strong>menu nav</strong> sem mexer em HTML.</p>
           </div>
-          <button type="button" id="btnCfgReload" class="btn btn-secondary">Recarregar atual</button>
+          <div class="btn-row">
+            <button type="button" id="btnCfgReload" class="btn btn-secondary">Recarregar atual</button>
+            <button type="button" id="btnAddRoute" class="btn btn-ghost">+ Nova rota</button>
+          </div>
         </div>
         <div class="panel-body">
           <div>
             <div class="form-grid">
-              <div class="field full">
-                <label for="cfgEyebrow">Selo superior (Eyebrow)</label>
-                <input id="cfgEyebrow" type="text" placeholder="Curadoria independente • Amazon, Shopee e Mercado Livre" />
-              </div>
-              <div class="field full">
-                <label for="cfgPrefix">Título do Hero — parte inicial</label>
-                <input id="cfgPrefix" type="text" placeholder="Tecnologia sem enrolação." />
-              </div>
               <div class="field">
-                <label for="cfgHighlight">Destaque em gradiente</label>
-                <input id="cfgHighlight" type="text" placeholder="Compre e melhore" />
-              </div>
-              <div class="field">
-                <label for="cfgSuffix">Parte final do título</label>
-                <input id="cfgSuffix" type="text" placeholder="o que realmente vale a pena." />
+                <label for="cfgBrand">Marca</label>
+                <input id="cfgBrand" type="text" value="Torres SI" />
               </div>
               <div class="field">
                 <label for="cfgLimit">Destaques na Home</label>
                 <input id="cfgLimit" type="number" min="1" max="12" value="3" />
               </div>
               <div class="field full">
-                <label for="cfgImages">Imagens de fundo (1 URL https:// por linha para crossfade)</label>
-                <textarea id="cfgImages" placeholder="https://.../fundo-1.webp&#10;https://.../fundo-2.webp"></textarea>
+                <label for="cfgGlobalImages">Fundos globais (1 URL por linha — fallback)</label>
+                <textarea id="cfgGlobalImages" placeholder="https://torressi.com.br/assets/checador.jpg&#10;https://torressi.com.br/assets/notebooks2.jpg&#10;https://torressi.com.br/assets/prompt.jpg"></textarea>
               </div>
             </div>
-            <p class="hint" id="cfgHint">Edite os campos e clique em <strong>Baixar site-config.json</strong> (ou copie) para subir no GitHub.</p>
+
+            <div class="sub-box">
+              <div class="sub-head">
+                <h3>Configuração por rota (<code>pages</code>)</h3>
+                <select id="pageSelect" style="background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.7rem;">
+                  <option value="/">/</option>
+                  <option value="/ofertas.html">/ofertas.html</option>
+                  <option value="/notebooks.html">/notebooks.html</option>
+                  <option value="/checador.html">/checador.html</option>
+                  <option value="/prompts.html">/prompts.html</option>
+                </select>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="pgTitle">Título da aba (&lt;title&gt;)</label>
+                  <input id="pgTitle" type="text" />
+                </div>
+                <div class="field">
+                  <label for="pgEyebrow">Eyebrow</label>
+                  <input id="pgEyebrow" type="text" />
+                </div>
+                <div class="field">
+                  <label for="pgHeading">Heading principal</label>
+                  <input id="pgHeading" type="text" />
+                </div>
+                <div class="field">
+                  <label for="pgPrefix">Hero prefixo (Home)</label>
+                  <input id="pgPrefix" type="text" />
+                </div>
+                <div class="field">
+                  <label for="pgHighlight">Hero destaque (Home)</label>
+                  <input id="pgHighlight" type="text" />
+                </div>
+                <div class="field full">
+                  <label for="pgSuffix">Hero sufixo (Home)</label>
+                  <input id="pgSuffix" type="text" />
+                </div>
+                <div class="field full">
+                  <label for="pgSubtitle">Subtítulo</label>
+                  <textarea id="pgSubtitle"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="pgImages">Fundos exclusivos da rota (1 URL por linha; vazio usa o global)</label>
+                  <textarea id="pgImages" placeholder="https://torressi.com.br/assets/notebooks2.jpg"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-box">
+              <div class="sub-head">
+                <h3>Navegação (<code>nav</code>)</h3>
+                <button type="button" id="btnAddNav" class="btn btn-secondary">+ Adicionar item</button>
+              </div>
+              <div id="navEditor" class="nav-list"></div>
+            </div>
+
+            <p class="hint" id="cfgHint">Alterações salvas no rascunho local do painel. Clique em <strong>Baixar site-config.json</strong> para substituir na raiz do GitHub.</p>
           </div>
 
           <aside class="output-box">
@@ -313,6 +387,7 @@
 
   <script>
     const API_URL = "https://torressi-admin-api.danilo-99b.workers.dev/api/ofertas";
+    const DEFAULT_ROUTES = ["/", "/ofertas.html", "/notebooks.html", "/checador.html", "/prompts.html"];
 
     // Abas
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -348,6 +423,7 @@
 
     function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     function setPill(t, m) { statusPill.textContent = t; statusPill.className = "status-pill" + (m ? " " + m : ""); }
+    function linesToUrls(v) { return String(v || "").split(/\r?\n/).map(s => s.trim()).filter(s => /^https?:\/\//i.test(s)); }
 
     function renderOfertas() {
       jsonOutput.textContent = JSON.stringify({ ofertas }, null, 2);
@@ -409,42 +485,181 @@
     document.getElementById("btnLimpar").addEventListener("click", () => { editIndex = -1; Object.keys(fields).forEach(k => { if (k !== "status" && k !== "categoria" && k !== "categoriaLabel" && k !== "data") fields[k].value = ""; }); });
     document.getElementById("btnCopiar").addEventListener("click", async () => { await navigator.clipboard.writeText(jsonOutput.textContent); setPill("Copiado", "ok"); });
 
-    // Painel Visual (site-config.json)
-    const cfgIds = ["cfgEyebrow", "cfgPrefix", "cfgHighlight", "cfgSuffix", "cfgLimit", "cfgImages"];
-    const cfgOutput = document.getElementById("cfgOutput");
+    // Visual, Nav & Pages (site-config.json)
+    let siteConfig = {
+      brand: "Torres SI",
+      featuredLimit: 3,
+      backdropImages: [],
+      nav: [],
+      pages: {}
+    };
+    let activeRoute = "/";
 
-    function buildConfig() {
-      const urls = document.getElementById("cfgImages").value.split(/\r?\n/).map(s => s.trim()).filter(s => /^https?:\/\//i.test(s));
-      return {
-        brand: "Torres SI",
-        eyebrow: document.getElementById("cfgEyebrow").value.trim(),
-        heroTitlePrefix: document.getElementById("cfgPrefix").value.trim(),
-        heroTitleHighlight: document.getElementById("cfgHighlight").value.trim(),
-        heroTitleSuffix: document.getElementById("cfgSuffix").value.trim(),
-        featuredLimit: Math.max(1, Math.min(12, Number(document.getElementById("cfgLimit").value) || 3)),
-        backdropImages: urls
-      };
+    const pageSelect = document.getElementById("pageSelect");
+    const cfgOutput = document.getElementById("cfgOutput");
+    const navEditor = document.getElementById("navEditor");
+
+    function syncRouteSelect() {
+      const keys = Array.from(new Set([...DEFAULT_ROUTES, ...Object.keys(siteConfig.pages || {})]));
+      if (!keys.includes(activeRoute)) keys.push(activeRoute);
+      pageSelect.innerHTML = keys.map(r => `<option value="${esc(r)}"${r === activeRoute ? " selected" : ""}>${esc(r)}</option>`).join("");
     }
 
-    function renderConfig() { cfgOutput.textContent = JSON.stringify(buildConfig(), null, 2); }
-    cfgIds.forEach(id => document.getElementById(id).addEventListener("input", renderConfig));
+    function loadRouteFields() {
+      const pg = (siteConfig.pages && siteConfig.pages[activeRoute]) || {};
+      document.getElementById("pgTitle").value = pg.title || "";
+      document.getElementById("pgEyebrow").value = pg.eyebrow || "";
+      document.getElementById("pgHeading").value = pg.heading || "";
+      document.getElementById("pgPrefix").value = pg.heroTitlePrefix || "";
+      document.getElementById("pgHighlight").value = pg.heroTitleHighlight || "";
+      document.getElementById("pgSuffix").value = pg.heroTitleSuffix || "";
+      document.getElementById("pgSubtitle").value = pg.subtitle || "";
+      document.getElementById("pgImages").value = (Array.isArray(pg.backdropImages) ? pg.backdropImages : []).join("\n");
+    }
+
+    function saveRouteFields() {
+      if (!siteConfig.pages || typeof siteConfig.pages !== "object") siteConfig.pages = {};
+      const prev = siteConfig.pages[activeRoute] || {};
+      const updated = {
+        ...prev,
+        title: document.getElementById("pgTitle").value.trim(),
+        eyebrow: document.getElementById("pgEyebrow").value.trim(),
+        heading: document.getElementById("pgHeading").value.trim(),
+        heroTitlePrefix: document.getElementById("pgPrefix").value.trim(),
+        heroTitleHighlight: document.getElementById("pgHighlight").value.trim(),
+        heroTitleSuffix: document.getElementById("pgSuffix").value.trim(),
+        subtitle: document.getElementById("pgSubtitle").value.trim(),
+        backdropImages: linesToUrls(document.getElementById("pgImages").value)
+      };
+      Object.keys(updated).forEach(k => {
+        if (updated[k] === "" || (Array.isArray(updated[k]) && updated[k].length === 0 && k !== "backdropImages")) {
+          delete updated[k];
+        }
+      });
+      siteConfig.pages[activeRoute] = updated;
+    }
+
+    function renderNavEditor() {
+      const items = Array.isArray(siteConfig.nav) ? siteConfig.nav : [];
+      navEditor.innerHTML = items.map((item, i) => `
+        <div class="nav-row">
+          <input type="text" value="${esc(item.label || "")}" placeholder="Rótulo" data-nav-idx="${i}" data-nav-key="label" />
+          <input type="text" value="${esc(item.href || "")}" placeholder="/rota.html" data-nav-idx="${i}" data-nav-key="href" />
+          <label class="cta-check"><input type="checkbox" ${item.cta ? "checked" : ""} data-nav-idx="${i}" data-nav-key="cta" /> CTA</label>
+          <button type="button" class="btn btn-ghost" onclick="moveNav(${i}, -1)" ${i === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="btn btn-ghost" onclick="moveNav(${i}, 1)" ${i === items.length - 1 ? "disabled" : ""}>↓</button>
+          <button type="button" class="btn btn-danger" onclick="removeNav(${i})">×</button>
+        </div>
+      `).join("");
+
+      navEditor.querySelectorAll("[data-nav-idx]").forEach(el => {
+        const evt = el.type === "checkbox" ? "change" : "input";
+        el.addEventListener(evt, () => {
+          const i = Number(el.dataset.navIdx);
+          const k = el.dataset.navKey;
+          if (!siteConfig.nav[i]) return;
+          siteConfig.nav[i][k] = el.type === "checkbox" ? el.checked : el.value.trim();
+          renderConfigPreview();
+        });
+      });
+    }
+
+    window.moveNav = (i, delta) => {
+      const j = i + delta;
+      if (j < 0 || j >= siteConfig.nav.length) return;
+      const tmp = siteConfig.nav[i];
+      siteConfig.nav[i] = siteConfig.nav[j];
+      siteConfig.nav[j] = tmp;
+      renderNavEditor();
+      renderConfigPreview();
+    };
+
+    window.removeNav = i => {
+      siteConfig.nav.splice(i, 1);
+      renderNavEditor();
+      renderConfigPreview();
+    };
+
+    function renderConfigPreview() {
+      siteConfig.brand = document.getElementById("cfgBrand").value.trim() || "Torres SI";
+      siteConfig.featuredLimit = Math.max(1, Math.min(12, Number(document.getElementById("cfgLimit").value) || 3));
+      siteConfig.backdropImages = linesToUrls(document.getElementById("cfgGlobalImages").value);
+      cfgOutput.textContent = JSON.stringify(siteConfig, null, 2);
+    }
+
+    ["cfgBrand", "cfgLimit", "cfgGlobalImages"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderConfigPreview);
+    });
+
+    ["pgTitle", "pgEyebrow", "pgHeading", "pgPrefix", "pgHighlight", "pgSuffix", "pgSubtitle", "pgImages"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        saveRouteFields();
+        renderConfigPreview();
+      });
+    });
+
+    pageSelect.addEventListener("change", () => {
+      activeRoute = pageSelect.value;
+      loadRouteFields();
+    });
+
+    document.getElementById("btnAddNav").addEventListener("click", () => {
+      if (!Array.isArray(siteConfig.nav)) siteConfig.nav = [];
+      siteConfig.nav.push({ href: "/nova.html", label: "Nova aba" });
+      renderNavEditor();
+      renderConfigPreview();
+    });
+
+    document.getElementById("btnAddRoute").addEventListener("click", () => {
+      const raw = prompt("Digite a rota (ex.: /guias.html):");
+      if (!raw) return;
+      const route = raw.trim().startsWith("/") ? raw.trim() : "/" + raw.trim();
+      if (!siteConfig.pages[route]) {
+        siteConfig.pages[route] = {
+          title: `Torres SI — ${route}`,
+          eyebrow: "Novo guia",
+          heading: "Título da página",
+          subtitle: "Descrição curta.",
+          backdropImages: []
+        };
+      }
+      activeRoute = route;
+      syncRouteSelect();
+      loadRouteFields();
+      renderConfigPreview();
+    });
 
     async function loadConfig() {
       try {
         const r = await fetch("/site-config.json", { cache: "no-store" });
-        const c = await r.json();
-        document.getElementById("cfgEyebrow").value = c.eyebrow || "";
-        document.getElementById("cfgPrefix").value = c.heroTitlePrefix || "";
-        document.getElementById("cfgHighlight").value = c.heroTitleHighlight || "";
-        document.getElementById("cfgSuffix").value = c.heroTitleSuffix || "";
-        document.getElementById("cfgLimit").value = c.featuredLimit || 3;
-        document.getElementById("cfgImages").value = (Array.isArray(c.backdropImages) ? c.backdropImages : []).join("\n");
+        if (r.ok) {
+          const loaded = await r.json();
+          siteConfig = {
+            ...loaded,
+            brand: loaded.brand || "Torres SI",
+            featuredLimit: loaded.featuredLimit || 3,
+            backdropImages: Array.isArray(loaded.backdropImages) ? loaded.backdropImages : [],
+            nav: Array.isArray(loaded.nav) ? loaded.nav : [],
+            pages: loaded.pages && typeof loaded.pages === "object" ? loaded.pages : {}
+          };
+        }
       } catch (_) {}
-      renderConfig();
+
+      document.getElementById("cfgBrand").value = siteConfig.brand || "Torres SI";
+      document.getElementById("cfgLimit").value = siteConfig.featuredLimit || 3;
+      document.getElementById("cfgGlobalImages").value = (siteConfig.backdropImages || []).join("\n");
+
+      syncRouteSelect();
+      loadRouteFields();
+      renderNavEditor();
+      renderConfigPreview();
     }
 
     document.getElementById("btnCfgReload").addEventListener("click", loadConfig);
-    document.getElementById("btnCfgCopy").addEventListener("click", async () => { await navigator.clipboard.writeText(cfgOutput.textContent); document.getElementById("cfgPill").textContent = "Copiado!"; });
+    document.getElementById("btnCfgCopy").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(cfgOutput.textContent);
+      document.getElementById("cfgPill").textContent = "Copiado!";
+    });
     document.getElementById("btnCfgDownload").addEventListener("click", () => {
       const blob = new Blob([cfgOutput.textContent], { type: "application/json" });
       const a = document.createElement("a");
