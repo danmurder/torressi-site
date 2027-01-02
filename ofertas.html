@@ -3,155 +3,430 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ofertas e Achados Tech — Torres SI</title>
-  <meta name="description" content="Curadoria de ofertas e achados de tecnologia com resumo rápido, análise técnica honesta e links diretos." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0b0f17" />
-</head>
-<body>
-  <div id="site-header"></div>
-
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Curadoria Torres SI · Custo-benefício</div>
-      <h1>Ofertas e achados de tecnologia que valem o preço.</h1>
-      <p>Poucos itens, escolhidos a dedo: explicação simples do porquê compensa, detalhe técnico real e aviso honesto de quando não vale a pena.</p>
-    </div>
-  </section>
-
-  <main class="wrap">
-    <div style="margin: 1.5rem 0 0.75rem;">
-      <input
-        id="search-input"
-        type="search"
-        placeholder="Buscar oferta por produto, loja ou spec (ex.: SSD, Amazon, 16 GB)..."
-        style="width: 100%; max-width: 520px; padding: 0.7rem 1rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; background: #fff; color: #0f172a;"
-      />
-    </div>
-
-    <div class="toolbar">
-      <div class="filters" role="group" aria-label="Filtrar ofertas">
-        <button class="chip active" data-filter="all">Todos</button>
-        <button class="chip" data-filter="notebook">Notebooks</button>
-        <button class="chip" data-filter="upgrade">Upgrade / PC</button>
-        <button class="chip" data-filter="periferico">Periféricos</button>
-        <button class="chip" data-filter="gamer">Gamer</button>
-      </div>
-      <span class="meta-count" id="count">Carregando...</span>
-    </div>
-
-    <div id="ofertas-list"></div>
-
-    <p style="font-size: 0.82rem; color: #526071; margin: 2rem 0 1rem; line-height: 1.5;">
-      Transparência: alguns links desta página podem ser de afiliados (Mercado Livre, Shopee, Amazon, KaBuM! ou parceiros), o que pode gerar comissão ao Torres SI sem custo extra para você. Preços, cupons e estoques mudam sem aviso — confira o valor final, o vendedor e o frete antes de fechar.
-    </p>
-  </main>
-
-  <div id="site-footer"></div>
-
-  <script src="site.js" defer></script>
-  <script>
-    const listEl = document.getElementById('ofertas-list');
-    const countEl = document.getElementById('count');
-    const chips = document.querySelectorAll('.chip');
-    const searchInput = document.getElementById('search-input');
-    let allOfertas = [];
-    let currentFilter = 'all';
-
-    function escapeHtml(text) {
-      return String(text || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+  <title>Ofertas e Achados — Torres SI</title>
+  <meta name="description" content="Radar de ofertas e achados curados em tecnologia: notebooks, upgrades, periféricos, casa inteligente e afiliados Shopee, Amazon e Mercado Livre." />
+  <meta name="theme-color" content="#060a12" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/theme.css" />
+  <style>
+    .page-hero {
+      padding: 3rem 0 1.75rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
     }
 
-    function safeUrl(raw) {
-      const val = String(raw || '').trim();
-      if (!val) return '#';
-      try {
-        const u = new URL(val, window.location.origin);
-        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '#';
-      } catch {
-        return '#';
-      }
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-hero p {
+      color: var(--text-muted);
+      max-width: 60ch;
+      font-size: 0.98rem;
+    }
+
+    .toolbar {
+      background: rgba(11, 18, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      margin-bottom: 1.75rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .toolbar-top {
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr 0.6fr;
+      gap: 0.75rem;
+    }
+
+    .input, .select {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      min-height: 44px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip {
+      background: var(--input-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover { color: var(--text); border-color: #475569; }
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border-color: var(--accent);
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .grid-ofertas {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .oferta-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .oferta-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .oferta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+    }
+
+    .badge-store {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+    }
+
+    .oferta-card h2 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.4rem;
+    }
+
+    .oferta-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #4ade80;
+      margin-bottom: 0.55rem;
+    }
+
+    .oferta-resumo {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .oferta-box {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+
+    .oferta-box.warn {
+      border-left: 3px solid var(--warning);
+      color: #fde68a;
+    }
+
+    .oferta-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .oferta-date {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 960px) {
+      .toolbar-top { grid-template-columns: 1fr; }
+      .grid-ofertas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .grid-ofertas { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="bgStageA" class="bg-stage" aria-hidden="true"></div>
+  <div id="bgStageB" class="bg-stage" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <div id="tsi-header"></div>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <div class="section-tag">Catálogo com curadoria</div>
+        <h1>Ofertas e Achados</h1>
+        <p>Notebooks, upgrades de PC, periféricos, casa inteligente e achados de Shopee, Amazon e Mercado Livre — sempre com contexto do que evitar.</p>
+      </div>
+      <a href="/checador.html" class="btn btn-secondary">Checar antes de comprar</a>
+    </section>
+
+    <section class="toolbar" aria-label="Filtros de ofertas">
+      <div class="toolbar-top">
+        <input id="buscaInput" class="input" type="search" placeholder="Buscar por modelo, SSD, monitor, câmera, marca..." autocomplete="off" />
+        <select id="lojaSelect" class="select" aria-label="Filtrar por loja">
+          <option value="todas">Todas as lojas</option>
+          <option value="shopee">Shopee</option>
+          <option value="amazon">Amazon</option>
+          <option value="mercado livre">Mercado Livre</option>
+        </select>
+        <select id="ordemSelect" class="select" aria-label="Ordenar ofertas">
+          <option value="recentes">Mais recentes</option>
+          <option value="menor-preco">Menor preço visto</option>
+          <option value="maior-preco">Maior preço visto</option>
+        </select>
+      </div>
+
+      <div class="chips" id="catChips" role="group" aria-label="Categorias">
+        <button type="button" class="chip active" data-cat="todas">Tudo</button>
+        <button type="button" class="chip" data-cat="notebook">Notebooks</button>
+        <button type="button" class="chip" data-cat="upgrade">Upgrades / SSD</button>
+        <button type="button" class="chip" data-cat="pc">PC / Hardware</button>
+        <button type="button" class="chip" data-cat="monitor">Monitores</button>
+        <button type="button" class="chip" data-cat="periferico">Periféricos</button>
+        <button type="button" class="chip" data-cat="casa">Casa Inteligente</button>
+      </div>
+    </section>
+
+    <div class="meta-bar">
+      <span id="contadorOfertas">Carregando catálogo...</span>
+      <button type="button" id="btnLimparFiltros" class="btn btn-secondary" style="padding: 0.45rem 0.85rem; min-height: 36px; font-size: 0.82rem;">Limpar filtros</button>
+    </div>
+
+    <section id="gridOfertas" class="grid-ofertas" aria-live="polite"></section>
+  </main>
+
+  <div id="tsi-footer"></div>
+  <script src="/ui-shell.js"></script>
+  <script>
+    const state = {
+      busca: "",
+      loja: "todas",
+      categoria: "todas",
+      ordem: "recentes"
+    };
+
+    let todasOfertas = [];
+
+    function esc(v) {
+      return String(v || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function parsePreco(str) {
+      const cleaned = String(str || "")
+        .replace(/[^\d,.-]/g, "")
+        .replace(/\.(?=\d{3}(\D|$))/g, "")
+        .replace(",", ".");
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) ? n : Number.POSITIVE_INFINITY;
+    }
+
+    function normalizarLoja(loja) {
+      const l = String(loja || "").toLowerCase();
+      if (l.includes("shopee")) return "shopee";
+      if (l.includes("amazon")) return "amazon";
+      if (l.includes("mercado") || l.includes("ml")) return "mercado livre";
+      return l;
     }
 
     function render() {
-      const term = (searchInput.value || '').trim().toLowerCase();
+      const grid = document.getElementById("gridOfertas");
+      const contador = document.getElementById("contadorOfertas");
+      const termo = state.busca.trim().toLowerCase();
 
-      const items = allOfertas.filter((o) => {
-        const isAtivo = (o.status || 'ativo').toLowerCase() === 'ativo';
-        const matchCat = currentFilter === 'all' || o.categoria === currentFilter;
-        const haystack = [
-          o.titulo,
-          o.loja,
-          o.categoriaLabel,
-          o.resumoRapido,
-          o.analiseTecnica,
-          o.paraQuemNao
-        ].join(' ').toLowerCase();
-        const matchSearch = !term || haystack.includes(term);
-        return isAtivo && matchCat && matchSearch;
+      let lista = todasOfertas.filter(o => {
+        if (o.status && o.status !== "ativo") return false;
+        if (state.categoria !== "todas" && String(o.categoria || "").toLowerCase() !== state.categoria) return false;
+        if (state.loja !== "todas" && normalizarLoja(o.loja) !== state.loja) return false;
+        if (termo) {
+          const alvo = [
+            o.titulo, o.loja, o.categoria, o.categoriaLabel,
+            o.resumoRapido, o.analiseTecnica, o.paraQuemNao
+          ].join(" ").toLowerCase();
+          if (!alvo.includes(termo)) return false;
+        }
+        return true;
       });
 
-      countEl.textContent = `${items.length} ${items.length === 1 ? 'oferta' : 'ofertas'}`;
+      if (state.ordem === "menor-preco") {
+        lista = [...lista].sort((a, b) => parsePreco(a.precoVisto) - parsePreco(b.precoVisto));
+      } else if (state.ordem === "maior-preco") {
+        lista = [...lista].sort((a, b) => parsePreco(b.precoVisto) - parsePreco(a.precoVisto));
+      } else {
+        lista = [...lista].sort((a, b) => String(b.data || "").localeCompare(String(a.data || "")));
+      }
 
-      if (!items.length) {
-        listEl.innerHTML = '<p style="color:#526071; padding: 1.5rem 0;">Nenhuma oferta encontrada para essa busca.</p>';
+      contador.textContent = `${lista.length} ${lista.length === 1 ? "oferta encontrada" : "ofertas encontradas"}`;
+
+      if (!lista.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <strong style="display:block; color:var(--text); margin-bottom:0.35rem;">Nenhuma oferta bate com esse filtro</strong>
+            <p>Tente limpar a busca ou trocar a categoria para ver outros achados ativos.</p>
+          </div>
+        `;
         return;
       }
 
-      listEl.innerHTML = items.map((item) => {
-        const url = safeUrl(item.linkAfiliado);
-        const targetAttrs = url === '#' ? '' : ' target="_blank" rel="noopener noreferrer nofollow"';
-
+      grid.innerHTML = lista.map(o => {
+        const href = /^https?:\/\//i.test(o.linkAfiliado || "") ? o.linkAfiliado : "#";
+        const lojaLabel = esc(o.loja || "Loja");
         return `
-          <article class="prompt-card" data-cat="${escapeHtml(item.categoria)}">
-            <div class="card-cat">
-              ${escapeHtml(item.categoriaLabel || item.categoria)} · ${escapeHtml(item.loja)} · Checado em ${escapeHtml(item.data)}
+          <article class="oferta-card">
+            <div>
+              <div class="oferta-top">
+                <span class="badge-cat">${esc(o.categoriaLabel || o.categoria || "Oferta")}</span>
+                <span class="badge-store">${lojaLabel}</span>
+              </div>
+              <h2>${esc(o.titulo || "Produto sem título")}</h2>
+              <div class="oferta-price">${esc(o.precoVisto || "Consultar")}</div>
+              <p class="oferta-resumo">${esc(o.resumoRapido || "")}</p>
+              ${o.analiseTecnica ? `<div class="oferta-box"><strong>Análise:</strong> ${esc(o.analiseTecnica)}</div>` : ""}
+              ${o.paraQuemNao ? `<div class="oferta-box warn"><strong>Não indicado para:</strong> ${esc(o.paraQuemNao)}</div>` : ""}
             </div>
-            <h2>${escapeHtml(item.titulo)}</h2>
-            <p style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin: 0.35rem 0 0.75rem;">
-              ${escapeHtml(item.precoVisto)}
-            </p>
-            <p><strong>Resumo rápido:</strong> ${escapeHtml(item.resumoRapido)}</p>
-            <p style="margin-top: 0.5rem;"><strong>Análise técnica:</strong> ${escapeHtml(item.analiseTecnica)}</p>
-            <p style="margin-top: 0.5rem; color: #526071;"><strong>Não vale a pena para:</strong> ${escapeHtml(item.paraQuemNao)}</p>
-            <div class="card-foot" style="margin-top: 1rem;">
-              <span class="tip">Confira preço e frete direto na loja.</span>
-              <a class="btn-copy" href="${escapeHtml(url)}"${targetAttrs} style="text-decoration: none;">Ver oferta</a>
+            <div class="oferta-foot">
+              <span class="oferta-date">Visto em ${esc(o.data || "recentemente")} • Preço sujeito a alteração</span>
+              <a href="${esc(href)}" target="_blank" rel="noopener sponsored" class="btn btn-primary" style="width:100%;">Ver na ${lojaLabel}</a>
             </div>
           </article>
         `;
-      }).join('');
+      }).join("");
     }
 
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chips.forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        currentFilter = chip.dataset.filter;
+    async function init() {
+      let cfg = {};
+      try {
+        const r = await fetch("/site-config.json", { cache: "no-store" });
+        if (r.ok) cfg = await r.json();
+      } catch (_) {}
+
+      window.TSIShell.mountShell({ backdropImages: cfg.backdropImages || [] });
+
+      try {
+        const r = await fetch("/ofertas.json", { cache: "no-store" });
+        const data = await r.json();
+        todasOfertas = Array.isArray(data.ofertas) ? data.ofertas : [];
+      } catch (_) {
+        todasOfertas = [];
+      }
+      render();
+    }
+
+    document.getElementById("buscaInput").addEventListener("input", e => {
+      state.busca = e.target.value;
+      render();
+    });
+
+    document.getElementById("lojaSelect").addEventListener("change", e => {
+      state.loja = e.target.value;
+      render();
+    });
+
+    document.getElementById("ordemSelect").addEventListener("change", e => {
+      state.ordem = e.target.value;
+      render();
+    });
+
+    document.querySelectorAll("#catChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#catChips .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.categoria = btn.dataset.cat;
         render();
       });
     });
 
-    searchInput.addEventListener('input', render);
+    document.getElementById("btnLimparFiltros").addEventListener("click", () => {
+      state.busca = "";
+      state.loja = "todas";
+      state.categoria = "todas";
+      state.ordem = "recentes";
+      document.getElementById("buscaInput").value = "";
+      document.getElementById("lojaSelect").value = "todas";
+      document.getElementById("ordemSelect").value = "recentes";
+      document.querySelectorAll("#catChips .chip").forEach((b, i) => b.classList.toggle("active", i === 0));
+      render();
+    });
 
-    fetch('ofertas.json', { cache: 'no-store' })
-      .then((res) => {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then((data) => {
-        allOfertas = Array.isArray(data.ofertas) ? data.ofertas : [];
-        render();
-      })
-      .catch(() => {
-        countEl.textContent = '0 ofertas';
-        listEl.innerHTML = '<p style="color:#526071;">Não foi possível carregar as ofertas agora.</p>';
-      });
+    init();
   </script>
 </body>
 </html>
