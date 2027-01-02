@@ -42,34 +42,6 @@
     "data": "2027-01-02"
   },
   {
-    "titulo": "Notebook Exemplo 16 GB / SSD 512 GB",
-    "categoria": "Notebook",
-    "tags": [
-      "oferta",
-      "notebook",
-      "amazon"
-    ],
-    "resumo": "Boa opção para trabalho, estudos, várias abas abertas e chamadas de vídeo sem engasgar.",
-    "link": "https://torressi.com.br/notebooks",
-    "preco": 3299.0,
-    "loja": "Amazon",
-    "data": "2026-12-27"
-  },
-  {
-    "titulo": "SSD NVMe 1 TB Exemplo (Leitura rápida)",
-    "categoria": "Upgrade / PC",
-    "tags": [
-      "oferta",
-      "upgrade",
-      "mercado livre"
-    ],
-    "resumo": "Um dos upgrades com maior impacto real em PC ou notebook antigo que ainda usa HD.",
-    "link": "https://torressi.com.br/notebooks",
-    "preco": 389.0,
-    "loja": "Mercado Livre",
-    "data": "2026-12-27"
-  },
-  {
     "titulo": "1. Responder mensagem difícil sem perder a calma",
     "categoria": "Prompt · Trabalho",
     "tags": [
